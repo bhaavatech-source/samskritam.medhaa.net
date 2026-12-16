@@ -7,7 +7,7 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   WORDS, GRAMMAR, loadDhatu400Data, SENTENCES, AVYAYA, AVYAYA_CATS, ERRORS, LANGS, VIBHAKTI, VIBHAKTI_EN, VACANA, PURUSHA, LAKARA, LAKARA_ORDER, LAKARA_INFO, wordKind,
-  wordMeaning, avyayaMeaning, sentMeaning, sentRoman, type Word,
+  wordMeaning, avyayaMeaning, sentMeaning, sentRoman, VACANA_EN, type Word, type Avyaya,
   type Dhatu400, type Dhatu400Conjugation, type Dhatu400Krt, type Dhatu400KrtForm, type UpasargaCombo,
 } from "../data";
 import { FlagButton, Review } from "../FlagUI";
@@ -28,8 +28,8 @@ import { nounGloss, caseRole } from "../i18n/forms";
 import { flagsCSV, importFlags, ISSUES, OK, removeFlag, saveFile, useFlags, type FlagKind } from "../flags";
 import { useLang, useReadings, setReadings } from "../settings";
 import { speak } from "../speech";
-import { useSa } from "../i18n/script";
-import { UpasargaForRoot, ComboCard, comboLabel, comboSearch, rootKey, PREFIX_BY_ROOT } from "./Upasarga";
+import { sa, useSa } from "../i18n/script";
+import { UpasargaForRoot, ComboCard, comboLabel, comboSearch, rootKey, PREFIX_BY_ROOT, CAT } from "./Upasarga";
 import { RupaHub, takeUnadiRequest } from "./Unadi";
 import { loadRupaTable, slpForms, KRT_SUFFIXES, type RupaTable } from "./RupaNirmana";
 import { SambhashanamLink } from "../speak/Sambhashanam";
@@ -39,6 +39,28 @@ import { FormFinder } from "../search/FormFinder";
 
 /** the id after the view in the address (#verbs/MDH-272 → MDH-272), as left by a search result */
 const hashId = (): string | null => { try { return decodeURIComponent(location.hash.slice(1).split("/")[1] ?? "") || null; } catch { return null; } };
+
+const searchTokens = (text: string) => text.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+const foldSearchDiacritics = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+function searchScore(text: string, query: string) {
+  const queryOptions = [
+    { terms: searchTokens(query), folded: false },
+    { terms: searchTokens(sa(query, "iast")), folded: false },
+    { terms: searchTokens(foldSearchDiacritics(sa(query, "iast"))), folded: true },
+  ];
+  const candidateTokens = [
+    ...searchTokens(text),
+    ...searchTokens(sa(text, "iast")),
+  ];
+  const foldedCandidateTokens = searchTokens(foldSearchDiacritics(sa(text, "iast")));
+  for (const { terms, folded } of queryOptions) {
+    if (!terms.length) continue;
+    const candidates = folded ? foldedCandidateTokens : candidateTokens;
+    if (terms.every(term => candidates.includes(term))) return folded ? 1 : 2;
+    if (terms.every(term => candidates.some(word => word.startsWith(term)))) return 1;
+  }
+  return 0;
+}
 
 // ── shared list + detail layout ────────────────────────────────
 export function ListDetail<T>({ items, idOf, kind, label, search, detail, placeholder, initial, listHidden, toggleList, listLabel = "list", above }: {
@@ -61,8 +83,12 @@ export function ListDetail<T>({ items, idOf, kind, label, search, detail, placeh
   useEffect(() => { if (initial) listRef.current?.querySelector(".on")?.scrollIntoView({ block: "nearest" }); }, [initial]);
   const flaggedIds = useMemo(() => new Set(flags.filter(f => f.kind === kind).map(f => f.id)), [flags, kind]);
   const foundSet = useMemo(() => new Set(found), [found]);
-  const list = items.filter(x => (!q || foundSet.has(idOf(x)) || search(x).toLowerCase().includes(q.trim().toLowerCase())) && (!only || flaggedIds.has(idOf(x))));
-  const cur = items.find(x => idOf(x) === sel) ?? list[0] ?? items[0];
+  const list = items.map((item, index) => ({ item, index, score: q ? searchScore(search(item), q.trim()) : 0 }))
+    .filter(({ item, score }) => (!q || foundSet.has(idOf(item)) || score > 0) && (!only || flaggedIds.has(idOf(item))))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map(({ item }) => item);
+  const selected = items.find(x => idOf(x) === sel);
+  const cur = (selected && list.includes(selected) ? selected : undefined) ?? list[0] ?? items[0];
   return (
     <>
       <div className="ks-tools">
@@ -99,14 +125,27 @@ const Pill: React.FC<{ k: string }> = ({ k }) => <span className={`ks-pill ks-pi
 const WordDetail: React.FC<{ w: Word }> = ({ w }) => {
   const lang = useLang();
   const S = useSa();
+  const [pdfError, setPdfError] = useState<string | null>(null);
   const langs = Object.keys(LANGS).filter(k => w.m?.[k]?.[0]);
+  const downloadPdf = () => {
+    try {
+      openReferencePdf("शब्दकोशः · Noun Book", [wordPdfEntry(w, S)],
+        "English and Hindi meanings · Sanskrit in the currently selected script", [wordDeclensionPdfTable(w, S)]);
+      setPdfError(null);
+    } catch (error) {
+      setPdfError(error instanceof Error ? error.message : String(error));
+    }
+  };
   return (
     <div className="ks-card">
       <div className="ks-head">
         <h3>{S(w.d[0]?.[0] || w.w)}</h3><Speak t={w.d[0]?.[0] || w.w} />
         <span className="ks-sub">{S(w.w)} · {w.iast} · <b className="ks-kind">{S(wordKind(w)[0])}</b> ({wordKind(w)[1]}) · {w.cat}</span>
         {w.cat !== "participle" && <PlayLink kind="w" id={w.id} />}
+        <button type="button" className="ks-list-toggle" onClick={downloadPdf}>⬇ This Shabda + meanings (PDF)</button>
       </div>
+      {pdfError && <p className="ks-note" role="alert">{pdfError}</p>}
+      <p className="ks-count">PDF includes English and Hindi meanings with the complete declension table. Choose “Save as PDF” in the print dialog.</p>
       <p className="ks-main-meaning" dir="auto">{wordMeaning(w, lang)}</p>
       <Rom t={romanize(wordMeaning(w, lang), lang)} />
       <div className="ks-table-wrap">
@@ -153,6 +192,7 @@ const ENDS: [string, string, string][] = [["all", "सर्वे", "all"], ["a
 export const WordBook: React.FC = () => {
   const lang = useLang();
   const S = useSa();
+  const [pdfError, setPdfError] = useState<string | null>(null);
   const [g, setG] = useState("all");
   const [end, setEnd] = useState("all");
   const [listHidden, setListHidden] = useState(false);
@@ -160,9 +200,26 @@ export const WordBook: React.FC = () => {
   const isHal = (w: Word) => w.w.endsWith("्");
   const items = WORDS.filter(w => (g === "all" || w.g === g) && (end === "all" || (end === "hal") === isHal(w)));
   const count = (gg: string, ee: string) => WORDS.filter(w => (gg === "all" || w.g === gg) && (ee === "all" || (ee === "hal") === isHal(w))).length;
+  const downloadPdf = () => {
+    const entries = WORDS.map(w => wordPdfEntry(w, S));
+    const declensions = WORDS.map(w => wordDeclensionPdfTable(w, S));
+    try {
+      openReferencePdf("शब्दकोशः · Noun Book", entries,
+        "Complete word list with declension tables · English and Hindi meanings · Sanskrit in the currently selected script",
+        declensions);
+      setPdfError(null);
+    } catch (error) {
+      setPdfError(error instanceof Error ? error.message : String(error));
+    }
+  };
   return (
     <div className="ks">
       <KsTop title="शब्दकोशः" en="Noun Book" sub={`${WORDS.length} words with all their forms and meanings in ${Object.keys(LANGS).length - 1} languages.`} />
+      <div className="ks-tools ks-export">
+        <button type="button" className="ks-list-toggle" onClick={downloadPdf}>⬇ Full Shabda list + meanings (PDF)</button>
+        <span className="ks-count">All words with full declensions and English/Hindi meanings · choose “Save as PDF” in the print dialog</span>
+      </div>
+      {pdfError && <p className="ks-note" role="alert">{pdfError}</p>}
       <div className="ks-chips gr-filter">{GENDERS.map(([k, sa, en]) => <button key={k} className={`ks-tag ${g === k ? "on" : ""}`} onClick={() => setG(k)} title={en}>{S(sa)} <small>({count(k, end)})</small></button>)}</div>
       <div className="ks-chips gr-filter">{ENDS.map(([k, sa, en]) => <button key={k} className={`ks-tag ${end === k ? "on" : ""}`} onClick={() => setEnd(k)} title={en}>{S(sa)} <small>({count(g, k)})</small></button>)}</div>
       <ListDetail key={g + end} initial={start} items={items} idOf={w => w.id} kind="word" placeholder="Search a word or any form: राम, rāma, boy, रामेण…"
@@ -226,6 +283,7 @@ const Dhatu400Detail: React.FC<{ v: Dhatu400; krt?: Dhatu400Krt }> = ({ v, krt }
   const S = useSa();
   const [mode, setMode] = useState<Dhatu400Mode>("kartari");
   const [lk, setLk] = useState("lat");
+  const [pdfError, setPdfError] = useState<string | null>(null);
   const choices: [Dhatu400Mode, string, Record<string, Dhatu400Conjugation> | undefined][] = [
     ["kartari", `कर्तरि · ${v.pada}`, v.lakara_conjugations],
     ["atmanepada", "आत्मनेपदम् · Atmanepada", v.lakara_conjugations_atmanepada],
@@ -239,14 +297,73 @@ const Dhatu400Detail: React.FC<{ v: Dhatu400; krt?: Dhatu400Krt }> = ({ v, krt }
   const grid = forms[lakara]?.conjugation_grid;
   const lakaraInfo = forms[lakara]?.lakara_meaning ?? LAKARA_INFO[lakara];
   const meaning = v.meanings[lang] || v.meanings.en || v.gloss_verb_en;
+  const downloadPdf = () => {
+    const entry: ReferencePdfEntry = {
+      id: v.id,
+      type: "धातुः · Root",
+      headword: S(v.lemma),
+      iast: v.iast,
+      english: v.meanings.en || v.gloss_verb_en,
+      hindi: v.meanings.hi || "",
+      details: [S(v.gana), S(v.pada), S(v.transitivity), `${v.dhatupatha.code} · ${S(v.dhatupatha.aupadeshika)} · ${S(v.dhatupatha.artha)}`].join(" · "),
+    };
+    const formTables: ReferencePdfTable[] = choices.flatMap(([, modeLabel, modeForms]) =>
+      modeForms ? LAKARA_ORDER.flatMap(lakaraKey => {
+        const conjugation = modeForms[lakaraKey];
+        if (!conjugation) return [];
+        const grid = conjugation.conjugation_grid;
+        const personKeys = ["prathama_purusha", "madhyama_purusha", "uttama_purusha"] as const;
+        const numberKeys = ["ekavacana", "dvivacana", "bahuvacana"] as const;
+        return [{
+          title: `${modeLabel} · ${S(conjugation.lakara_name_sa || LAKARA[lakaraKey][0])} (${conjugation.lakara_name_en || LAKARA[lakaraKey][1]})`,
+          headers: [S("पुरुषः"), ...VACANA.map(S)],
+          rows: PURUSHA.map((person, personIndex) => [
+            S(person),
+            ...numberKeys.map(number => {
+              const cell = grid[personKeys[personIndex]]?.[number];
+              if (!cell?.form) return "—";
+              const forms = [cell.form, ...(cell.variants ?? [])].map(S).join(" / ");
+              const glosses = [
+                cell.meanings?.en ? `English: ${cell.meanings.en}` : "",
+                cell.meanings?.hi ? `हिन्दी: ${cell.meanings.hi}` : "",
+              ].filter(Boolean);
+              return glosses.length ? `${forms}\n${glosses.join("\n")}` : forms;
+            }),
+          ]),
+        }];
+      }) : [],
+    );
+    if (krt) {
+      const krtRows = [...Object.entries(krt.krt_rupas), ...Object.entries(krt.restricted_krt)]
+        .map(([suffix, form]) => [
+          S(suffix),
+          form.form ? [form.form, ...(form.variants ?? [])].map(S).join(" / ") : "—",
+          form.meaning_en || form.status || form.note || "",
+          form.attested_in_dictionary ? "in dictionary" : form.tier || form.status || "",
+        ]);
+      if (krtRows.length) formTables.push({
+        title: "कृदन्तानि · Participles & verbal nouns",
+        headers: ["प्रत्ययः", "रूपम्", "Meaning", "Source / status"],
+        rows: krtRows,
+      });
+    }
+    try {
+      openReferencePdf("धातुकोशः · Dhātu Book", [entry], "English and Hindi meanings · Sanskrit in the currently selected script", formTables);
+      setPdfError(null);
+    } catch (error) {
+      setPdfError(error instanceof Error ? error.message : String(error));
+    }
+  };
   return (
     <div className="ks-card">
       <div className="ks-head">
         <h3>{S(v.lemma)}</h3><Speak t={v.lemma} />
         <span className="ks-sub">{v.iast} · {v.gana} · {v.pada} · {v.transitivity} · {v.dhatupatha.code}</span>
         <PlayLink kind="d" id={v.id} />
+        <button type="button" className="ks-list-toggle" onClick={downloadPdf}>Download this Dhātu PDF</button>
       </div>
       <p className="ks-main-meaning" dir="auto">{meaning} <span className="ks-artha">({v.dhatupatha.artha})</span></p>
+      {pdfError && <p className="ks-note" role="alert">{pdfError}</p>}
       <h4>रूपाणि · Forms</h4>
       <div className="ks-chips">{choices.map(([key, label]) =>
         <button key={key} className={key === selected[0] ? "on" : ""} onClick={() => setMode(key)}>{label}</button>)}</div>
@@ -302,6 +419,122 @@ const Dhatu400KrtTable: React.FC<{ r: Dhatu400Krt }> = ({ r }) => {
     </>}
   </>;
 };
+
+type ReferencePdfEntry = {
+  id: string;
+  type: string;
+  headword: string;
+  iast: string;
+  english: string;
+  hindi: string;
+  details: string;
+};
+type ReferencePdfTable = { title: string; headers: string[]; rows: string[][] };
+
+function wordPdfEntry(w: Word, S: (text: string | undefined | null) => string): ReferencePdfEntry {
+  const [genderSa, genderEn] = wordKind(w);
+  return {
+    id: w.id,
+    type: "शब्दः · Noun",
+    headword: S(w.d[0]?.[0] || w.w),
+    iast: w.iast,
+    english: w.m.en?.[0] || "",
+    hindi: w.m.hi?.[0] || "",
+    details: [S(genderSa), genderEn, w.cat].filter(Boolean).join(" · "),
+  };
+}
+
+function wordDeclensionPdfTable(w: Word, S: (text: string | undefined | null) => string): ReferencePdfTable {
+  return {
+    title: `${S(w.d[0]?.[0] || w.w)} · ${w.iast} · Declension`,
+    headers: ["विभक्तिः · Case", ...VACANA.map((number, index) => `${S(number)} · ${VACANA_EN[index]}`)],
+    rows: VIBHAKTI.map((vibhakti, caseIndex) => [
+      `${S(vibhakti)} · ${VIBHAKTI_EN[caseIndex]}`,
+      ...[0, 1, 2].map(number => {
+        const form = w.d[number]?.[caseIndex];
+        if (!form) return "—";
+        const english = nounGloss(w, caseIndex, number, "en");
+        const hindi = nounGloss(w, caseIndex, number, "hi");
+        return [
+          S(form),
+          ...(english ? [`English: ${english}`] : []),
+          ...(hindi ? [`हिन्दी: ${hindi}`] : []),
+        ].join("\n");
+      }),
+    ]),
+  };
+}
+
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, character => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+})[character]!);
+
+function openReferencePdf(title: string, entries: ReferencePdfEntry[], subtitle: string, formTables: ReferencePdfTable[] = []) {
+  const printWindow = window.open("", "_blank");
+  if (!printWindow) throw new Error("Allow pop-ups for this site, then try downloading the PDF again.");
+
+  const rows = entries.map(entry => `<tr>
+    <td><strong>${escapeHtml(entry.headword)}</strong><small>${escapeHtml(entry.type)} · ${escapeHtml(entry.id)}</small></td>
+    <td lang="und-Latn">${escapeHtml(entry.iast)}</td>
+    <td><b>English:</b> ${escapeHtml(entry.english)}<br><b>हिन्दी:</b> ${escapeHtml(entry.hindi || "उपलब्ध नहीं")}</td>
+    <td>${escapeHtml(entry.details)}</td>
+  </tr>`).join("");
+  const extraTables = formTables.map(table => `<section>
+    <h2>${escapeHtml(table.title)}</h2>
+    <table class="forms">
+      <thead><tr>${table.headers.map(header => `<th>${escapeHtml(header)}</th>`).join("")}</tr></thead>
+      <tbody>${table.rows.map(row => `<tr>${row.map((cell, index) => `${index === 0 ? "<th>" : "<td>"}${escapeHtml(cell).replace(/\n/g, "<br>")}${index === 0 ? "</th>" : "</td>"}`).join("")}</tr>`).join("")}</tbody>
+    </table>
+  </section>`).join("");
+
+  printWindow.document.open();
+  printWindow.document.write(`<!doctype html>
+    <html lang="sa">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>${escapeHtml(title)} · Saṃskṛtamedhā</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+          @page { size: A4 portrait; margin: 12mm; }
+          * { box-sizing: border-box; }
+          body { color: #172033; font: 9pt/1.4 "Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Oriya","Noto Sans Gujarati",Poppins,sans-serif; }
+          h1 { margin: 0 0 4px; color: #9a3412; font-size: 18pt; }
+          .subtitle { margin: 0 0 14px; color: #475569; font-size: 9pt; }
+          table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+          th, td { padding: 5px 6px; border: 1px solid #cbd5e1; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+          th { background: #f1eafa; color: #5b21b6; font-weight: 700; }
+          th:nth-child(1) { width: 20%; } th:nth-child(2) { width: 14%; } th:nth-child(3) { width: 38%; } th:nth-child(4) { width: 28%; }
+          tr { break-inside: avoid; page-break-inside: avoid; }
+          td strong { display: block; font-size: 12pt; font-weight: 600; }
+          td small { display: block; margin-top: 2px; color: #64748b; font-size: 7pt; }
+          thead { display: table-header-group; }
+          h2 { margin: 14px 0 5px; color: #5b21b6; font-size: 11pt; }
+          .forms { margin-bottom: 10px; }
+          .forms th, .forms td { padding: 4px; }
+          .forms th { width: auto; }
+        </style>
+      </head>
+      <body>
+        <h1>${escapeHtml(title)}</h1>
+        <p class="subtitle">${escapeHtml(subtitle)} · ${entries.length} entries</p>
+        <table>
+          <thead><tr><th>शब्दः / Headword</th><th>IAST</th><th>Meanings</th><th>Details</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        ${extraTables}
+      </body>
+    </html>`);
+  printWindow.document.close();
+  void printWindow.document.fonts.ready.then(() => {
+    if (printWindow.closed) return;
+    printWindow.focus();
+    printWindow.print();
+  });
+}
+
 export const VerbBook: React.FC = () => {
   const lang = useLang();
   const S = useSa();
@@ -310,6 +543,7 @@ export const VerbBook: React.FC = () => {
   const [focus, setFocus] = useState<string | null>(() => hashId());   // #verbs/MDH-272 opens that root
   const [data, setData] = useState<{ tinanta: Dhatu400[]; krt: Dhatu400Krt[] } | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [pdfError, setPdfError] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
     loadDhatu400Data().then(set => {
@@ -335,10 +569,45 @@ export const VerbBook: React.FC = () => {
     ...krt.map(r => ({ kind: "root" as const, r })),
     ...GRAMMAR.upasarga.combos.map(c => ({ kind: "combo" as const, c })),
   ];
+  const downloadPdf = () => {
+    const entries: ReferencePdfEntry[] = [
+      ...tinanta.map(v => ({
+        id: v.id,
+        type: "धातुः · Root",
+        headword: S(v.lemma),
+        iast: v.iast,
+        english: v.meanings.en || v.gloss_verb_en,
+        hindi: v.meanings.hi || "",
+        details: [S(v.gana), S(v.pada), S(v.transitivity), `${v.dhatupatha.code} · ${S(v.dhatupatha.aupadeshika)} · ${S(v.dhatupatha.artha)}`].join(" · "),
+      })),
+      ...GRAMMAR.upasarga.combos.map(c => {
+        return {
+          id: c.id,
+          type: "उपसर्गयोगः · Prefixed verb",
+          headword: S(c.w),
+          iast: sa(c.w, "iast"),
+          english: c.m.en,
+          hindi: c.m.hi || "",
+          details: [S([...c.u, c.d].join(" + ")), S(c.g), CAT[c.cat][1], c.att].filter(Boolean).join(" · "),
+        };
+      }),
+    ];
+    try {
+      openReferencePdf("धातुकोशः · Dhātu Book", entries, "English and Hindi meanings · Sanskrit in the currently selected script");
+      setPdfError(null);
+    } catch (error) {
+      setPdfError(error instanceof Error ? error.message : String(error));
+    }
+  };
   return (
     <div className="ks">
       <KsTop title="धातुकोशः" en="Verb book" sub={`${verbItems.length} verb entries (${tinanta.length} roots + ${GRAMMAR.upasarga.combos.length} upasarga-dhātu combinations) and ${krtItems.length} kṛdanta entries (${krt.length} roots + ${GRAMMAR.upasarga.combos.length} combinations).`} />
       <p className="ks-note">धातुरूपाणि includes {tinanta.length} root entries and {GRAMMAR.upasarga.combos.length} prefixed (upasarga-dhātu) entries ({verbItems.length} total). कृदन्तानि includes {krtItems.length} entries.</p>
+      <div className="ks-tools ks-export">
+        <button type="button" className="ks-list-toggle" onClick={downloadPdf}>Download full Dhātu list PDF</button>
+        <span className="ks-count">All roots and prefixed entries with meanings · choose “Save as PDF” in the print dialog</span>
+      </div>
+      {pdfError && <p className="ks-note" role="alert">{pdfError}</p>}
       <Tabs tabs={[
         ["all", `धातुरूपाणि · All entries (${verbItems.length})`],
         ["krt400", `कृदन्तानि · All entries (${krtItems.length})`],
@@ -385,11 +654,73 @@ export const VerbBook: React.FC = () => {
   );
 };
 
+const AvyayaDetail: React.FC<{ a: Avyaya }> = ({ a }) => {
+  const S = useSa();
+  const [pdfError, setPdfError] = useState<string | null>(null);
+  const downloadPdf = () => {
+    const category = AVYAYA_CATS[a.cat];
+    try {
+      openReferencePdf("अव्ययकोशः · Indeclinables", [{
+        id: a.sa,
+        type: "अव्ययम् · Indeclinable",
+        headword: S(a.sa),
+        iast: sa(a.sa, "iast"),
+        english: a.en,
+        hindi: a.hi,
+        details: [category ? S(category[0]) : "", category?.[1] || a.cat].filter(Boolean).join(" · "),
+      }], "English and Hindi meanings · Sanskrit in the currently selected script");
+      setPdfError(null);
+    } catch (error) {
+      setPdfError(error instanceof Error ? error.message : String(error));
+    }
+  };
+  const meanings = ([["en", "English", a.en, ""], ["hi", "हिन्दी", a.hi, "draft"], ["te", "తెలుగు", a.te, "draft"]] as const);
+  return (
+    <div className="ks-card">
+      <div className="ks-head">
+        <h3>{S(a.sa)}</h3><Speak t={a.sa} /><span className="ks-sub">{AVYAYA_CATS[a.cat]?.[0]} · {AVYAYA_CATS[a.cat]?.[1]}
+          <FlagButton t={{ kind: "avyaya", id: a.sa, field: "cat", value: a.cat, where: `${a.sa} — category` }} /></span>
+        <button type="button" className="ks-list-toggle" onClick={downloadPdf}>Download this Avyaya PDF</button>
+      </div>
+      {pdfError && <p className="ks-note" role="alert">{pdfError}</p>}
+      <div className="ks-meanings">
+        {meanings.map(([key, name, value, provenance]) => (
+          <div key={key}><b>{name}</b><span>{value}{romanize(value, key) && <i className="ks-roman-s">{romanize(value, key)}</i>}</span>{provenance && <Pill k={provenance} />}
+            <FlagButton t={{ kind: "avyaya", id: a.sa, field: "meaning:" + key, value, where: `${a.sa} — meaning (${name})` }} /></div>
+        ))}
+      </div>
+      <p className="ks-id">{a.cat}</p>
+    </div>
+  );
+};
+
 // ── वाक्यकोशः ──────────────────────────────────────────────────
 export const SentenceBook: React.FC = () => {
   const lang = useLang();
   const S = useSa();
   const [tab, setTab] = useState("s");
+  const [avyayaPdfError, setAvyayaPdfError] = useState<string | null>(null);
+  const downloadAvyayaPdf = () => {
+    const entries = AVYAYA.map(a => {
+      const category = AVYAYA_CATS[a.cat];
+      return {
+        id: a.sa,
+        type: "अव्ययम् · Indeclinable",
+        headword: S(a.sa),
+        iast: sa(a.sa, "iast"),
+        english: a.en,
+        hindi: a.hi,
+        details: [category ? S(category[0]) : "", category?.[1] || a.cat].filter(Boolean).join(" · "),
+      };
+    });
+    try {
+      openReferencePdf("अव्ययकोशः · Indeclinables", entries,
+        "Complete indeclinable list · English and Hindi meanings · Sanskrit in the currently selected script");
+      setAvyayaPdfError(null);
+    } catch (error) {
+      setAvyayaPdfError(error instanceof Error ? error.message : String(error));
+    }
+  };
   return (
     <div className="ks">
       <KsTop title="वाक्यकोशः" en="Sentences & little words" sub={`${SENTENCES.length} everyday sentences, ${ERRORS.length} mistakes and their corrections, and ${AVYAYA.length} अव्ययानि. Ślokas (पदच्छेदः, पद्यविश्लेषणम्) are now in साहित्यम्.`} />
@@ -423,20 +754,17 @@ export const SentenceBook: React.FC = () => {
                 {s.fixed?.length > 0 && <p className="ks-note">✎ Spelling already corrected: {s.fixed.join(" · ")}</p>}
                 <p className="ks-id">{s.id}</p>
               </div>)} />
-        : <ListDetail items={AVYAYA} idOf={a => a.sa} kind="avyaya" placeholder="Search: कुत्र, where, ఎక్కడ…"
+        : <>
+            <div className="ks-tools ks-export">
+              <button type="button" className="ks-list-toggle" onClick={downloadAvyayaPdf}>Download full Avyaya list PDF</button>
+              <span className="ks-count">All indeclinables with English and Hindi meanings · choose “Save as PDF” in the print dialog</span>
+            </div>
+            {avyayaPdfError && <p className="ks-note" role="alert">{avyayaPdfError}</p>}
+            <ListDetail items={AVYAYA} idOf={a => a.sa} kind="avyaya" placeholder="Search: कुत्र, where, ఎక్కడ…"
             search={a => [a.sa, a.en, a.hi, a.te, a.cat].join(" ")}
             label={a => <><span className="ks-l-sa">{S(a.sa)}</span><span className="ks-l-en">{avyayaMeaning(a, lang)}</span></>}
-            detail={a => (
-              <div className="ks-card">
-                <div className="ks-head"><h3>{S(a.sa)}</h3><Speak t={a.sa} /><span className="ks-sub">{AVYAYA_CATS[a.cat]?.[0]} · {AVYAYA_CATS[a.cat]?.[1]}
-                  <FlagButton t={{ kind: "avyaya", id: a.sa, field: "cat", value: a.cat, where: `${a.sa} — category` }} /></span></div>
-                <div className="ks-meanings">
-                  {([["en", "English", a.en, ""], ["hi", "हिन्दी", a.hi, "draft"], ["te", "తెలుగు", a.te, "draft"]] as const).map(([k, n, val, p]) => (
-                    <div key={k}><b>{n}</b><span>{val}{romanize(val, k) && <i className="ks-roman-s">{romanize(val, k)}</i>}</span>{p && <Pill k={p} />}
-                      <FlagButton t={{ kind: "avyaya", id: a.sa, field: "meaning:" + k, value: val, where: `${a.sa} — meaning (${n})` }} /></div>
-                  ))}
-                </div>
-              </div>)} />}
+            detail={a => <AvyayaDetail a={a} />} />
+          </>}
     </div>
   );
 };
