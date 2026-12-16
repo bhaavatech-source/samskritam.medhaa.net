@@ -62,7 +62,7 @@
 .ks-table thead th { background: linear-gradient(90deg, #fff1e6, #fbeaff); font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; font-weight: 700; color: #6b21a8; font-size: .88rem; }
 .ks-table tbody th { font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; font-weight: 600; color: #7c2d12; background: #fffaf5; white-space: nowrap; }
 .ks-table tbody th small { display: block; font-family: 'Poppins', sans-serif; font-weight: 400; color: #64748b; font-size: .7rem; }
-.ks-form { font-family: 'Noto Sans Devanagari', serif; font-size: 1.2rem; color: #1e2638; }
+.ks-form { font-family: 'Noto Sans Devanagari', serif; font-size: 1.5rem; font-weight: 600; line-height: 1.45; color: #1e2638; }
 .ks-he { color: #94a3b8; }
 .ks-alt { color: #64748b; font-size: 1rem; }
 .ks-gloss { display: block; font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Poppins', sans-serif; font-size: .78rem; color: #475569; margin-top: 3px; line-height: 1.35; }
@@ -250,7 +250,7 @@
   .ks-table th, .ks-table td { padding: 6px 4px; overflow-wrap: anywhere; }
   .ks-table tbody th { white-space: normal; }
   .ks-table thead th { white-space: normal; }
-  .ks-form { font-size: 1rem; }
+  .ks-form { font-size: 1.25rem; }
   .ks-alt { font-size: .88rem; }
   .ks-l-en { white-space: normal; overflow-wrap: anywhere; }
   .ks-list button { min-width: 0; }
