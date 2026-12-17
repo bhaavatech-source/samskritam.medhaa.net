@@ -31,7 +31,7 @@ export const CASES = ["प्रथमा", "द्वितीया", "तृ�
 export const CASE_EN = ["1st case (doer)", "2nd case (object)", "3rd case (with / by)", "4th case (to / for)", "5th case (from)", "6th case (of)", "7th case (in / at)"];
 export const NUM_SA = ["एकवचनम्", "द्विवचनम्", "बहुवचनम्"];
 const GEN_SA: Record<string, string> = { m: "पुंलिङ्गम्", f: "स्त्रीलिङ्गम्", n: "नपुंसकलिङ्गम्" };
-export const TENSE: Record<string, [string, string]> = { lat: ["लट्", "present"], lan: ["लङ्", "past"], lrt: ["ऌट्", "future"], lot: ["लोट्", "command"], vidhilin: ["विधिलिङ्", "should"] };
+export const TENSE: Record<string, [string, string]> = { lat: ["लट्", "present"], lan: ["लङ्", "past"], lrt: ["लृट्", "future"], lot: ["लोट्", "command"], vidhilin: ["विधिलिङ्", "should"] };
 const alts = (c: string) => c.split("|").filter(Boolean);
 const main = (c: string) => alts(c)[0];
 const rnd = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];

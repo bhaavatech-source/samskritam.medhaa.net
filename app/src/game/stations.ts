@@ -322,7 +322,7 @@ const agreeQ = () => (): QuizItem | null => {
   return {
     prompt: "", sentence: `${subj} ${obj} ___ ।`, tags: ["विभक्तिसमन्वयः", SV_PU[pu], VACANA[va]],
     clue: `The doer is ${subj}: ${["3rd", "2nd", "1st"][pu]} person, ${VACANA_EN[va]}.`,
-    ask: "क्रियापदं चिनुत · Which verb form agrees with the doer?", options: options(ans, forms.filter(f => f !== ans)), answer: ans,
+    ask: "क्रियापदं चिनु · Which verb form agrees with the doer?", options: options(ans, forms.filter(f => f !== ans)), answer: ans,
     optDeva: true, speak: `${subj} ${obj} ${ans}`, also: "कर्तरि प्रयोगे क्रिया कर्तुः पुरुषं वचनं च अनुसरति।",
     flag: { kind: "grammar", id: "samanvaya:agree", field: `${subj} ${obj} ${ans}`, value: ans, where: `विभक्तिसमन्वयः — ${subj} ${obj} ${ans}` },
   };
