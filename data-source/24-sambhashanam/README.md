@@ -52,3 +52,48 @@ python build_sambhashanam.py data-source/24-sambhashanam app/src/data/sentences.
 ```
 
 Sentences that also appear in the sentence book (वाक्यकोशः) keep a link to their SN- id; the three levels share 30 of them.
+
+## Verb-form lists (रूपसूची)
+
+The course has a page of verb-form lists (`#speak/forms`, `app/src/speak/FormLists.tsx`), and the lessons that teach a form (1-04, 1-05, 1-14 … 1-20, 2-02 … 2-04, 2-10, 2-11, 2-15, 2-16, 3-04) show the matching list in their Learn step and add three list questions to their practice.
+
+It covers the 126 roots of the reviewed kṛt set: six tenses (लट्, लङ्, लुङ्, लृट्, लोट्, विधिलिङ्; all nine forms, each voice) and nine kṛdantas (क्त्वा, ल्यप्, तुमुन्, क्त, क्तवतु, तव्यत्, अनीयर्, शतृ, शानच्).
+
+```
+python data-source/24-sambhashanam/build_forms.py
+```
+
+writes `app/src/data/sambhashanam_forms.json`. Sources:
+- tenses of 96 roots: `dhatu_400_tinanta.json` (repository root; see `data-source/17-dhatu-400/README.md`)
+- tenses of the other 29 roots: `vidyut_forms_29.json`, derived the same way with vidyut-prakriya 0.4.0 from the Dhātupāṭha entry named in the file
+- tenses of कथ्: `app/src/data/verbs.json`
+- kṛdantas: `app/src/data/krt.json`
+
+The tense lists show all nine forms; *He / she form only* switches back to one column. For every root, with show/hide and PDF / Excel downloads, see `data-source/29-rupa-sarani` (रूपसारणी).
+
+## Daily review (पुनरावृत्तिः) — `app/src/speak/Review.tsx`, `review.ts`
+
+The daily review is the address `#speak/review`; a card on the course page shows how much is due.
+
+What comes back:
+
+- the sentences of every lesson completed (80% or more);
+- six verb forms per column for the lessons that teach forms;
+- every exercise, sentence or form answered wrongly in a lesson's practice. These come back the same day.
+
+The schedule is a Leitner box system, kept in the browser (`localStorage` key `medhaa.sambhashanam.review.v1`):
+
+- A right answer moves an item up one box, at most once a day. The waits are 0, 1, 2, 4, 8, 16 and 32 days.
+- A wrong answer sends the item back to box 1 (tomorrow) and asks it again at the end of the session.
+- An item is *mastered* from box 4: right on three different days.
+- At most 10 new items a day, and 25 items a session.
+
+How an item is asked depends on its box:
+
+- **new:** choose the meaning, or hear the sentence with no text and choose the meaning;
+- **box 1:** build it from word tiles, or listen;
+- **box 2 and up:** *संस्कृतेन वदत* — see the meaning, say it aloud, then type it to check or show the answer and mark yourself.
+
+Typed answers can be in Devanāgarī or Roman letters (IAST, Harvard-Kyoto or ITRANS-style; `app/src/i18n/typeDeva.ts`). They are compared word by word in any order. Punctuation, अहं / अहम् and सम्भवति / संभवति count as the same.
+
+The Listen step of each lesson also has a *Say it* mode: the meaning is shown, the Sanskrit is hidden until tapped.

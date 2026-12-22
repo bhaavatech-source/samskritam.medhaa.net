@@ -105,3 +105,88 @@
   .sp-continue .sp-go { width: 100%; }
   .sp-cards { grid-template-columns: 1fr; }
 }
+
+/* verb-form lists (FormLists.tsx) */
+.sp-formslink { display: flex; align-items: center; gap: .8rem; width: 100%; margin: 0 0 1rem; padding: .8rem 1rem; border-radius: 12px; text-align: left;
+  border: 1px dashed rgba(139,92,246,.55); background: rgba(255,255,255,.6); color: inherit; cursor: pointer; flex-wrap: wrap; }
+.sp-formslink:hover { border-style: solid; }
+.sp-formslink b { font-size: 1.15rem; }
+.sp-formslink span { flex: 1; min-width: 14rem; font-size: .92rem; }
+.sp-formslink .sp-formsgo { flex: none; min-width: 0; font-size: 1.2rem; color: #7c3aed; }
+.sp-f-tabs { display: flex; flex-direction: column; gap: .4rem; margin: .8rem 0; }
+.sp-f-tabs > div { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.sp-f-tabs small { min-width: 6.5rem; opacity: .7; }
+.sp-f-head { display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; margin: .6rem 0; }
+.sp-f-head b { font-size: 1.3rem; }
+.sp-f-search { width: 100%; box-sizing: border-box; padding: .55rem .8rem; border-radius: 10px; border: 1px solid rgba(127,127,127,.4); font-size: 1rem; margin: .3rem 0 .6rem; background: rgba(255,255,255,.8); color: inherit; }
+.sp-f-list { width: 100%; }
+.sp-f-list th small { font-weight: 400; opacity: .7; }
+.sp-f-list.wide td, .sp-f-list.wide th { white-space: nowrap; }
+.sp-f-row { cursor: pointer; }
+.sp-f-row:hover, .sp-f-row.open { background: rgba(139,92,246,.07); }
+.sp-f-row:focus-visible { outline: 2px solid #8b5cf6; outline-offset: -2px; }
+.sp-f-n { opacity: .55; font-variant-numeric: tabular-nums; width: 2rem; }
+.sp-f-gana { opacity: .55; font-size: .75rem; }
+.sp-f-cell { display: flex; flex-direction: column; gap: .1rem; }
+.sp-f-form b { font-size: 1.08rem; font-weight: 600; }
+.sp-f-tag { opacity: .6; font-size: .72rem; margin-right: .3rem; }
+.sp-f-none { opacity: .4; }
+.sp-f-detail td { background: rgba(139,92,246,.04); }
+.sp-f-card { padding: .4rem 0; white-space: normal; }
+.sp-f-krts { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+.sp-f-krt { padding: .2rem .6rem; border-radius: 999px; border: 1px solid rgba(127,127,127,.3); background: rgba(255,255,255,.7); }
+.sp-f-krt small { opacity: .65; }
+.sp-f-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: .6rem; }
+.sp-f-tense caption { text-align: left; font-size: .9rem; padding: .2rem 0; }
+.sp-f-tense th { font-weight: 400; font-size: .78rem; opacity: .75; }
+.sp-f-lesson { margin-top: 1.2rem; padding-top: .4rem; border-top: 1px solid rgba(127,127,127,.2); }
+.sp-f-lessoncol > p { margin: .4rem 0; }
+.sp-f-more { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; margin: .3rem 0 .8rem; }
+.sp-buildbtns { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin: .3rem 0; }
+.sp-buildbtns .sp-go:disabled { opacity: .45; cursor: default; }
+.sp-why { margin: .3rem 0; opacity: .9; }
+.sp-why summary { cursor: pointer; }
+@media (max-width: 560px) {
+  .sp-f-tabs small { min-width: 100%; }
+  .sp-f-tables { grid-template-columns: 1fr; }
+}
+.sp-f-tabs .ks-tag.on { background: #8b5cf6; border-color: #8b5cf6; color: #fff; }
+
+/* all nine forms of a tense */
+.sp-f-headbtns { display: flex; gap: .5rem; flex-wrap: wrap; }
+.sp-f-nine th { text-align: center; }
+.sp-f-nine .sp-f-pers { font-size: .85rem; border-left: 2px solid rgba(139,92,246,.25); }
+.sp-f-nine td.sp-f-9 { white-space: nowrap; font-size: 1rem; }
+.sp-f-nine td.pstart { border-left: 2px solid rgba(139,92,246,.18); }
+.sp-f-nine tr.cont td { border-top-style: dashed; }
+.sp-f-nine .sp-f-tag { display: block; }
+.sp-f-vo { display: block; opacity: .55; font-size: .7rem; }
+.sp-f-nine { width: auto; min-width: 100%; }
+.sp-f-nine td.sp-f-verb { min-width: 8.5rem; max-width: 12rem; white-space: normal; }
+.sp-f-nine td.sp-f-verb .ks-speak { padding: 0 .2rem; font-size: .85rem; }
+.sp-f-nine td.sp-f-9 { padding: .35rem .55rem; }
+/* folding the intro and list chips */
+.sp-f-foldbar { display: flex; justify-content: flex-end; margin: -.3rem 0 -.2rem; }
+.sp-f-foldbar .un-link, .sp-f-folded .un-link { font-size: .82rem; }
+.sp-f-folded { display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; margin: .4rem 0 .6rem;
+  padding: .45rem .8rem; border-radius: 10px; border: 1px solid rgba(139,92,246,.25); background: rgba(255,255,255,.6); }
+
+/* पुनरावृत्तिः — daily review (Review.tsx) */
+.rv-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 0 0 1rem;
+  padding: .9rem 1.2rem; border-radius: 14px; border: 1px solid rgba(234,88,12,.35); background: linear-gradient(120deg, rgba(251,146,60,.14), rgba(236,72,153,.08)); }
+.rv-card > div { display: flex; flex-direction: column; gap: .2rem; }
+.rv-card b { font-size: 1.1rem; color: #9a3412; }
+.rv-card span { font-size: .9rem; opacity: .85; }
+.rv-card.rv-done { border-color: rgba(22,163,74,.35); background: rgba(22,163,74,.07); }
+.rv-listen { display: flex; align-items: center; gap: .8rem; margin: .6rem 0; }
+.rv-play { font-size: 1.6rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 1px solid rgba(139,92,246,.4); background: #fff; cursor: pointer; }
+.rv-type { width: 100%; box-sizing: border-box; font-size: 1.15rem; padding: .6rem .8rem; border-radius: 10px; border: 1px solid rgba(127,127,127,.45); margin: .3rem 0; background: #fff; color: inherit; }
+.rv-type:focus-visible { outline: 2px solid #8b5cf6; }
+.rv-preview { margin: 0 0 .3rem; font-size: 1.1rem; color: #5b21b6; }
+.rv-tip { margin: .2rem 0; }
+.rv-answer { display: flex; align-items: center; gap: .5rem; margin: .6rem 0; font-size: 1.25rem; }
+.sp-modes { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .6rem; }
+.sp-modes .ks-tag { cursor: pointer; border: 1px solid rgba(139,92,246,.35); }
+.sp-modes .ks-tag:not(.on) { background: transparent; color: inherit; }
+.sp-modes .ks-tag.on { background: #8b5cf6; color: #fff; }
+.sp-cardmeanfirst { font-family: inherit; font-size: 1rem; text-align: left; }

@@ -36,6 +36,7 @@ import { SambhashanamLink } from "../speak/Sambhashanam";
 import "./kosha.css";
 import { PlayLink } from "../play/Play";
 import { FormFinder } from "../search/FormFinder";
+import { RupaSarani } from "./RupaSarani";
 
 /** the id after the view in the address (#verbs/MDH-272 → MDH-272), as left by a search result */
 const hashId = (): string | null => { try { return decodeURIComponent(location.hash.slice(1).split("/")[1] ?? "") || null; } catch { return null; } };
@@ -611,9 +612,11 @@ export const VerbBook: React.FC = () => {
       <Tabs tabs={[
         ["all", `धातुरूपाणि · All entries (${verbItems.length})`],
         ["krt400", `कृदन्तानि · All entries (${krtItems.length})`],
+        ["sarani", "रूपसारणी · Form tables (PDF / Excel)"],
         ["make", "रूपनिर्माणम् · Make any form"],
       ]} on={tab} set={setTab} />
-      {tab === "make" ? <RupaHub start={unadiStart ?? "forms"} />
+      {tab === "sarani" ? <RupaSarani />
+        : tab === "make" ? <RupaHub start={unadiStart ?? "forms"} />
         : tab === "all" ? <ListDetail<VerbBookItem> key={focus ?? "all"} initial={focus} items={verbItems} idOf={x => x.kind === "root" ? x.v.id : x.c.id} kind="verb" placeholder="Search a root or prefixed verb: गम्, gam, to go, अनुभवति, अनु, авाप…"
           above={(q, found, select) => <FormFinder q={q} nouns={false} onIds={found} onRoot={select} />}
           search={x => x.kind === "root"
