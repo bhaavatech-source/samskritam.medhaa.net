@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════
-//  speak/Review.tsx — पुनरावृत्तिः: the daily review of सम्भाषणम्  (#speak/review)
+//  speak/DailyReview.tsx — पुनरावृत्तिः: the daily review of सम्भाषणम्  (#speak/review)
 //  Everything from the lessons the learner has completed comes back on a spaced schedule
 //  (review.ts): sentences, the lesson exercises answered wrongly, and verb forms.
 //  How an item is asked depends on how well it is known:

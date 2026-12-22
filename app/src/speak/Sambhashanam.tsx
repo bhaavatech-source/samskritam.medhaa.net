@@ -10,7 +10,7 @@
 //  Sanskrit is shown in Devanāgarī unless the reader has picked a script on purpose.
 //  Data: app/src/data/sambhashanam.json (data-source/24-sambhashanam), loaded on first open.
 //  Progress is kept in this browser only.
-//  पुनरावृत्तिः (#speak/review, Review.tsx): completed lessons come back on a spaced schedule; every
+//  पुनरावृत्तिः (#speak/review, DailyReview.tsx): completed lessons come back on a spaced schedule; every
 //  mistake made in a lesson's practice goes there too. The Listen step can also run the other way
 //  (meaning → say the Sanskrit).
 // ═══════════════════════════════════════════════════════════════
@@ -23,7 +23,7 @@ import { speak } from "../speech";
 import { KsTop } from "../kosha/Kosha";
 import { FormsView, LessonForms, URL_KEY, colFromUrl } from "./FormLists";
 import { loadForms, LESSON_FORMS, makeFormQuestions } from "./forms";
-import { ReviewView, ReviewCard } from "./Review";
+import { ReviewView, ReviewCard } from "./DailyReview";
 import { addMistake } from "./review";
 import { loadCourse, readProgress, saveProgress, PASS, vocabMeaning, lessonMeanings, words, norm, FIXED, sameMultiset, type Lesson, type Course } from "./course";
 import "../kosha/kosha.css";
