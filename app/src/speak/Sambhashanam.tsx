@@ -100,7 +100,7 @@ const CourseView: React.FC<{ data: Course; progress: Record<string, number>; nex
 
       <button className="sp-formslink" onClick={() => go("forms")}>
         <b className="ks-l-sa">{S("रूपसूची")}</b>
-        <span>Verb-form lists — {S("लट्, लङ्, लुङ्, लृट्, क्त्वा, ल्यप्, तुमुन्, क्त, क्तवतु, तव्यत्")}… for 126 everyday verbs, with a memory test</span>
+        <span>Verb-form lists — {S("लट्, लृट्, लङ्, लुङ्, क्त्वा, ल्यप्, तुमुन्, क्त, क्तवतु, तव्यत्")}… for 126 everyday verbs, with a memory test</span>
         <span className="sp-formsgo">→</span>
       </button>
 

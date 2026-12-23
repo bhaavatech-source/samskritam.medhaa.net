@@ -4,7 +4,7 @@
 //  from the data in src/data, so every play is different.
 // ═══════════════════════════════════════════════════════════════
 import {
-  WORDS, VERBS, KRT, SENTENCES, AVYAYA, AVYAYA_CATS, ERRORS, PADACCHEDA, PADYA, GRAMMAR, PRAKRIYA, padyaMeaning, padyaRoman, anvayaTokens, sentMeaning, sentRoman, VIBHAKTI, VIBHAKTI_EN, VACANA, VACANA_EN, PURUSHA, LAKARA, prayogaLabel, wordKind,
+  WORDS, VERBS, KRT, SENTENCES, AVYAYA, AVYAYA_CATS, ERRORS, PADACCHEDA, PADYA, GRAMMAR, PRAKRIYA, padyaMeaning, padyaRoman, anvayaTokens, sentMeaning, sentRoman, VIBHAKTI, VIBHAKTI_EN, VACANA, VACANA_EN, PURUSHA, LAKARA, prayogaLabel, wordKind, shabdaName,
   shuffle, pick, take, firstSense, wordMeaning, verbMeaning, avyayaMeaning, headForm, tokens,
   type Word, type Verb, type Sentence, type VerbGrid,
 } from "../data";
@@ -65,7 +65,7 @@ function repeat<T>(n: number, make: () => T | null): T[] {
   while (out.length < n && guard++ < n * 30) { const x = make(); if (x) out.push(x); }
   return out;
 }
-const lingaTag = (w: Word) => wordKind(w)[0] || w.cat;   // e.g. अकारान्तः पुंलिङ्गः
+const lingaTag = (w: Word) => wordKind(w)[0] ? shabdaName(w)[0] : w.cat;   // e.g. अकारान्तः पुंलिङ्गः रामशब्दः
 
 // ── question makers ────────────────────────────────────────────
 const meaningQ = (pool: Word[], lang: string) => (): QuizItem | null => {
@@ -410,9 +410,9 @@ export const STATIONS: Station[] = [
     items: lang => mix(10, [meaningQ(BAALA_NOUNS, lang), formQ(BAALA_NOUNS, [0, 1, 2, 3, 4, 5, 6], lang), verbQ(["lat"], "kartari", lang), avyayaQ(lang)]) },
 
   // ───────────── अध्येता ─────────────
-  { id: "a1", region: "ADHYETA", kind: "quiz", title: "लङ्-लोट्-लृट्", en: "Past, command, future", icon: "🕰️", lives: 3, hints: true, rounds: 8,
-    blurb: "अभवत्, भवतु, भविष्यति — past, command and future forms.",
-    items: lang => repeat(8, verbQ(["lan", "lot", "lrt"], "kartari", lang)) },
+  { id: "a1", region: "ADHYETA", kind: "quiz", title: "लृट्-लोट्-लङ्", en: "Future, command, past", icon: "🕰️", lives: 3, hints: true, rounds: 8,
+    blurb: "भविष्यति, भवतु, अभवत् — future, command and past forms.",
+    items: lang => repeat(8, verbQ(["lrt", "lot", "lan"], "kartari", lang)) },
   { id: "a2", region: "ADHYETA", kind: "quiz", title: "सर्वविभक्तयः", en: "All eight cases", icon: "🎯", lives: 3, hints: true, rounds: 8,
     blurb: "Every case, including सम्बोधनम् (हे …), for all kinds of nouns.",
     items: lang => repeat(8, formQ(NOUNS, [0, 1, 2, 3, 4, 5, 6, 7], lang)) },
@@ -451,11 +451,11 @@ export const STATIONS: Station[] = [
 
   // ───────────── निपुणः ─────────────
   { id: "n1", region: "NIPUNA", kind: "quiz", title: "दशलकाराः", en: "All ten lakāras", icon: "🌀", lives: 3, hints: true, rounds: 8,
-    blurb: "लिट्, लुङ्, आशीर्लिङ्, लृङ्… every tense and mood.",
-    items: lang => repeat(8, verbQ(["vidhilin", "lut", "lit", "lun", "asirlin", "lrn"], "kartari", lang)) },
+    blurb: "लिट्, लुट्, आशीर्लिङ्, लुङ्, लृङ्… every tense and mood.",
+    items: lang => repeat(8, verbQ(["lit", "lut", "vidhilin", "asirlin", "lun", "lrn"], "kartari", lang)) },
   { id: "n2", region: "NIPUNA", kind: "quiz", title: "कर्मणि भावे च", en: "Passive & impersonal", icon: "🔄", lives: 3, hints: true, rounds: 8,
     blurb: "पठ्यते, लिख्यते, क्रियते — the passive (कर्मणि) and impersonal (भावे) forms, and which case the doer takes: रामेण ग्रन्थः पठ्यते, रामेण भूयते.",
-    items: lang => mix(8, [verbQ(["lat", "lan", "lot", "vidhilin", "lrt"], "karmani", lang), verbQ(["lat", "lan", "lot", "vidhilin", "lrt"], "karmani", lang), prayogaQ(), bhaveQ()]) },
+    items: lang => mix(8, [verbQ(["lat", "lrt", "lot", "lan", "vidhilin"], "karmani", lang), verbQ(["lat", "lrt", "lot", "lan", "vidhilin"], "karmani", lang), prayogaQ(), bhaveQ()]) },
   { id: "n3", region: "NIPUNA", kind: "quiz", title: "सर्वकृदन्तानि", en: "Every kṛdanta", icon: "🧬", lives: 3, hints: true, rounds: 8,
     blurb: "All twenty suffixes: णमुल्, ण्वुल्, तृच्, घञ्, क्तिन्…",
     items: lang => repeat(8, krtQ(null, lang)) },

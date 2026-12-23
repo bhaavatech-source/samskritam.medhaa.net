@@ -17,6 +17,7 @@ import { WORDS, VIBHAKTI, VACANA, PURUSHA, LAKARA, firstSense, wordMeaning, head
 import { useLang } from "../settings";
 import { useSaDeva } from "../i18n/script";
 import { KsTop } from "../kosha/Kosha";
+import { orderForms, type FormCtx } from "../i18n/formOrder";
 import { GAMES, isSoundOn, setSoundOn, playable, type GameId, type Pair } from "./kit";
 import { TOPICS, stationsOf, topicPairs, loadPlayProgress, savePlayProgress, topicOpen, type Topic } from "./topics";
 import { REGIONS, STATIONS, type Region } from "../game/stations";
@@ -43,9 +44,9 @@ const GANA: Record<number, [string, string]> = {
   1: ["भ्वादिः", "1st class"], 2: ["अदादिः", "2nd class"], 3: ["जुहोत्यादिः", "3rd class"], 4: ["दिवादिः", "4th class"], 5: ["स्वादिः", "5th class"],
   6: ["तुदादिः", "6th class"], 7: ["रुधादिः", "7th class"], 8: ["तनादिः", "8th class"], 9: ["क्र्यादिः", "9th class"], 10: ["चुरादिः", "10th class"], 11: ["णिजन्ताः", "causatives"],
 };
-const PLAY_LAKARAS = ["lat", "lan", "lrt", "lot", "vidhilin"];
+const PLAY_LAKARAS = ["lat", "lrt", "lot", "lan", "vidhilin"];   // in the order they are taught
 const rootMeaning = (r: Root, lang: string) => firstSense(r[4][lang] || r[4].en, 34);
-const cellForms = (c: string) => c.split("|").filter(Boolean);
+const cellForms = (c: string, ctx: FormCtx = {}) => orderForms(c.split("|").filter(Boolean), ctx);
 
 // ── words ──
 const ENDING: Record<string, [string, string]> = {
@@ -129,16 +130,16 @@ const FreePlay: React.FC<{ setBusy: (b: boolean) => void }> = ({ setBusy }) => {
         if (!root) return [];
         const out: Pair[] = [];
         for (const lk of lks) (root[5][lk] ?? []).forEach((c, k) => {
-          const fs = cellForms(c); if (!fs.length) return;
+          const fs = cellForms(c, { lakara: lk, gana: root[2], root: root[1] }); if (!fs.length) return;
           out.push({ q: `${root[1]} · ${LAKARA[lk][0]} · ${PURUSHA[Math.floor(k / 3)]} · ${VACANA[k % 3]}`, a: fs[0], alts: fs, qSa: true, aSa: true });
         });
         return out;
       }
       const seen = new Set<string>(); const out: Pair[] = [];
       for (const r of shuffle(groupRoots)) {
-        const m = rootMeaning(r, lang); const v = cellForms(r[5].lat[0])[0];
+        const m = rootMeaning(r, lang); const v = cellForms(r[5].lat[0], { lakara: "lat", gana: r[2], root: r[1] })[0];
         if (!m || !v || seen.has(m) || seen.has(v)) continue; seen.add(m); seen.add(v);
-        out.push(mode === "with" ? { q: `${r[1]} · ${v}`, a: m, qSa: true, aSa: false, say: v } : { q: m, a: v, alts: cellForms(r[5].lat[0]), qSa: false, aSa: true, say: v });
+        out.push(mode === "with" ? { q: `${r[1]} · ${v}`, a: m, qSa: true, aSa: false, say: v } : { q: m, a: v, alts: cellForms(r[5].lat[0], { lakara: "lat", gana: r[2], root: r[1] }), qSa: false, aSa: true, say: v });
         if (out.length >= 12) break;
       }
       return out;
@@ -194,7 +195,7 @@ const FreePlay: React.FC<{ setBusy: (b: boolean) => void }> = ({ setBusy }) => {
               </select></label></div>
           : <div className="pk-pick"><label>धातुः · Root
               <select value={root?.[0] ?? ""} onChange={e => setRootId(e.target.value)}>
-                {groupRoots.map(r => <option key={r[0]} value={r[0]}>{S(r[1])} ({S(cellForms(r[5].lat[0])[0])}) — {rootMeaning(r, lang)}</option>)}
+                {groupRoots.map(r => <option key={r[0]} value={r[0]}>{S(r[1])} ({S(cellForms(r[5].lat[0], { lakara: "lat", gana: r[2], root: r[1] })[0])}) — {rootMeaning(r, lang)}</option>)}
               </select></label>
               <div className="ks-chips">{PLAY_LAKARAS.filter(l => root?.[5][l]).map(l => (
                 <button key={l} className={lks.includes(l) ? "on" : ""} onClick={() => setLks(lks.includes(l) ? (lks.length > 1 ? lks.filter(x => x !== l) : lks) : [...lks, l])}>

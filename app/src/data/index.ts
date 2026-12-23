@@ -196,10 +196,11 @@ export const VACANA = ["एकवचनम्", "द्विवचनम्", "
 export const VACANA_EN = ["singular", "dual", "plural"];
 export const PURUSHA = ["प्रथमपुरुषः", "मध्यमपुरुषः", "उत्तमपुरुषः"];
 export const PURUSHA_EN = ["3rd person (he/she/it/they)", "2nd person (you)", "1st person (I/we)"];
+/** the ten lakāras in the order they are taught: लट् लिट् लुट् लृट् (लेट्) लोट् लङ् लिङ् (विधि, आशीः) लुङ् लृङ् */
 export const LAKARA: Record<string, [string, string]> = {
-  lat: ["लट्", "present"], lan: ["लङ्", "past (an earlier day)"], lot: ["लोट्", "command"], vidhilin: ["विधिलिङ्", "should / may"],
-  lrt: ["लृट्", "future"], lut: ["लुट्", "future (a later day)"], lit: ["लिट्", "past (long ago, unseen)"],
-  lun: ["लुङ्", "past (any time)"], asirlin: ["आशीर्लिङ्", "blessing"], lrn: ["लृङ्", "conditional"],
+  lat: ["लट्", "present"], lit: ["लिट्", "past (long ago, unseen)"], lut: ["लुट्", "future (a later day)"], lrt: ["लृट्", "future"],
+  lot: ["लोट्", "command"], lan: ["लङ्", "past (an earlier day)"], vidhilin: ["विधिलिङ्", "should / may"], asirlin: ["आशीर्लिङ्", "blessing"],
+  lun: ["लुङ्", "past (any time)"], lrn: ["लृङ्", "conditional"],
 };
 import lakaraJson from "./lakara.json";
 /** what each lakāra means: sūtra, Sanskrit, English, and the term used for it in the thesis (4.8.6) */
@@ -230,6 +231,18 @@ export function antaOf(stem: string): [string, string] {
   }
   const v = ANTA_VOWEL[last] ?? (IAST_C[last] !== undefined ? ANTA_VOWEL[""] : undefined);
   return v ? [`${v[0]}कारान्तः`, `ends in ${v[1]}`] : ["", ""];
+}
+/** the name of a declension as it is taught: "अकारान्तः पुंलिङ्गः रामशब्दः", "नकारान्तः पुंलिङ्गः राजन्-शब्दः"
+ *  (and "rāma: ends in a, masculine") */
+export function shabdaName(w: { w: string; g: string; iast?: string }): [string, string] {
+  const [k, ke] = wordKind(w);
+  const stem = w.w.trim();
+  const name = `${stem}${stem.endsWith("्") ? "-" : ""}शब्दः`;
+  if (w.g === "c") {                    // अस्मद्, युष्मद्, पञ्चन् …: "दकारान्तः अस्मद्-शब्दः (त्रिषु लिङ्गेषु समानः)"
+    const [anta] = antaOf(stem);
+    return [[anta, name].filter(Boolean).join(" ") + ` (${LINGA.c[0]})`, [w.iast, ke].filter(Boolean).join(": ")];
+  }
+  return [[k, name].filter(Boolean).join(" "), [w.iast, ke].filter(Boolean).join(": ")];
 }
 /** "सकारान्तः पुंलिङ्गः" and "ends in s, masculine" */
 export function wordKind(w: { w: string; g: string }): [string, string] {

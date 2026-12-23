@@ -9,6 +9,7 @@ import { GRAMMAR, LAKARA, LAKARA_ORDER, PURUSHA, VACANA } from "../data";
 import { useLang } from "../settings";
 import { useSa } from "../i18n/script";
 import { speak } from "../speech";
+import { orderForms, type FormCtx } from "../i18n/formOrder";
 import "./kosha.css";
 
 // ── SLP1 → Devanāgarī (the tables are stored in SLP1, which is about a third of the size) ──
@@ -53,9 +54,8 @@ export const KRT_SUFFIXES: [string, string, string][] = [
   ["Rvul", "ण्वुल्", "doer"], ["lyuw", "ल्युट्", "the act of"], ["ktin", "क्तिन्", "the act / state of"], ["GaY", "घञ्", "the act of"],
   ["ac", "अच्", "doer / act"], ["ap", "अप्", "the act of"]];
 
-/** split "a|b" into Devanāgarī forms, the usual written form first (तु before तात्, त् before the pausal द्) */
-export const slpForms = (x: string) => x.split("|").filter(Boolean).map(deva).sort((a, b) => rank(a) - rank(b));
-const rank = (f: string) => (f.endsWith("द्") ? 2 : f.endsWith("तात्") ? 1 : 0);
+/** split "a|b" into Devanāgarī forms, the form the tradition teaches first (formOrder.ts; pausal द् spellings left out) */
+export const slpForms = (x: string, ctx: FormCtx = {}) => orderForms(x.split("|").filter(Boolean).map(deva), ctx);
 
 const Say: React.FC<{ t: string }> = ({ t }) => <button className="ks-speak" onClick={() => speak(t)} aria-label={`Listen: ${t}`}>🔊</button>;
 
@@ -108,7 +108,7 @@ export const RupaNirmana: React.FC = () => {
   const lakaras = grid ? LAKARA_ORDER.filter(x => grid[x]) : [];
   const lakara = grid?.[lk] ? lk : lakaras[0];
   const cells = grid && lakara ? grid[lakara] : [];
-  const head = result ? slpForms(result.tin.kartari_P?.lat?.[0] || result.tin.kartari_A?.lat?.[0] || "")[0] ?? "" : "";
+  const head = result && root ? slpForms(result.tin.kartari_P?.lat?.[0] || result.tin.kartari_A?.lat?.[0] || "", { lakara: "lat", gana: root[0], root: root[2] })[0] ?? "" : "";
 
   return (
     <div className="ks-card rn">
@@ -152,7 +152,7 @@ export const RupaNirmana: React.FC = () => {
           <div className="ks-table-wrap"><table className="ks-table">
             <thead><tr><th>{S("पुरुषः")}</th>{VACANA.map(n => <th key={n}>{S(n)}</th>)}</tr></thead>
             <tbody>{PURUSHA.map((p, pi) => <tr key={p}><th>{S(p)}</th>{[0, 1, 2].map(ni => {
-              const f = slpForms(cells[pi * 3 + ni] || "");
+              const f = slpForms(cells[pi * 3 + ni] || "", { lakara, gana: root[0], root: root[2], passive: md === "karmani" || md === "bhave" });
               return f.length ? <td key={ni} className="ks-form">{S(f[0])}{f.length > 1 && <span className="ks-alt"> / {f.slice(1).map(x => S(x)).join(" / ")}</span>}</td>
                 : <td key={ni} className="ks-empty">—</td>;
             })}</tr>)}</tbody>

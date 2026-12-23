@@ -1,10 +1,11 @@
 // ═══════════════════════════════════════════════════════════════
 //  speak/forms.ts — the verb-form lists of सम्भाषणम् (data and helpers).
-//  126 everyday roots: six tenses (लट्, लङ्, लुङ्, लृट्, लोट्, विधिलिङ्; all nine forms,
+//  126 everyday roots: six tenses (लट्, लृट्, लोट्, लङ्, विधिलिङ्, लुङ्; all nine forms,
 //  परस्मैपद and/or आत्मनेपद) and nine kṛdantas (क्त्वा … शानच्).
 //  Data: app/src/data/sambhashanam_forms.json (data-source/24-sambhashanam/build_forms.py).
 // ═══════════════════════════════════════════════════════════════
 import { shuffle } from "../data";
+import { orderCell } from "../i18n/formOrder";
 import formsUrl from "../data/sambhashanam_forms.json?url";
 
 export type Voice = "P" | "A";
@@ -18,22 +19,27 @@ export type FormsData = { cols: Record<string, [string, string, string]>; verbs:
 
 let pending: Promise<FormsData> | null = null;
 export function loadForms(): Promise<FormsData> {
-  pending ??= fetch(formsUrl).then(r => { if (!r.ok) throw new Error(`Could not load the verb forms (HTTP ${r.status}).`); return r.json(); });
+  pending ??= fetch(formsUrl).then(r => { if (!r.ok) throw new Error(`Could not load the verb forms (HTTP ${r.status}).`); return r.json(); })
+    .then((d: FormsData) => {   // alternatives in the order the tradition teaches them (formOrder.ts)
+      for (const v of d.verbs) for (const ls of Object.values(v.t)) for (const [L, cells] of Object.entries(ls ?? {}))
+        (ls as Record<string, string[]>)[L] = (cells as string[]).map(c => orderCell(c, { lakara: L, gana: v.g, root: v.w }));
+      return d;
+    });
   pending.catch(() => { pending = null; });
   return pending;
 }
 
-export const TENSES = ["lat", "lan", "lun", "lrt", "lot", "vidhilin"] as const;
+export const TENSES = ["lat", "lrt", "lot", "lan", "vidhilin", "lun"] as const;   // in the order they are taught
 export const KRTS = ["क्त्वा", "ल्यप्", "तुमुन्", "क्त", "क्तवतु", "तव्यत्", "अनीयर्", "शतृ", "शानच्"] as const;
 export const isTense = (c: string) => (TENSES as readonly string[]).includes(c);
 /** the columns of the one-line-per-verb overview */
-export const OVERVIEW = ["lat", "lan", "lun", "lrt", "क्त्वा", "तुमुन्", "क्त", "क्तवतु", "तव्यत्"];
+export const OVERVIEW = ["lat", "lrt", "lan", "lun", "क्त्वा", "तुमुन्", "क्त", "क्तवतु", "तव्यत्"];
 
 /** which lists belong to which lesson */
 export const LESSON_FORMS: Record<string, string[]> = {
   "1-04": ["lat"], "1-05": ["lat"], "1-14": ["lot"], "1-15": ["lrt"], "1-16": ["क्त्वा"], "1-17": ["तुमुन्"],
   "1-18": ["क्तवतु"], "1-19": ["क्त"], "1-20": ["तव्यत्", "अनीयर्"], "2-02": ["lan"], "2-03": ["lan"], "2-04": ["vidhilin"],
-  "2-10": ["ल्यप्"], "2-11": ["क्त्वा", "ल्यप्", "तुमुन्"], "2-15": ["शतृ", "शानच्"], "2-16": ["lat", "lan", "lrt", "क्तवतु"],
+  "2-10": ["ल्यप्"], "2-11": ["क्त्वा", "ल्यप्", "तुमुन्"], "2-15": ["शतृ", "शानच्"], "2-16": ["lat", "lrt", "lan", "क्तवतु"],
   "3-04": ["lun"],
 };
 

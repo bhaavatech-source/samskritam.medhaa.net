@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
 //  kosha/RupaSarani.tsx — रूपसारणी: two big tables of verb forms, like a spreadsheet.
-//    तिङन्तसारणी — one row per root × voice × lakāra (लट् लङ् लुङ् लृट् लोट् विधिलिङ्), the nine forms across
+//    तिङन्तसारणी — one row per root × voice × lakāra (लट् लृट् लोट् लङ् विधिलिङ् लुङ्), the nine forms across
 //    कृदन्तसारणी — one row per root, the twenty kṛdantas across
 //  Rows and columns can be shown or hidden (lakāra, voice, gaṇa, person, number, kṛdanta, single rows),
 //  and the table as it is shown — or the whole of it — downloads as a PDF (print window) or an Excel file.
@@ -11,6 +11,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useLang } from "../settings";
 import { useSa, useSaDeva } from "../i18n/script";
 import { downloadXlsx, type XlsxSheet } from "./xlsx";
+import { orderCell } from "../i18n/formOrder";
 import dataUrl from "../data/rupa_sarani.json?url";
 
 type Voice = "P" | "A";
@@ -29,7 +30,14 @@ type SaraniData = { lak: [string, string, string][]; krt: [string, string, strin
 
 let pending: Promise<SaraniData> | null = null;
 function loadSarani(): Promise<SaraniData> {
-  pending ??= fetch(dataUrl).then(r => { if (!r.ok) throw new Error(`Could not load the form tables (HTTP ${r.status}).`); return r.json(); });
+  pending ??= fetch(dataUrl).then(r => { if (!r.ok) throw new Error(`Could not load the form tables (HTTP ${r.status}).`); return r.json(); })
+    .then((d: SaraniData) => {   // lakāras and alternatives in the order the tradition teaches them (formOrder.ts)
+      const TRAD = ["lat", "lit", "lut", "lrt", "lot", "lan", "vidhilin", "asirlin", "lun", "lrn"];
+      d.lak.sort((a, b) => TRAD.indexOf(a[0]) - TRAD.indexOf(b[0]));
+      for (const r of d.roots) for (const ls of Object.values(r.t)) for (const [L, cells] of Object.entries(ls ?? {}))
+        if (cells) (ls as Record<string, string[]>)[L] = cells.map(c => orderCell(c, { lakara: L, gana: r.g, root: r.w }));
+      return d;
+    });
   pending.catch(() => { pending = null; });
   return pending;
 }
@@ -92,7 +100,7 @@ const toSheet = (t: Table, name: string): XlsxSheet => ({ name, groups: t.groups
 
 // ═══ तिङन्तसारणी ═══
 type TinState = { lak: string[]; voices: Voice[]; pers: number[]; nums: number[]; showM: boolean; showG: boolean; byLak: boolean; m3?: boolean };
-const TIN_ALL: TinState = { lak: ["lat", "lan", "lun", "lrt", "lot", "vidhilin"], voices: ["P", "A"], pers: [0, 1, 2], nums: [0, 1, 2], showM: true, showG: true, byLak: false };
+const TIN_ALL: TinState = { lak: ["lat", "lrt", "lot", "lan", "vidhilin", "lun"], voices: ["P", "A"], pers: [0, 1, 2], nums: [0, 1, 2], showM: true, showG: true, byLak: false };
 type TinRow = { key: string; r: SaraniRoot; v: Voice; L: string; f: string[] };
 
 function tinRows(d: SaraniData, roots: SaraniRoot[], s: TinState): TinRow[] {

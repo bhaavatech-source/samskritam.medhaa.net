@@ -11,6 +11,7 @@ import { FlagButton } from "../FlagUI";
 import { useLang } from "../settings";
 import { useSa } from "../i18n/script";
 import { speak } from "../speech";
+import { orderCell } from "../i18n/formOrder";
 import "./kosha.css";
 
 const U = GRAMMAR.upasarga;
@@ -120,7 +121,8 @@ const ComboForms: React.FC<{ c: UpasargaCombo }> = ({ c }) => {
     <div className="ks-table-wrap"><table className="ks-table">
       <thead><tr><th>{S("पुरुषः")}</th>{VACANA.map(n => <th key={n}>{S(n)}</th>)}</tr></thead>
       <tbody>{PURUSHA.map((p, pi) => <tr key={p}><th>{S(p)}</th>{[0, 1, 2].map(ni => {
-        const f = cells[pi * 3 + ni];
+        const raw = cells[pi * 3 + ni];
+        const f = raw ? orderCell(raw, { lakara, gana: c.g, root: c.d, passive: md === "karmani" || md === "bhave" }) : raw;
         return f ? <td key={ni} className="ks-form">{S(f.split(" / ")[0])}{f.includes(" / ") && <span className="ks-alt"> / {f.split(" / ").slice(1).map(x => S(x)).join(" / ")}</span>}
           <FlagButton t={{ kind: "grammar", id: c.id, field: `${md}:${lakara}:${pi},${ni}`, value: f, where: `${c.w} — ${MODE[md] ?? md} ${LAKARA[lakara][0]} ${p} ${VACANA[ni]}` }} /></td>
           : <td key={ni} className="ks-empty">—</td>;

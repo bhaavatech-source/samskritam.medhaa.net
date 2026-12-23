@@ -216,7 +216,7 @@ const LK_POS: Record<string, { x?: number; mood?: number; tag: string }> = {
   lat: { x: 50, tag: "now" }, lrt: { x: 66, tag: "future, any time" }, lut: { x: 84, tag: "future, not today" },
   lot: { mood: 0, tag: "command, request" }, vidhilin: { mood: 1, tag: "should, may" }, asirlin: { mood: 2, tag: "blessing" }, lrn: { mood: 3, tag: "if … would have" },
 };
-const LK_SEQ = ["lat", "lun", "lan", "lit", "lrt", "lut", "lot", "vidhilin", "asirlin", "lrn"];
+const LK_SEQ = ["lat", "lit", "lut", "lrt", "lot", "lan", "vidhilin", "asirlin", "lun", "lrn"];   // in the order they are taught
 export const LakaraScene: React.FC = () => {
   const S = useSaDeva(); const lang = useLang();
   const verbs = P_VERBS().filter(v => LK_SEQ.every(l => v.P![l]));

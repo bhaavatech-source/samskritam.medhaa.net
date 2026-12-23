@@ -6,7 +6,7 @@
 // ═══════════════════════════════════════════════════════════════
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
-  WORDS, GRAMMAR, loadDhatu400Data, SENTENCES, AVYAYA, AVYAYA_CATS, ERRORS, LANGS, VIBHAKTI, VIBHAKTI_EN, VACANA, PURUSHA, LAKARA, LAKARA_ORDER, LAKARA_INFO, wordKind,
+  WORDS, GRAMMAR, loadDhatu400Data, SENTENCES, AVYAYA, AVYAYA_CATS, ERRORS, LANGS, VIBHAKTI, VIBHAKTI_EN, VACANA, PURUSHA, LAKARA, LAKARA_ORDER, LAKARA_INFO, wordKind, shabdaName,
   wordMeaning, avyayaMeaning, sentMeaning, sentRoman, VACANA_EN, type Word, type Avyaya,
   type Dhatu400, type Dhatu400Conjugation, type Dhatu400Krt, type Dhatu400KrtForm, type UpasargaCombo,
 } from "../data";
@@ -37,6 +37,7 @@ import "./kosha.css";
 import { PlayLink } from "../play/Play";
 import { FormFinder } from "../search/FormFinder";
 import { RupaSarani } from "./RupaSarani";
+import { orderForms } from "../i18n/formOrder";
 
 /** the id after the view in the address (#verbs/MDH-272 → MDH-272), as left by a search result */
 const hashId = (): string | null => { try { return decodeURIComponent(location.hash.slice(1).split("/")[1] ?? "") || null; } catch { return null; } };
@@ -141,7 +142,7 @@ const WordDetail: React.FC<{ w: Word }> = ({ w }) => {
     <div className="ks-card">
       <div className="ks-head">
         <h3>{S(w.d[0]?.[0] || w.w)}</h3><Speak t={w.d[0]?.[0] || w.w} />
-        <span className="ks-sub">{S(w.w)} · {w.iast} · <b className="ks-kind">{S(wordKind(w)[0])}</b> ({wordKind(w)[1]}) · {w.cat}</span>
+        <span className="ks-sub"><b className="ks-kind">{S(shabdaName(w)[0])}</b> · {shabdaName(w)[1]} · {w.cat}</span>
         {w.cat !== "participle" && <PlayLink kind="w" id={w.id} />}
         <button type="button" className="ks-list-toggle" onClick={downloadPdf}>⬇ This Shabda + meanings (PDF)</button>
       </div>
@@ -310,6 +311,7 @@ const Dhatu400Detail: React.FC<{ v: Dhatu400; krt?: Dhatu400Krt }> = ({ v, krt }
     };
     const formTables: ReferencePdfTable[] = choices.flatMap(([, modeLabel, modeForms]) =>
       modeForms ? LAKARA_ORDER.flatMap(lakaraKey => {
+        const passive = modeLabel.startsWith("कर्मणि") || modeLabel.startsWith("भावे");
         const conjugation = modeForms[lakaraKey];
         if (!conjugation) return [];
         const grid = conjugation.conjugation_grid;
@@ -323,7 +325,7 @@ const Dhatu400Detail: React.FC<{ v: Dhatu400; krt?: Dhatu400Krt }> = ({ v, krt }
             ...numberKeys.map(number => {
               const cell = grid[personKeys[personIndex]]?.[number];
               if (!cell?.form) return "—";
-              const forms = [cell.form, ...(cell.variants ?? [])].map(S).join(" / ");
+              const forms = orderForms([cell.form, ...(cell.variants ?? [])], { lakara: lakaraKey, gana: v.gana, root: v.lemma, passive }).map(S).join(" / ");
               const glosses = [
                 cell.meanings?.en ? `English: ${cell.meanings.en}` : "",
                 cell.meanings?.hi ? `हिन्दी: ${cell.meanings.hi}` : "",
@@ -359,7 +361,7 @@ const Dhatu400Detail: React.FC<{ v: Dhatu400; krt?: Dhatu400Krt }> = ({ v, krt }
     <div className="ks-card">
       <div className="ks-head">
         <h3>{S(v.lemma)}</h3><Speak t={v.lemma} />
-        <span className="ks-sub">{v.iast} · {v.gana} · {v.pada} · {v.transitivity} · {v.dhatupatha.code}</span>
+        <span className="ks-sub"><b className="ks-kind">{S([`${v.lemma} ${v.dhatupatha.artha ?? ""}`.trim(), v.gana, v.pada].filter(Boolean).join(" · "))}</b> · {S(v.transitivity)} · {v.iast} · {v.dhatupatha.code}</span>
         <PlayLink kind="d" id={v.id} />
         <button type="button" className="ks-list-toggle" onClick={downloadPdf}>Download this Dhātu PDF</button>
       </div>
@@ -382,7 +384,8 @@ const Dhatu400Detail: React.FC<{ v: Dhatu400; krt?: Dhatu400Krt }> = ({ v, krt }
               const cell = personGrid?.[number];
               if (!cell?.form) return <td key={number} className="ks-empty">—</td>;
               const gloss = cell.meanings?.[lang] || cell.meanings?.en || "";
-              return <td key={number} className="ks-form">{S(cell.form)}{cell.variants?.length ? <span className="ks-alt"> / {cell.variants.map(S).join(" / ")}</span> : null}
+              const alts = orderForms([cell.form, ...(cell.variants ?? [])], { lakara, gana: v.gana, root: v.lemma, passive: selected[0] === "karmani" || selected[0] === "bhave" });
+              return <td key={number} className="ks-form">{S(alts[0])}{alts.length > 1 ? <span className="ks-alt"> / {alts.slice(1).map(S).join(" / ")}</span> : null}
                 <FlagButton t={{ kind: "verb", id: v.id, field: `${selected[0]}:${lakara}:${pi},${ni}`, value: cell.form, where: `${v.lemma} — ${selected[1]} ${LAKARA[lakara][0]} ${person} ${VACANA[ni]}` }} />
                 <span className="ks-gloss" dir="auto">{gloss}{gloss && <RomS t={gloss} l="en" />}</span>
               </td>;
@@ -433,7 +436,7 @@ type ReferencePdfEntry = {
 type ReferencePdfTable = { title: string; headers: string[]; rows: string[][] };
 
 function wordPdfEntry(w: Word, S: (text: string | undefined | null) => string): ReferencePdfEntry {
-  const [genderSa, genderEn] = wordKind(w);
+  const [genderSa, genderEn] = shabdaName(w);
   return {
     id: w.id,
     type: "शब्दः · Noun",

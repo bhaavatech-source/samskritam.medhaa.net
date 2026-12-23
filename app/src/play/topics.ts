@@ -28,7 +28,7 @@ export const TOPICS: Topic[] = [
   { id: "t-sandhi1", level: "ADHYETA", sa: "सन्धिः समासः च", en: "Sandhi & compounds", icon: "🪢", stations: ["a8", "a9", "a10"], blurb: "Vowel sandhi, the four kinds of compound, and vigrahas." },
   { id: "t-adhyeta-boss", level: "ADHYETA", sa: "अध्येतृ-परीक्षा", en: "Adhyetā challenge", icon: "👑", stations: ["a7"], boss: true, blurb: "Cases, pronouns, tenses and participles, against the clock." },
   // ── निपुणः ──
-  { id: "t-lakara", level: "NIPUNA", sa: "लकाराः प्रयोगाः च", en: "All lakāras & the passive", icon: "🌀", stations: ["n1", "n2"], blurb: "लिट्, लुङ्, आशीर्लिङ्, लृङ्; कर्मणि and भावे." },
+  { id: "t-lakara", level: "NIPUNA", sa: "लकाराः प्रयोगाः च", en: "All lakāras & the passive", icon: "🌀", stations: ["n1", "n2"], blurb: "लिट्, लुट्, आशीर्लिङ्, लुङ्, लृङ्; कर्मणि and भावे." },
   { id: "t-krt2", level: "NIPUNA", sa: "कृत्प्रत्ययाः", en: "Every kṛdanta", icon: "🧬", stations: ["n3", "n8"], blurb: "All twenty kṛt suffixes, and which suffix made the word." },
   { id: "t-shloka", level: "NIPUNA", sa: "श्लोकाः", en: "Ślokas", icon: "📜", stations: ["n3b", "n3c", "n3d"], blurb: "Split a śloka, put it in prose order, name the kārakas." },
   { id: "t-sandhi2", level: "NIPUNA", sa: "सन्धयः समासाः च", en: "Every sandhi & tatpuruṣa", icon: "⛓️", stations: ["n5", "n6", "n7"], blurb: "All sandhis, splitting them, and the kinds of tatpuruṣa." },

@@ -22,7 +22,7 @@ K400 = {r['dhatu_id']: r for r in load(os.path.join(ROOT, 'dhatu_400_krt.json'))
 KRT = load(os.path.join(DATA, 'krt.json'))
 SPF = load(os.path.join(DATA, 'sambhashanam_forms.json'))
 
-LAK = ['lat', 'lan', 'lun', 'lrt', 'lot', 'vidhilin']
+LAK = ['lat', 'lrt', 'lot', 'lan', 'vidhilin', 'lun']   # in the order they are taught
 LAK_NAMES = {'lat': ['लट्', 'Present'], 'lan': ['लङ्', 'Past (imperfect)'], 'lun': ['लुङ्', 'Past (aorist)'],
              'lrt': ['लृट्', 'Future'], 'lot': ['लोट्', 'Imperative'], 'vidhilin': ['विधिलिङ्', 'Should / may']}
 # the twenty kṛdantas, in teaching order, with their group
