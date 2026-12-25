@@ -41,7 +41,7 @@ export const SuffixScene: React.FC<{ p: string; it: string; rem: string }> = ({ 
   const r = s.i > 0 ? roots[s.i - 1] : null;
   return (
     <div className="an-scene">
-      <div className="an-scene-title">🎬 {S(p)} · what joins the root</div>
+      <div className="an-scene-title">{S(p)} · what joins the root</div>
       <div className="kr-suf" key={`s${s.i === 0 ? 0 : 1}`}>
         {snd.map((x, i) => <span key={i} className={`kr-snd ks-l-sa ${marked.has(i) ? "it" : "keep"} ${s.i > 0 && marked.has(i) ? "gone" : ""}`}>{S(x)}</span>)}
         <span className="kr-arrow">→</span><span className="kr-rem ks-l-sa">{S(rem)}</span>

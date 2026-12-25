@@ -73,10 +73,10 @@ export const SamskritaVak: React.FC = () => {
         <div className={`vak-status ${online === true ? "is-online" : online === false ? "is-offline" : ""}`}>
           <span className="vak-status-dot" />
           {online === null
-            ? "Checking speech engine…"
+            ? "Checking the voice…"
             : online
-              ? "Speech engine connected"
-              : "Speech engine unavailable"}
+              ? "Voice ready"
+              : "Voice not available right now"}
         </div>
       </section>
 

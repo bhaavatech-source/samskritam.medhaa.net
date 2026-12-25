@@ -157,7 +157,7 @@ export const SearchAnything: React.FC<{ onNavigate: (section: SearchSection) => 
       <FormFinder q={query} />
 
       {loading && <p className="sa-status" role="status">Searching all site content…</p>}
-      {error && <p className="sa-error" role="alert">Search could not load all site content: {error}</p>}
+      {error && <p className="sa-error" role="alert">Some sections could not be searched just now. Please reload the page.</p>}
       {!loading && !error && terms.length > 0 && (
         <>
           <p className="sa-count" role="status">{results.length ? `${results.length} results` : "No results"} for “{query.trim()}”</p>

@@ -59,7 +59,7 @@ export const FormFinder: React.FC<{ q: string; onRoot?: (mdh: string) => void; o
         return [...byRoot.entries()].map(([r, hs]) => (
           <div key={`${i}-${r}`} className="ff-row">
             <p className="ff-split">{pre.length > 0 && <>{S(pre.join(" + "))} + </>}{a.base ? <b>{S(toDeva(a.base))}</b> : <>{S(roots[r][1])} → <b>{S(word)}</b></>}
-              {a.declined && <span className="ks-l-en"> — {S(word)} is another case or gender of it</span>}{a.checked ? <span className="ff-ok" title="Confirmed by the root's vidyut-prakriya forms">✓</span>
+              {a.declined && <span className="ks-l-en"> — {S(word)} is another case or gender of it</span>}{a.checked ? <span className="ff-ok" title="Found in the root's full table of forms">✓</span>
                 : <span className="ff-maybe" title="Two upasargas: the split is shown, but this combination is not in the tables">?</span>}</p>
             <p className="ff-root"><button className="sh-link" onClick={() => openRoot(roots[r][3])}>{S(roots[r][1])}</button> <span className="ks-l-en">{roots[r][2]}</span></p>
             <ul className="ff-cells">{hs.map((h, j) => <li key={j}>{SANADI[h.prayoga[0]] && h.prayoga.length === 2 &&
@@ -73,7 +73,7 @@ export const FormFinder: React.FC<{ q: string; onRoot?: (mdh: string) => void; o
           <p className="ff-root"><button className="sh-link" onClick={() => openWord(n.w.id)}>{S(n.w.w)}</button> <span className="ks-l-en">{S(n.w.cat === "pronoun" ? "सर्वनाम" : "नाम")}</span></p>
           <ul className="ff-cells"><li>{S(VIBHAKTI[n.vib])} <span className="ks-l-en">{VIBHAKTI_EN[n.vib]}</span> · {S(VACANA[n.vac])} <span className="ks-l-en">{VACANA_EN[n.vac]}</span></li></ul>
         </div>))}
-      {vs.length > 0 && <p className="ks-l-en ff-note">Verb forms: vidyut-prakriya forms of {roots.length} roots, with their causatives and desideratives, plain or with any of the 22 upasargas (✓ = confirmed by those forms).</p>}
+      {vs.length > 0 && <p className="ks-l-en ff-note">Verb forms: the full tables of {roots.length} roots, with their causatives and desideratives, plain or with any of the 22 upasargas (✓ = found in those tables).</p>}
     </div>
   );
 };

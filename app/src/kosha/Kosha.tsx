@@ -174,7 +174,7 @@ const WordDetail: React.FC<{ w: Word }> = ({ w }) => {
         </table>
       </div>
       <p className="ks-note">🌐 The line under each form is its meaning in <b>{LANGS[lang]}</b>{lang === "en" ? "" : ", built from that language's case pattern"}.</p>
-      {w.ch > 0 && <p className="ks-note">🔁 {w.ch} forms in this table were regenerated with the Pāṇinian engine and differ from the old table — please check them first.</p>}
+      {w.ch > 0 && <p className="ks-note rv-only">🔁 {w.ch} forms in this table were regenerated with the Pāṇinian engine and differ from the old table — please check them first.</p>}
       <h4>सर्वभाषासु अर्थाः · Meaning in every language <small className="rv-only">(label = source; <b>draft</b> needs the most checking)</small></h4>
       <div className="ks-meanings">
         {langs.map(k => (
@@ -569,10 +569,10 @@ export const VerbBook: React.FC = () => {
     });
     return () => { active = false; };
   }, []);
-  if (loadError) return <div className="ks"><KsTop title="धातुकोशः" en="Verb book" sub="The expanded verb data could not be loaded." />
+  if (loadError) return <div className="ks"><KsTop title="धातुकोशः" en="Verb book" sub="The verbs could not be opened. Please check the connection and reload the page." />
     <p className="ks-note" role="alert">{loadError}</p></div>;
   if (!data) return <div className="ks"><KsTop title="धातुकोशः" en="Verb book" sub="Loading the expanded dhātu data…" />
-    <p className="ks-note" role="status">Loading 400-root verb and participle data…</p></div>;
+    <p className="ks-note" role="status">Opening the verbs…</p></div>;
   const { tinanta, krt } = data;
   type VerbBookItem = { kind: "root"; v: Dhatu400 } | { kind: "combo"; c: (typeof GRAMMAR.upasarga.combos)[number] };
   const verbItems: VerbBookItem[] = [
@@ -662,7 +662,7 @@ export const VerbBook: React.FC = () => {
                   <p className="ks-main-meaning" dir="auto">{meaning[lang] || x.c.m.en}</p>
                   {root
                     ? <PrefixedKrtTable items={[x.c]} root={root} />
-                    : <p className="ks-note">The matching root is not available for generated कृत् रूपाणि.</p>}
+                    : <p className="ks-note">The कृत् forms of this root are not available yet.</p>}
                   <p className="ks-id">{x.c.id}</p>
                 </div>;
               })()} />}

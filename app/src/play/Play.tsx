@@ -36,7 +36,7 @@ import "./play.css";
 type Root = [string, string, number, string, Record<string, string>, Record<string, string[]>];
 let rootsP: Promise<Root[]> | null = null;
 function loadRoots(): Promise<Root[]> {
-  rootsP ??= fetch(playDhatuUrl).then(r => { if (!r.ok) throw new Error(`Could not load the roots (HTTP ${r.status}).`); return r.json(); }).then(d => d.roots as Root[]);
+  rootsP ??= fetch(playDhatuUrl).then(r => { if (!r.ok) throw new Error("The roots could not be opened. Please reload the page."); return r.json(); }).then(d => d.roots as Root[]);
   rootsP.catch(() => { rootsP = null; });
   return rootsP;
 }

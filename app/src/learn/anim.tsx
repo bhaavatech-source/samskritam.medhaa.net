@@ -51,7 +51,7 @@ export const Controls: React.FC<{ s: Steps; label?: string }> = ({ s, label }) =
 
 /** a frame around a scene, with its title */
 export const Scene: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <div className="an-scene"><div className="an-scene-title">🎬 {title}</div>{children}</div>
+  <div className="an-scene"><div className="an-scene-title">{title}</div>{children}</div>
 );
 
 /** a form; the part that differs from the previous form lights up */
@@ -80,7 +80,7 @@ export const ShabdaScene: React.FC = () => {
   const v = Math.floor(s.i / 3), n = s.i % 3;            // row by row: प्रथमा एक, द्वि, बहु, द्वितीया …
   const form = (v === 7 ? "हे " : "") + (w.d[n]?.[v] || "—");
   return (
-    <Scene title="प्रातिपदिकम् + सुप् = पदम् · Watch a noun take its 24 forms">
+    <Scene title="प्रातिपदिकम् + सुप् = पदम् · One noun, 24 forms">
       <div className="an-pick">{words.map(x => <button key={x.id} className={x.id === wid ? "on" : ""} onClick={() => { setWid(x.id); s.go(0); }}>{S(x.w)}</button>)}</div>
       <div className="an-eq" key={`${wid}-${s.i}`}>
         <span className="an-tile an-stem ks-l-sa">{S(w.w)}</span>

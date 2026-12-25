@@ -157,7 +157,7 @@ const PadacchedaTab: React.FC = () => {
           <h4>पदच्छेदः · The words</h4>
           <div className="ks-padas">{p.padas.map((w, k) => <span key={k}>{S(w)}</span>)}</div>
           <FlagButton t={{ kind: "sentence", id: p.id, field: "padaccheda", value: p.padas.join(", "), where: `${p.id} — padaccheda` }} label="Report" />
-          <p className="ks-id">{p.id} · Vālmīki Rāmāyaṇa (Gold data)</p>
+          <p className="ks-id">{p.id} · Vālmīki Rāmāyaṇa</p>
         </div>)} />
   </>);
 };

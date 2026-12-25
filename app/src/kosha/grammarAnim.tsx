@@ -109,7 +109,7 @@ export const ExampleScene: React.FC<{ title: string; items: { name: string; en: 
   if (!cur) return null;
   return (
     <div className="an-scene">
-      <div className="an-scene-title">🎬 {title}</div>
+      <div className="an-scene-title">{title}</div>
       <div className="ga-tabs">{ok.map((x, k) => <button key={x.name} className={k === s.i ? "on" : ""} onClick={() => s.go(k)}><span className="ks-l-sa">{S(x.name)}</span></button>)}</div>
       <div key={s.i}><SandhiJoin a={cur.p!.a} b={cur.p!.b} r={cur.p!.r} S={S} /></div>
       <p className="an-cap" key={`c${s.i}`}><b className="ks-l-sa">{S(cur.name)}</b> — {cur.en}</p>
@@ -131,7 +131,7 @@ export const SandhiExamples: React.FC<{ rule: SandhiRule; at?: [number, number] 
   const e = rule.ex[s.i];
   return (
     <div className="an-scene" ref={box}>
-      <div className="an-scene-title">🎬 {S(rule.name)} · watch the sounds meet</div>
+      <div className="an-scene-title">{S(rule.name)} · how the sounds meet</div>
       <div key={`${rule.id}-${s.i}`}><SandhiJoin a={e.a} b={e.b} r={e.r} S={S} /></div>
       <p className="an-cap ks-l-sa" key={`c${s.i}`}>{S(rule.sutra)}{e.note ? ` · ${S(e.note)}` : ""}</p>
       <Controls s={s} label={`${s.i + 1} / ${rule.ex.length}`} />
@@ -186,7 +186,7 @@ export const CompoundScene: React.FC<{ e: Samasa; title?: string }> = ({ e, titl
   const dom = dominanceOf(e.m);
   return (
     <div className="an-scene">
-      <div className="an-scene-title">🎬 {title ?? `${S(e.w)} · how the compound is made`}</div>
+      <div className="an-scene-title">{title ?? `${S(e.w)} · how the compound is made`}</div>
       <div className="ga-cstage" key={`${e.w}-${step}`}>
         {step === 0 && <div className="ga-phrase ks-l-sa">{e.l.split(/\s+/).map((w, k) => <span key={k} className="ga-pw" style={{ animationDelay: `${k * .15}s` }}>{S(w)}</span>)}</div>}
         {(step === 1 || step === 2) && <div className="ga-phrase">{parts.map((p, k) => (
@@ -235,7 +235,7 @@ export const DominanceScene: React.FC = () => {
   const dom = t?.meaning_dominance ?? ""; const ex = t?.example_laukika ?? "";
   return (
     <div className="an-scene">
-      <div className="an-scene-title">🎬 कस्य अर्थः प्रधानः? · Whose meaning leads</div>
+      <div className="an-scene-title">कस्य अर्थः प्रधानः? · Whose meaning leads</div>
       <div className="ga-dom" key={s.i}>
         <span className={`ga-dw ks-l-sa ${glow.includes(0) ? "lead" : ""}`}>{S(a)}</span>
         <span className={`ga-dw ks-l-sa ${glow.includes(1) ? "lead" : ""}`}>{S(b)}</span>

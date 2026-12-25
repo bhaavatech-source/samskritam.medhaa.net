@@ -34,7 +34,7 @@ function useForms() {
 
 const Say: React.FC<{ t: string }> = ({ t }) => <button className="ks-speak" onClick={e => { e.stopPropagation(); speak(t); }} aria-label={`Listen: ${t}`}>🔊</button>;
 
-/** the forms in one cell of a list: "करोति · कुरुते", with परस्मै / आत्मने or the prefix of ल्यप् */
+/** the forms in one cell of a list: "करोति · कुरुते" (परस्मैपद first), or with the prefix of ल्यप् */
 const Cell: React.FC<{ v: FormVerb; col: string }> = ({ v, col }) => {
   const S = useSaDeva();
   const fs = cellForms(v, col);
@@ -61,7 +61,7 @@ export const VerbCard: React.FC<{ v: FormVerb; d: FormsData }> = ({ v, d }) => {
       <div className="sp-f-tables">{TENSES.flatMap(c => voicesOf(v, c).map(x => (
         <div key={c + x} className="ks-table-wrap sp-f-tense">
           <table className="ks-karaka">
-            <caption><b className="ks-l-sa">{S(d.cols[c][0])}</b> · {d.cols[c][1]}{voicesOf(v, c).length > 1 ? ` · ${S(x === "P" ? "परस्मैपदम्" : "आत्मनेपदम्")}` : ""}</caption>
+            <caption><b className="ks-l-sa">{S(d.cols[c][0])}</b> · {d.cols[c][1]}</caption>
             <thead><tr><th /> {NUMBERS.map(n => <th key={n}>{S(n)}</th>)}</tr></thead>
             <tbody>{PERSONS.map((p, i) => (
               <tr key={p}><th>{S(p)}</th>{[0, 1, 2].map(j => { const f = v.t[x]![c]![i * 3 + j]; return <td key={j} className="ks-l-sa">{S(f)}</td>; })}</tr>))}
@@ -121,9 +121,8 @@ const TenseNine: React.FC<{ d: FormsData; col: string; rows: FormVerb[] }> = ({ 
                 onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpenId(openId === v.id ? null : v.id); } }}
                 aria-expanded={openId === v.id} title="Tap to see every form of this verb">
                 {k === 0 && <td className="sp-f-n" rowSpan={vs.length}>{n + 1}</td>}
-                {k === 0 && <td rowSpan={vs.length} className="sp-f-verb"><b className="ks-l-sa">{S(v.w)}</b> <small className="sp-f-gana">{v.g}</small> <Say t={vs.map(y => first(v.t[y]![col]![0])).join(", ")} /><br /><small dir="auto">{verbMeaning(v, lang)}</small>
-                  {vs.length > 1 && <small className="sp-f-vo">{S("परस्मै / आत्मने")}</small>}</td>}
-                {v.t[x]![col]!.map((f, i) => <td key={i} className={`ks-l-sa sp-f-9 ${i % 3 === 0 ? "pstart" : ""}`}>{vs.length > 1 && i === 0 && <small className="sp-f-tag">{S(x === "P" ? "परस्मै" : "आत्मने")}</small>}{S(f)}</td>)}
+                {k === 0 && <td rowSpan={vs.length} className="sp-f-verb"><b className="ks-l-sa">{S(v.w)}</b> <small className="sp-f-gana">{v.g}</small> <Say t={vs.map(y => first(v.t[y]![col]![0])).join(", ")} /><br /><small dir="auto">{verbMeaning(v, lang)}</small></td>}
+                {v.t[x]![col]!.map((f, i) => <td key={i} className={`ks-l-sa sp-f-9 ${i % 3 === 0 ? "pstart" : ""}`}>{S(f)}</td>)}
               </tr>))}
             {openId === v.id && <tr className="sp-f-detail"><td colSpan={11}><VerbCard v={v} d={d} /></td></tr>}
           </React.Fragment>);

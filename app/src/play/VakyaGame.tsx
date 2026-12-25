@@ -34,7 +34,7 @@ export const VakyaGame: React.FC = () => {
   const [run, setRun] = useState(0);
   useEffect(() => { loadData().then(setD); }, []);
   const E = useMemo(() => (D ? new Engine(D) : null), [D]);
-  if (!E) return <p className="pk-h">लोड् भवति · Loading…</p>;
+  if (!E) return <p className="pk-h">प्रतीक्षताम् · One moment…</p>;
   if (!mode) return (
     <div className="vk">
       <p className="vk-intro">Make Sanskrit sentences from 3 to 40 words. Every form comes from the site's checked tables; the game only puts each word in the case, gender, number, person and tense its place in the sentence needs. Words are written apart (as in teaching), with ं for म् before a consonant.</p>

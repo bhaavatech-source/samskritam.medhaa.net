@@ -24,6 +24,30 @@ import "./kosha.css";
 const G = GRAMMAR;
 
 // ── सन्धिः ──
+/** the definition verse: the verse, then पदच्छेदः, अन्वयः, word meanings, translation, the name, the sandhis in the verse itself */
+const SlokaExplained: React.FC = () => {
+  const S = useSa();
+  const x = G.sandhi.definition_explained;
+  return (
+    <div className="gr-sloka-box">
+      <p className="gr-sloka">{G.sandhi.definition.split("\n").map((l, i) => <span key={i} className="gr-sloka-line ks-l-sa">{S(l)}</span>)}<Speak t={G.sandhi.definition} /></p>
+      <dl className="gr-sloka-parts">
+        <dt>पदच्छेदः · Word split</dt><dd className="ks-l-sa">{S(x.padaccheda)}</dd>
+        <dt>अन्वयः · Prose order</dt><dd className="ks-l-sa">{S(x.anvaya)}</dd>
+      </dl>
+      <div className="ks-table-wrap"><table className="ks-karaka gr-sloka-words"><tbody>
+        {x.words.map(([w, m]) => <tr key={w}><td className="ks-l-sa">{S(w)}</td><td>{S(m)}</td></tr>)}
+      </tbody></table></div>
+      <p className="gr-sloka-en"><b>भावार्थः · Meaning:</b> {S(x.en)}</p>
+      <p><b>{S("सन्धिः")} — where the name comes from.</b> {S(x.name)}</p>
+      <p><b>The verse itself uses sandhi:</b></p>
+      <div className="ks-table-wrap"><table className="ks-karaka"><tbody>
+        {x.in_verse.map(([j, sp, why]) => <tr key={j}><td className="ks-l-sa">{S(j)}</td><td className="ks-l-sa">{S(sp)}</td><td>{S(why)}</td></tr>)}
+      </tbody></table></div>
+      <p>{S(x.connect)}</p>
+    </div>);
+};
+
 const SandhiTab: React.FC = () => {
   const S = useSa();
   const [grp, setGrp] = useState<string>("all");
@@ -32,9 +56,8 @@ const SandhiTab: React.FC = () => {
     <>
       <details className="ks-method" open>
         <summary>सन्धिः किम्? · What sandhi is</summary>
-        <p className="gr-sloka">{S(G.sandhi.definition)}</p>
-        <p>Sandhi is what happens where two sounds meet — the last sound of one piece and the first of the next. It is one of four things:</p>
-        <ExampleScene title="चत्वारः प्रकाराः · The four kinds, in motion" items={G.sandhi.kinds} />
+        <SlokaExplained />
+        <ExampleScene title="चत्वारः प्रकाराः · The four kinds" items={G.sandhi.kinds} />
         <div className="ks-table-wrap"><table className="ks-karaka"><tbody>{G.sandhi.kinds.map(k => <tr key={k.name}><td className="ks-l-sa">{S(k.name)}</td><td>{k.en}</td><td className="ks-l-sa">{S(k.ex)}</td></tr>)}</tbody></table></div>
         <p className="ks-note-plain">{S(G.sandhi.not_sandhi)}</p>
         <h4>Two places where sandhi happens</h4>
@@ -79,7 +102,7 @@ const SandhiDetail: React.FC<{ r: SandhiRule }> = ({ r }) => {
             <SandhiExamples key={r.id} rule={r} at={at} />
             <h4>उदाहरणानि · Examples ({r.ex.length})</h4>
             <div className="ks-table-wrap"><table className="ks-karaka gr-ex"><tbody>{r.ex.map((e, i) => (
-              <tr key={i} className="ga-row-click" onClick={() => setAt([i, Date.now()])} title="Watch this example"><td className="ks-l-sa">▶ {S(e.a)} + {e.b ? S(e.b) : <i>{S("अवसानम्")} (pause)</i>}</td><td>→</td><td className="ks-l-sa gr-res">{S(e.r)} <Speak t={e.r.split(" / ")[0]} /></td>
+              <tr key={i} className="ga-row-click" onClick={() => setAt([i, Date.now()])} title="Show this example"><td className="ks-l-sa">▶ {S(e.a)} + {e.b ? S(e.b) : <i>{S("अवसानम्")} (pause)</i>}</td><td>→</td><td className="ks-l-sa gr-res">{S(e.r)} <Speak t={e.r.split(" / ")[0]} /></td>
                 <td className="ks-l-en">{e.scope === "int" ? "अन्तरङ्गः" : e.scope === "exc" ? "अपवादः" : "बहिरङ्गः"}{e.note ? ` · ${S(e.note)}` : ""}</td>
                 <td onClick={ev => ev.stopPropagation()}><FlagButton t={{ kind: "grammar", id: `sandhi:${r.id}`, field: "example", value: `${e.a} + ${e.b} = ${e.r}`, where: `${r.name} — example` }} /></td></tr>))}</tbody></table></div>
           </div>

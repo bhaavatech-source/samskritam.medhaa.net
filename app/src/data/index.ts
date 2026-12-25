@@ -301,7 +301,10 @@ export type UpasargaCombo = { id: string; u: string[]; rows: string[]; d: string
 export type TaddhitaPratyaya = { id: string; p: string; g: string; lv: string; it: string; rem: string; eff: string; sutra: string; num: string; vidh: string;
   m: Record<string, string>; rules: string[]; ex: { b: string; w: string; m: Record<string, string>; note: string; chk: string }[] };
 export type Grammar = {
-  sandhi: { definition: string; kinds: { name: string; en: string; ex: string }[]; not_sandhi: string; layers: { name: string; en: string; ex: string }[];
+  sandhi: { definition: string;
+    /** the definition verse explained: word split, prose order, word meanings, translation, the name, the sandhis inside the verse, the link to the four kinds */
+    definition_explained: { padaccheda: string; anvaya: string; words: [string, string][]; en: string; name: string; in_verse: [string, string, string][]; connect: string };
+    kinds: { name: string; en: string; ex: string }[]; not_sandhi: string; layers: { name: string; en: string; ex: string }[];
     questions: { q: string; en: string }[]; groups: Record<string, [string, string]>; rules: SandhiRule[]; stages: { title: string; steps: [string, string][]; note: string }[] };
   samasa: { definition: Record<string, string>; vigraha: { definition: string; types: { type: string; details: string }[] };
     occurrence: { title: string; types: { name: string; definition: string }[] }; count: { title: string; types: { name: string; definition: string; note?: string }[] };

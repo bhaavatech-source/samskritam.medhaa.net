@@ -54,7 +54,7 @@ export function verbMeaning(v: FormVerb, lang: string): string {
 export const voicesOf = (v: FormVerb, col: string): Voice[] => (["P", "A"] as Voice[]).filter(x => v.t[x]?.[col]?.length);
 /** the forms to show in a list cell: 3rd person singular of each voice, or the kṛdanta */
 export function cellForms(v: FormVerb, col: string): { form: string; tag: string }[] {
-  if (isTense(col)) return voicesOf(v, col).map(x => ({ form: v.t[x]![col]![0], tag: voicesOf(v, col).length > 1 ? (x === "P" ? "परस्मै" : "आत्मने") : "" }));
+  if (isTense(col)) return voicesOf(v, col).map(x => ({ form: v.t[x]![col]![0], tag: "" }));   // both voices, परस्मैपद first, no label
   const k = v.k[col];
   return k ? [{ form: k[0], tag: k[1] ? `${k[1]} +` : "" }] : [];
 }
@@ -100,18 +100,19 @@ export function formItemsFor(d: FormsData, cols: string[]): string[] {
   return out;
 }
 
-export type FormItem = { prompt: string; sub: string; answer: string; all: string[]; options: string[] };
+export type FormItem = { prompt: string; sub: string; answer: string; all: string[]; options: string[] };   // all: every accepted form
 /** one form to recall: the question, every correct spelling, and four options for the easier way of asking */
 export function formItem(d: FormsData, id: string, lang: string): FormItem | null {
   const [, vid, col, cs] = id.split(":"); const cell = Number(cs) || 0;
   const v = d.verbs.find(x => x.id === vid); if (!v || !d.cols[col]) return null;
-  let answer = ""; let voice = "";
+  let answer = ""; let other: string[] = [];
   if (isTense(col)) {
     const vs = voicesOf(v, col); if (!vs.length) return null;
-    answer = v.t[vs[0]]![col]![cell] ?? ""; voice = vs.length > 1 ? (vs[0] === "P" ? " · परस्मैपदम्" : " · आत्मनेपदम्") : "";
+    answer = v.t[vs[0]]![col]![cell] ?? "";
+    other = vs.slice(1).flatMap(x => (v.t[x]![col]![cell] ?? "").split(" / ")).filter(Boolean);   // a verb with both voices: either form is right
   } else answer = v.k[col]?.[0] ?? "";
   if (!answer) return null;
-  const all = answer.split(" / ");
+  const all = [...answer.split(" / "), ...other];
   const [sa, en] = d.cols[col];
   // wrong options: the same verb in another tense or person, and another verb in the same place
   const pool = new Set<string>();
@@ -122,7 +123,7 @@ export function formItem(d: FormsData, id: string, lang: string): FormItem | nul
   for (const x of shuffle(d.verbs).slice(0, 6)) if (x !== v) { const f = isTense(col) ? x.t.P?.[col]?.[cell] ?? x.t.A?.[col]?.[cell] : x.k[col]?.[0]; if (f) pool.add(first(f)); }
   const wrong = shuffle([...pool].filter(w => w && !all.includes(w))).slice(0, 3);
   return {
-    prompt: `${v.w} (${verbMeaning(v, lang)}) → ${sa}${voice}`,
+    prompt: `${v.w} (${verbMeaning(v, lang)}) → ${sa}`,
     sub: isTense(col) ? `${CELL_NAME[cell]} · ${CELL_EN[cell]} · ${en}` : en,
     answer, all, options: shuffle([all[0], ...wrong]),
   };

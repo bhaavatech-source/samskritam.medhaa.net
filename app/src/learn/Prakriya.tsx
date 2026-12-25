@@ -109,7 +109,7 @@ export const PrakritiPratyaya: React.FC = () => {
             <tr key={k}><th>{k < 3 ? S("परस्मैपदम्") : S("आत्मनेपदम्")}</th>{r.map((x, j) => <td key={j} className="ln-deva">{S(x)}</td>)}</tr>)}</tbody></table></div></div>
         </div>
       </Card>
-      <Card title="पदनिष्पत्तिः · Watch a word being made">
+      <Card title="पदनिष्पत्तिः · How a word is made">
         <p>Choose a word and add one operation at a time. Each step names the sūtra that makes it.</p>
         <Stepper />
         <p className="ln-note-cell">{S(P.closing_sa)}</p>

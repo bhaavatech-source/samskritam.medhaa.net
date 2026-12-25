@@ -134,7 +134,7 @@ export const TdSuffixScene: React.FC<{ x: TaddhitaPratyaya }> = ({ x }) => {
   const e = s.i > 0 ? x.ex[s.i - 1] : null;
   return (
     <div className="an-scene">
-      <div className="an-scene-title">🎬 {S(x.p)} · what joins the stem</div>
+      <div className="an-scene-title">{S(x.p)} · what joins the stem</div>
       <div className="kr-suf" key={`s${s.i === 0 ? 0 : 1}`}>
         {snd.map((t, i) => <span key={i} className={`kr-snd ks-l-sa ${marked.has(i) ? "it" : "keep"} ${s.i > 0 && marked.has(i) ? "gone" : ""}`}>{S(t)}</span>)}
         <span className="kr-arrow">→</span><span className="kr-rem ks-l-sa">{S(rem)}</span>
