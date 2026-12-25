@@ -10,7 +10,11 @@ export type Sent = [string, string, string, string, string];
 export type Ex = ["c" | "t", string, string[], string, string];
 export type Lesson = { id: string; lv: number; sa: string; en: string; point: string[]; pattern: string[][];
   vocab: [string, string, string, string][]; s: Sent[]; ex: Ex[] };
-export type Course = { levels: [number, string, string, string][]; lessons: Lesson[] };
+/** संवादः: a conversation after every unit of five lessons. sp = speakers [Sanskrit, English];
+ *  l = lines [speaker, Sanskrit, English, Hindi, Telugu]; q = questions [Sanskrit, English, options, answer] */
+export type Conv = { after: string; sa: string; en: string; scene: string; sp: [string, string][];
+  l: [number, string, string, string, string][]; q: [string, string, string[], string][] };
+export type Course = { levels: [number, string, string, string][]; lessons: Lesson[]; conv?: Conv[] };
 
 let course: Promise<Course> | null = null;
 export function loadCourse(): Promise<Course> {
@@ -23,6 +27,14 @@ const KEY = "medhaa.sambhashanam.v1";
 export const PASS = 80;
 export function readProgress(): Record<string, number> { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } }
 export function saveProgress(p: Record<string, number>) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* storage unavailable */ } }
+
+// best score (0–100) in each conversation's questions, in this browser only
+const CONV_KEY = "medhaa.sambhashanam.samvada.v1";
+export function readConvScores(): Record<string, number> { try { return JSON.parse(localStorage.getItem(CONV_KEY) || "{}"); } catch { return {}; } }
+export function saveConvScore(after: string, score: number) {
+  const p = readConvScores(); if ((p[after] ?? -1) >= score) return;
+  p[after] = score; try { localStorage.setItem(CONV_KEY, JSON.stringify(p)); } catch { /* storage unavailable */ }
+}
 
 const MEAN_IDX: Record<string, number> = { en: 1, hi: 2, te: 3 };
 export const meaning = (s: Sent, lang: string) => s[MEAN_IDX[lang] ?? 1];

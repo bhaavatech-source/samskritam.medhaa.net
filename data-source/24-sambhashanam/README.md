@@ -97,3 +97,51 @@ How an item is asked depends on its box:
 Typed answers can be in Devanāgarī or Roman letters (IAST, Harvard-Kyoto or ITRANS-style; `app/src/i18n/typeDeva.ts`). They are compared word by word in any order. Punctuation, अहं / अहम् and सम्भवति / संभवति count as the same.
 
 The Listen step of each lesson also has a *Say it* mode: the meaning is shown, the Sanskrit is hidden until tapped.
+
+## संवादाः (conversations)
+
+After every unit of five lessons there is a conversation: twelve in all, four per level. Each is about 210–250 words, written in the grammar and vocabulary of the course so far.
+
+| After | Conversation | After | Conversation |
+|---|---|---|---|
+| 1-05 | नूतनः मित्रम् (a new friend at school) | 2-15 | वार्षिकोत्सवः (the school's annual day) |
+| 1-10 | पितामहस्य आगमनम् (grandfather comes to visit) | 2-20 | आपणे शाटिकाक्रयणम् (buying a saree) |
+| 1-15 | उद्यानयात्रा (a day at the riverside garden) | 3-05 | पितामह्याः कथा (grandmother's story) |
+| 1-20 | परीक्षायाः पूर्वम् (the day before the exam) | 3-10 | वृष्टेः प्रतीक्षा (waiting for the rain) |
+| 2-05 | विवाहः स्पर्धा च (a wedding and a race) | 3-15 | हिमालययात्रायाः योजना (planning a trip to the Himalayas) |
+| 2-10 | रेलस्थानके (at the railway station) | 3-20 | सङ्गोष्ठ्यै निमन्त्रणम् (inviting a guest speaker) |
+
+Files `samvada_1.py`, `samvada_2.py`, `samvada_3.py`:
+
+- One entry per conversation, with:
+  - `after`: the lesson after which it comes
+  - `sa`, `en`: the title
+  - `scene`: one line of scene-setting
+  - `sp`: the speakers, `[Sanskrit, English]`
+  - `l`: the lines, `(speaker, Sanskrit, English, Hindi, Telugu)`
+  - `q`: five questions, `(Sanskrit, English, options, answer)`
+- `build_sambhashanam.py` adds them to `sambhashanam.json` as `conv`.
+
+**Checking:** run `python check_samvada.py <app dir>`.
+
+It checks the following:
+
+- every conversation is 200–320 words
+- the speakers and answers are valid
+- every word is a known form
+
+A word counts as known if it is in one of these:
+
+- the verb tables
+- the kṛdanta declensions
+- the noun declensions
+- the avyayas and pronouns
+- the lesson and sentence-book sentences
+- `common_forms.tsv`
+- `samvada_forms.tsv`, which lists the forms checked by hand
+
+**In the app** (`app/src/speak/Samvada.tsx`, address `#speak/samvada/1-05`), each unit ends with a conversation card. The conversation can be used in three ways:
+
+- read and listen: each line, or the whole conversation in turn, with the meaning on tap
+- play a part: the other lines are read aloud; at your own lines you see the meaning and say the Sanskrit before checking
+- five questions in Sanskrit, with the best score kept in the browser

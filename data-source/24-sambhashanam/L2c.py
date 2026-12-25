@@ -32,7 +32,7 @@ L.append(dict(id="2-15", sa="शतृ, शानच् — पठन्, वर
      ("t", "सः हसति। सः वदति। (both at once)", "Join with a participle.", ["सः हसन् वदति।", "सः हसित्वा वदति।", "सः हसितुं वदति।"], "सः हसन् वदति।"),
      ("t", "माता गायति। माता पचति। (at the same time)", "Join with a participle.", ["माता गायन्ती पचति।", "माता गायन् पचति।", "माता गीत्वा पचति।"], "माता गायन्ती पचति।")]))
 
-L.append(dict(id="2-16", sa="कालपरिवर्तनम् — लट्, लङ्, लृट्, क्तवतु", en="Changing the tense",
+L.append(dict(id="2-16", sa="कालपरिवर्तनम् — लट्, लृट्, लङ्, क्तवतु", en="Changing the tense",
  point=["The same sentence can be put in the present (लट्), past (लङ् or -तवत्) and future (लृट्): सः पठति → अपठत् / पठितवान् → पठिष्यति.",
         "Time words help: अद्य / इदानीम् (present), ह्यः / पूर्वम् (past), श्वः / अनन्तरम् (future).",
         "-तवत् agrees in gender: सा पठितवती; लङ् does not: सा अपठत्."],

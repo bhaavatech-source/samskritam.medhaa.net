@@ -12,6 +12,7 @@ import { useLang } from "../settings";
 import { useSa, useSaDeva } from "../i18n/script";
 import { downloadXlsx, type XlsxSheet } from "./xlsx";
 import { orderCell } from "../i18n/formOrder";
+import { DeclPanel } from "./Linga";
 import dataUrl from "../data/rupa_sarani.json?url";
 
 type Voice = "P" | "A";
@@ -19,7 +20,7 @@ export type SaraniRoot = {
   id: string; w: string; iast: string; g: number; code: string; pada: "P" | "A" | "U";
   m: Partial<Record<"en" | "hi" | "te", string>>;
   t: Partial<Record<Voice, Partial<Record<string, string[]>>>>;
-  k: Record<string, [string, string]>;
+  k: Record<string, [string, string, string[]?]>;   // kṛdanta → [form, prefix / tag, [पुं, स्त्री, नपुं] nominative]
   ev?: 1; opt?: { v: Voice; note: string };
   up?: 1; cit?: string;                       // a prefixed verb (उपसर्ग + धातु) and its citation form
 };
@@ -64,34 +65,79 @@ const Chips: React.FC<{ label: string; items: { key: string; sa: string; en?: st
     {all && <button type="button" className="un-link rs-all" onClick={all}>all</button>}
   </div>);
 
-type Table = { title: string; groups: [string, number][]; head: string[]; rows: string[][]; widths: number[]; freeze: number };
+type Table = { title: string; groups: [string, number][]; head: string[]; rows: string[][]; widths: number[]; freeze: number;
+  ck?: (string | undefined)[] };   // the kṛdanta of each column (tap a form for its declension)
 
 // ── print window → PDF ──
+// A4 landscape. Words are never broken; alternatives wrap only at " / ". A table wider than the page is
+// printed in parts: each part repeats the number, root, meaning and pada columns and takes as many
+// whole column groups (lakāras, kṛdanta groups) as fit, so every form stays readable.
 const escHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const PAGE_MM = 277;                                   // A4 landscape minus 10 mm margins
+const FORM_MM = 21;                                    // one form column at 8.5 pt
+const fixedMm = (h: string, i: number) => i === 0 ? 7 : i === 1 ? 20 : /meaning|अर्थ|అర్థ/.test(h) ? 30 : /गण/.test(h) ? 17 : /पद/.test(h) ? 16 : 18;
+
 function printTable(t: Table, subtitle: string) {
   const w = window.open("", "_blank");
   if (!w) { alert("Allow pop-ups for this site, then press the PDF button again."); return; }
-  const many = t.head.length > 12;
+  const nFixed = t.groups.length ? t.groups[0][1] : 2;
+  const fixedW = t.head.slice(0, nFixed).map(fixedMm);
+  const room = Math.max(3, Math.floor((PAGE_MM - fixedW.reduce((a, b) => a + b, 0)) / FORM_MM));
+  // column groups after the fixed ones: [label, first column, count]
+  const groups: [string, number, number][] = [];
+  if (t.groups.length > 1) { let c = nFixed; for (const [g, n] of t.groups.slice(1)) { groups.push([g, c, n]); c += n; } }
+  else groups.push(["", nFixed, t.head.length - nFixed]);
+  // pack whole groups into parts; a group wider than a page is cut into page-wide pieces
+  const parts: [string, number, number][][] = []; let cur: [string, number, number][] = []; let used = 0;
+  for (const [g, c0, n] of groups) {
+    for (let k = 0; k < n; k += room) {
+      const m = Math.min(room, n - k);
+      if (used + m > room && cur.length) { parts.push(cur); cur = []; used = 0; }
+      cur.push([g, c0 + k, m]); used += m;
+    }
+  }
+  if (cur.length) parts.push(cur);
+  const fixedIdx = [...Array(nFixed).keys()];
+  const isWrap = (i: number) => /meaning|अर्थ|అర్థ/.test(t.head[i] ?? "");
+  const tableHtml = (part: [string, number, number][], k: number) => {
+    const cols = [...fixedIdx, ...part.flatMap(([, c0, m]) => [...Array(m).keys()].map(j => c0 + j))];
+    const nForms = cols.length - nFixed;               // few columns: give each more room, so "a / b" stays on one line
+    const formW = Math.max(FORM_MM, Math.min(34, (PAGE_MM - fixedW.reduce((x, y) => x + y, 0)) / Math.max(1, nForms)));
+    const widths = [...fixedW, ...cols.slice(nFixed).map(() => formW)];
+    const total = widths.reduce((a, b) => a + b, 0);
+    return `${parts.length > 1 ? `<h2>भागः ${k + 1} / ${parts.length} · ${escHtml(part.map(p => p[0]).filter((g, i, a) => g && a.indexOf(g) === i).join(", "))}</h2>` : ""}
+<table style="width:${Math.min(100, Math.round(100 * total / PAGE_MM))}%"><colgroup>${widths.map(x => `<col style="width:${(100 * x / total).toFixed(2)}%">`).join("")}</colgroup>
+<thead>${part.some(p => p[0]) ? `<tr><th colspan="${nFixed}"></th>${part.map(([g, , m]) => `<th colspan="${m}" class="g">${escHtml(g)}</th>`).join("")}</tr>` : ""}
+<tr>${cols.map((i, n) => `<th class="${n < nFixed ? "fx" : "fm"}">${escHtml(t.head[i] ?? "")}</th>`).join("")}</tr></thead>
+<tbody>${t.rows.map(r => `<tr>${cols.map((i, n) => `<td class="${n === 0 ? "n" : n === 1 ? "r" : n < nFixed ? (isWrap(i) ? "m" : "fx") : "fm"}">${escHtml(r[i] ?? "").replace(/ \/ /g, " /<wbr> ")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  };
   w.document.open();
   w.document.write(`<!doctype html><html lang="sa"><head><meta charset="UTF-8"><title>${escHtml(t.title)} · Saṃskṛtamedhā</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
-@page { size: A4 landscape; margin: 9mm; }
+@page { size: A4 landscape; margin: 10mm; }
 * { box-sizing: border-box; }
-body { margin: 0; color: #172033; font: ${many ? "7.4pt" : "8.4pt"}/1.3 "Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Oriya","Noto Sans Gujarati",Poppins,sans-serif; }
-h1 { margin: 0 0 2px; color: #9a3412; font-size: 15pt; } p { margin: 0 0 8px; color: #475569; }
-table { width: 100%; border-collapse: collapse; }
-th, td { border: 1px solid #cbd5e1; padding: 2px 4px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-thead th { background: #f1eafa; color: #5b21b6; text-align: center; }
-thead { display: table-header-group; } tr { break-inside: avoid; page-break-inside: avoid; }
-tbody tr:nth-child(even) td { background: #fafafa; }
-td.r { font-weight: 600; white-space: nowrap; }
+body { margin: 0; color: #172033; font: 8.5pt/1.35 "Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Oriya","Noto Sans Gujarati",Poppins,sans-serif; }
+h1 { margin: 0 0 2px; color: #9a3412; font-size: 15pt; } p.sub { margin: 0 0 8px; color: #475569; font-size: 8pt; }
+h2 { margin: 10px 0 4px; color: #5b21b6; font-size: 10.5pt; break-after: avoid; }
+h2 ~ h2 { break-before: page; }
+table { border-collapse: collapse; table-layout: fixed; }
+th, td { border: 1px solid #cbd5e1; padding: 3px 4px; vertical-align: middle; word-break: keep-all; overflow-wrap: normal; hyphens: none; }
+thead { display: table-header-group; } tr { break-inside: avoid; }
+thead th { background: #f1eafa; color: #5b21b6; font-weight: 600; text-align: center; white-space: nowrap; }
+thead th.g { font-size: 9pt; border-bottom: 2px solid #c4b5fd; }
+thead th.fx { text-align: left; }
+tbody tr:nth-child(even) td { background: #faf8fd; }
+td.n { text-align: right; color: #64748b; white-space: nowrap; }
+td.r { font-weight: 700; white-space: nowrap; }
+td.fx { text-align: left; white-space: nowrap; font-size: 7.5pt; }
+td.m { text-align: left; font-size: 7.5pt; line-height: 1.25; }
+td.fm { text-align: center; font-size: 9pt; }
+@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style></head><body>
-<h1>${escHtml(t.title)}</h1><p>${escHtml(subtitle)} · ${t.rows.length} rows</p>
-<table><thead>${t.groups.length ? `<tr>${t.groups.map(([g, n]) => `<th colspan="${n}">${escHtml(g)}</th>`).join("")}</tr>` : ""}
-<tr>${t.head.map(h => `<th>${escHtml(h)}</th>`).join("")}</tr></thead>
-<tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td${i === 1 ? ' class="r"' : ""}>${escHtml(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+<h1>${escHtml(t.title)}</h1><p class="sub">${escHtml(subtitle)} · ${t.rows.length} rows${parts.length > 1 ? ` · ${parts.length} parts, so that every form fits the page` : ""} · tip: in the print window untick “Headers and footers”</p>
+${parts.map(tableHtml).join("\n")}
 </body></html>`);
   w.document.close();
   void w.document.fonts.ready.then(() => { if (!w.closed) { w.focus(); w.print(); } });
@@ -130,7 +176,14 @@ function tinTable(d: SaraniData, rows: TinRow[], s: TinState, S: (t: string) => 
 }
 
 // ═══ कृदन्तसारणी ═══
-type KrtState = { krts: string[]; showM: boolean; showG: boolean; m3?: boolean };
+type KrtState = { krts: string[]; showM: boolean; showG: boolean; m3?: boolean; lg?: boolean };
+/** kṛdantas that are adjectives, so have three genders (the others are one-gender nouns or indeclinables) */
+const ADJ = new Set(["शतृ", "शानच्", "क्त", "क्तवतु", "तव्यत्", "अनीयर्", "यत्", "ण्यत्", "क्यप्", "ण्वुल्", "तृच्"]);
+const G3 = ["पुं", "स्त्री", "नपुं"];
+/** the kṛdanta columns: one per kṛdanta, or (lg) पुं · स्त्री · नपुं for each adjective */
+const krtCols = (ks: string[], lg?: boolean) => ks.flatMap(k => lg && ADJ.has(k) ? [0, 1, 2].map(g => ({ k, g })) : [{ k, g: -1 }]);
+const krtCell = (c: [string, string, string[]?] | undefined, k: string, g: number, S: (t: string) => string) =>
+  !c ? "" : g < 0 ? S(c[1] && k !== "ल्यप्" ? `${c[0]} (${c[1]})` : c[0]) : S(c[2]?.[g] ?? (g === 0 ? c[0] : ""));
 /** the meaning columns: the reader's language, or (full downloads) English, हिन्दी and తెలుగు */
 const mHead = (m3?: boolean) => m3 ? ["meaning", "अर्थः (हिन्दी)", "అర్థం (తెలుగు)"] : ["अर्थः · meaning"];
 const mCells = (r: SaraniRoot, lang: string, m3?: boolean) => m3 ? [r.m.en ?? "", r.m.hi ?? "", r.m.te ?? ""] : [meaning(r, lang)];
@@ -138,25 +191,29 @@ function krtTable(d: SaraniData, roots: SaraniRoot[], s: KrtState, S: (t: string
   const cols = d.krt.filter(k => s.krts.includes(k[0]));
   const fixed = ["#", S("धातुः"), ...(s.showM ? mHead(s.m3) : []), ...(s.showG ? [S("गणः")] : []), S("पदम्")];
   const groups: [string, number][] = [["", fixed.length]];
-  for (const [g, sa, en] of GROUPS) { const n = cols.filter(k => k[1] === g).length; if (n) groups.push([`${S(sa)} · ${en}`, n]); }
+  const kc = krtCols(cols.map(k => k[0]), s.lg);
+  if (s.lg) for (const [k, , , rule] of cols) groups.push([`${S(k)}${rule ? " *" : ""}`, ADJ.has(k) ? 3 : 1]);
+  else for (const [g, sa, en] of GROUPS) { const n = cols.filter(k => k[1] === g).length; if (n) groups.push([`${S(sa)} · ${en}`, n]); }
+  const rule = new Set(cols.filter(k => k[3]).map(k => k[0]));
   return {
     title: "कृदन्तसारणी · Kṛdanta forms", freeze: 2, groups,
-    head: [...fixed, ...cols.map(k => `${S(k[0])}${k[3] ? " *" : ""}`)],
-    widths: [5, 12, ...(s.showM ? mHead(s.m3).map(() => 22) : []), ...(s.showG ? [10] : []), 11, ...cols.map(() => 15)],
+    head: [...fixed, ...kc.map(({ k, g }) => g < 0 ? `${S(k)}${rule.has(k) ? " *" : ""}` : S(G3[g]))],
+    widths: [5, 12, ...(s.showM ? mHead(s.m3).map(() => 22) : []), ...(s.showG ? [10] : []), 11, ...kc.map(() => 15)],
     rows: roots.map((r, i) => [String(i + 1), rootLabel(r, S), ...(s.showM ? mCells(r, lang, s.m3) : []), ...(s.showG ? [S(GANA[r.g - 1] ?? "")] : []), S(PADA[r.pada]),
-      ...cols.map(([k]) => { const c = r.k[k]; return c ? S(c[1] && k !== "ल्यप्" ? `${c[0]} (${c[1]})` : c[0]) : ""; })]),
+      ...kc.map(({ k, g }) => krtCell(r.k[k], k, g, S))]),
+    ck: [...fixed.map(() => undefined), ...kc.map(({ k }) => k)],
   };
 }
 
 // ═══ सर्वलकारसारणी: every lakāra in one sheet, one row per root (and voice); any of the 54 cells can be picked ═══
 const SHORT_P = ["प्र", "म", "उ"]; const SHORT_N = ["एक", "द्वि", "बहु"];
 const cellId = (L: string, i: number) => `${L}:${i}`;
-type WideState = { pick: string[]; krts: string[]; voices: Voice[]; showM: boolean; showG: boolean; m3?: boolean };
+type WideState = { pick: string[]; krts: string[]; voices: Voice[]; showM: boolean; showG: boolean; m3?: boolean; lg?: boolean };
 type WideRow = { key: string; r: SaraniRoot; v: Voice; first: boolean };
 const WIDE_KEY = "rupa-sarani-wide-v1";
 function loadWide(d: SaraniData): WideState {
   const all = d.lak.flatMap(([L]) => [...Array(9).keys()].map(i => cellId(L, i)));
-  const base: WideState = { pick: all, krts: [], voices: ["P", "A"], showM: true, showG: false };
+  const base: WideState = { pick: all, krts: [], voices: ["P", "A"], showM: true, showG: false, lg: true };
   try {
     const saved = JSON.parse(localStorage.getItem(WIDE_KEY) || "null");
     if (saved && Array.isArray(saved.pick)) return { ...base, ...saved, pick: saved.pick.filter((x: string) => all.includes(x)) };
@@ -185,14 +242,17 @@ function wideTable(d: SaraniData, rows: WideRow[], s: WideState, S: (t: string) 
   const fixed = ["#", S("धातुः"), ...(s.showM ? mHead(s.m3) : []), ...(s.showG ? [S("गणः")] : []), S("पदम्")];
   const groups: [string, number][] = [["", fixed.length]];
   for (const [L, sa, en] of d.lak) { const n = cols.filter(c => c.L === L).length; if (n) groups.push([`${S(sa)} · ${en}`, n]); }
-  if (kcols.length) groups.push([`${S("कृदन्तानि")} · participles`, kcols.length]);
+  const kc = krtCols(kcols.map(k => k[0]), s.lg);
+  if (kcols.length && s.lg) for (const [k] of kcols) groups.push([S(k), ADJ.has(k) ? 3 : 1]);
+  else if (kcols.length) groups.push([`${S("कृदन्तानि")} · participles`, kcols.length]);
   return {
     title: "सर्वलकारसारणी · All tenses in one sheet", freeze: 2, groups,
-    head: [...fixed, ...cols.map(({ i }) => S(`${SHORT_P[Math.floor(i / 3)]}·${SHORT_N[i % 3]}`)), ...kcols.map(k => `${S(k[0])}${k[3] ? " *" : ""}`)],
-    widths: [5, 12, ...(s.showM ? mHead(s.m3).map(() => 22) : []), ...(s.showG ? [10] : []), 12, ...cols.map(() => 15), ...kcols.map(() => 15)],
+    head: [...fixed, ...cols.map(({ i }) => S(`${SHORT_P[Math.floor(i / 3)]}·${SHORT_N[i % 3]}`)), ...kc.map(({ k, g }) => g < 0 ? `${S(k)}${kcols.find(x => x[0] === k)?.[3] ? " *" : ""}` : S(G3[g]))],
+    widths: [5, 12, ...(s.showM ? mHead(s.m3).map(() => 22) : []), ...(s.showG ? [10] : []), 12, ...cols.map(() => 15), ...kc.map(() => 15)],
     rows: rows.map((x, n) => [String(n + 1), rootLabel(x.r, S), ...(s.showM ? mCells(x.r, lang, s.m3) : []), ...(s.showG ? [S(GANA[x.r.g - 1] ?? "")] : []),
       S(VOICE[x.v][0]), ...cols.map(({ L, i }) => S(x.r.t[x.v]?.[L]?.[i] ?? "")),
-      ...kcols.map(([k]) => { const c = x.first ? x.r.k[k] : undefined; return c ? S(c[1] && k !== "ल्यप्" ? `${c[0]} (${c[1]})` : c[0]) : ""; })]),
+      ...kc.map(({ k, g }) => krtCell(x.first ? x.r.k[k] : undefined, k, g, S))]),
+    ck: [...fixed.map(() => undefined), ...cols.map(() => undefined), ...kc.map(({ k }) => k)],
   };
 }
 
@@ -259,7 +319,8 @@ export const RupaSarani: React.FC<{ start?: Tab; everyday?: boolean; deva?: bool
   const setHidden = (f: (h: string[]) => string[]) => setHiddenBy(h => ({ ...h, [tab]: f(h[tab]) }));
   const [limit, setLimit] = useState(PAGE);
   const [tin, setTin] = useState<TinState>({ ...TIN_ALL, lak: ["lat"] });
-  const [krt, setKrt] = useState<KrtState>({ krts: ["क्त्वा", "ल्यप्", "तुमुन्", "शतृ", "शानच्", "क्त", "क्तवतु", "तव्यत्", "अनीयर्"], showM: true, showG: false });
+  const [krt, setKrt] = useState<KrtState>({ krts: ["क्त्वा", "ल्यप्", "तुमुन्", "शतृ", "शानच्", "क्त", "क्तवतु", "तव्यत्", "अनीयर्"], showM: true, showG: false, lg: true });
+  const [decl, setDecl] = useState<{ id: string; k: string; title: string; sub: string } | null>(null);
   const [wide, setWideRaw] = useState<WideState | null>(null);
   const setWide = (f: (w: WideState) => WideState) => setWideRaw(w => {
     if (!w) return w; const n = f(w);
@@ -295,7 +356,7 @@ export const RupaSarani: React.FC<{ start?: Tab; everyday?: boolean; deva?: bool
   const allCells = d.lak.flatMap(([L]) => [...Array(9).keys()].map(i => cellId(L, i)));
   const fullWide = () => wideTable(d, wideRows(d, d.roots, { pick: allCells, krts: [], voices: ["P", "A"], showM: true, showG: true, m3: true }), { pick: allCells, krts: [], voices: ["P", "A"], showM: true, showG: true, m3: true }, S, lang);
   const fullTin = () => tinTable(d, tinRows(d, d.roots, TIN_ALL), { ...TIN_ALL, m3: true }, S, lang);
-  const fullKrt = () => krtTable(d, d.roots.filter(r => Object.keys(r.k).length), { krts: allKrt, showM: true, showG: true, m3: true }, S, lang);
+  const fullKrt = () => krtTable(d, d.roots.filter(r => Object.keys(r.k).length), { krts: allKrt, showM: true, showG: true, m3: true, lg: true }, S, lang);
   const note = "Sanskrit in the currently selected script · ‘a / b’ = both forms are correct · * formed by rule; check usage before use";
   const stamp = new Date().toISOString().slice(0, 10);
 
@@ -350,6 +411,7 @@ export const RupaSarani: React.FC<{ start?: Tab; everyday?: boolean; deva?: bool
             <Chips label="अन्यत् · other" items={[
               { key: "m", sa: "अर्थः · meaning", on: wide.showM, flip: () => setWide(w => ({ ...w, showM: !w.showM })) },
               { key: "g", sa: `${S("गणः")} · class name`, on: wide.showG, flip: () => setWide(w => ({ ...w, showG: !w.showG })) },
+              { key: "lg", sa: `${S("लिङ्गानि")} · पुं · स्त्री · नपुं`, en: "Masculine, feminine and neuter of each participle", on: !!wide.lg, flip: () => setWide(w => ({ ...w, lg: !w.lg })) },
             ]} />
           </> : tab === "tin" ? <>
             <Chips label="पुरुषाः · persons" items={PERS.map(([sa, en], i) => ({ key: sa, sa: S(sa), en, on: tin.pers.includes(i), flip: () => setTin(s => ({ ...s, pers: toggle(s.pers, i).sort() })) }))} />
@@ -368,6 +430,7 @@ export const RupaSarani: React.FC<{ start?: Tab; everyday?: boolean; deva?: bool
             <Chips label="अन्यत् · other" items={[
               { key: "m", sa: "अर्थः · meaning", on: krt.showM, flip: () => setKrt(s => ({ ...s, showM: !s.showM })) },
               { key: "g", sa: `${S("गणः")} · class name`, on: krt.showG, flip: () => setKrt(s => ({ ...s, showG: !s.showG })) },
+              { key: "lg", sa: `${S("लिङ्गानि")} · पुं · स्त्री · नपुं`, en: "Masculine, feminine and neuter of each participle", on: !!krt.lg, flip: () => setKrt(s => ({ ...s, lg: !s.lg })) },
             ]} />
           </>}
         </>}
@@ -388,6 +451,7 @@ export const RupaSarani: React.FC<{ start?: Tab; everyday?: boolean; deva?: bool
       <p className="rs-count">
         <b>{view.rows.length}</b> rows{tab === "all" && view.head.length === nFixed ? " — tick some forms above" : ""} · {view.head.length - nFixed} form columns
         {hidden.length > 0 && <> · {hidden.length} hidden <button type="button" className="un-link" onClick={() => setHidden(() => [])}>show again</button></>}
+        {view.ck?.some(Boolean) && <> · tap a participle for all its forms in every gender</>}
         {(tab === "krt" ? krt.krts : tab === "all" ? wide.krts : []).some(k => d.krt.find(x => x[0] === k)?.[3]) && <> · * formed by rule; not every form is in use</>}
       </p>
 
@@ -402,11 +466,18 @@ export const RupaSarani: React.FC<{ start?: Tab; everyday?: boolean; deva?: bool
             return (
               <tr key={rowKeys[n]} className={prev ? "rs-cont" : "rs-first"}>
                 <td className="rs-x"><button type="button" onClick={() => setHidden(h => [...h, rowKeys[n]])} title="Hide this row" aria-label="Hide this row">×</button></td>
-                {r.map((c, i) => <td key={i} className={i === 0 ? "rs-n" : i === 1 ? "rs-root" : i >= nFixed ? "ks-l-sa rs-form" : "rs-fx"} dir="auto">{c}</td>)}
+                {r.map((c, i) => {
+                  const k = view.ck?.[i];
+                  const rid = rowKeys[n].split("|")[0];
+                  const open = k && c ? () => setDecl({ id: rid, k, title: (d.roots.find(x => x.id === rid)?.k[k]?.[0] ?? c).split(" / ")[0], sub: `${r[1]} + ${k}` }) : undefined;
+                  return <td key={i} className={`${i === 0 ? "rs-n" : i === 1 ? "rs-root" : i >= nFixed ? "ks-l-sa rs-form" : "rs-fx"}${open ? " rs-lg" : ""}`} dir="auto"
+                    onClick={open} title={open ? "Tap: every form in every gender" : undefined}>{c}</td>;
+                })}
               </tr>);
           })}</tbody>
         </table>
       </div>
+      {decl && <DeclPanel fileId={decl.id} entry={decl.k} title={decl.title} sub={decl.sub} S={S} onClose={() => setDecl(null)} />}
       {!view.rows.length && <p className="ks-note-plain">Nothing to show — switch on a tense, a voice or a column above{q ? `, or change “${q}”` : ""}.</p>}
       {view.rows.length > limit && <div className="rs-more">
         <button type="button" className="ks-list-toggle" onClick={() => setLimit(l => l + PAGE * 2)}>Show {Math.min(PAGE * 2, view.rows.length - limit)} more</button>

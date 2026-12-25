@@ -143,7 +143,7 @@ L.append(dict(id="3-19", sa="कथाकथनम् — सिंहः शश
      ("t", "सिंहः कूपं गच्छति। सिंहः जलं पश्यति।", "Join with क्त्वा.", ["सिंहः कूपं गत्वा जलं पश्यति।", "सिंहः कूपं गन्तुं जलं पश्यति।", "सिंहः कूपे गते जलं पश्यति।"], "सिंहः कूपं गत्वा जलं पश्यति।")]))
 
 L.append(dict(id="3-20", sa="मिश्रपरिवर्तनानि", en="Mixed transformations: putting it all together",
- point=["This lesson revisits the main changes from all three levels: कर्तरि ↔ कर्मणि, क्त्वा ↔ तुमुन् ↔ सति सप्तमी, लट् ↔ लङ् ↔ लिट् ↔ लृट्, sentences joined with यः … सः or यदि … तर्हि.",
+ point=["This lesson revisits the main changes from all three levels: कर्तरि ↔ कर्मणि, क्त्वा ↔ तुमुन् ↔ सति सप्तमी, लट् ↔ लिट् ↔ लृट् ↔ लङ्, sentences joined with यः … सः or यदि … तर्हि.",
         "Read the source sentence, decide what changes (subject's case, verb form, participle agreement), then choose the correct new sentence."],
  pattern=[["परिवर्तनम्", "मूलम्", "परिवर्तितम्"], ["कर्तरि → कर्मणि", "रामः ग्रन्थं पठति।", "रामेण ग्रन्थः पठ्यते।"], ["क्त्वा → सति सप्तमी", "गुरुः आगत्य …", "गुरौ आगते …"],
           ["लङ् → लिट्", "रामः वनम् अगच्छत्।", "रामः वनं जगाम।"], ["वाक्यद्वयम् → यः…सः", "सः पठति। सः जयति।", "यः पठति सः जयति।"], ["तुमुन् → तुकाम", "द्रष्टुम् इच्छति।", "द्रष्टुकामः।"]],

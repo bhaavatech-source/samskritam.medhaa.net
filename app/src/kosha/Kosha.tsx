@@ -36,8 +36,8 @@ import { SambhashanamLink } from "../speak/Sambhashanam";
 import "./kosha.css";
 import { PlayLink } from "../play/Play";
 import { FormFinder } from "../search/FormFinder";
-import { RupaSarani } from "./RupaSarani";
 import { orderForms } from "../i18n/formOrder";
+import { useLinga, LingaNoms, DeclPanel, type LingaFile } from "./Linga";
 
 /** the id after the view in the address (#verbs/MDH-272 → MDH-272), as left by a search result */
 const hashId = (): string | null => { try { return decodeURIComponent(location.hash.slice(1).split("/")[1] ?? "") || null; } catch { return null; } };
@@ -189,7 +189,7 @@ const WordDetail: React.FC<{ w: Word }> = ({ w }) => {
     </div>
   );
 };
-const GENDERS: [string, string, string][] = [["all", "सर्वे", "all"], ["m", "पुंलिङ्गाः", "masculine"], ["f", "स्त्रीलिङ्गाः", "feminine"], ["n", "नपुंसकलिङ्गाः", "neuter"], ["c", "त्रिषु लिङ्गेषु समानाः", "same in all genders: अस्मद्, युष्मद्, पञ्चन् … दशन्"]];
+const GENDERS: [string, string, string][] = [["all", "सर्वे", "all"], ["m", "पुंलिङ्गाः", "masculine"], ["f", "स्त्रीलिङ्गाः", "feminine"], ["n", "नपुंसकलिङ्गाः", "neuter"], ["c", "त्रिषु लिङ्गेषु समानरूपाः", "same in all genders: अस्मद्, युष्मद्, पञ्चन् … दशन्"]];
 const ENDS: [string, string, string][] = [["all", "सर्वे", "all"], ["ac", "अजन्ताः", "vowel-ending"], ["hal", "हलन्ताः", "consonant-ending"]];
 export const WordBook: React.FC = () => {
   const lang = useLang();
@@ -400,16 +400,27 @@ const Dhatu400Detail: React.FC<{ v: Dhatu400; krt?: Dhatu400Krt }> = ({ v, krt }
     </div>
   );
 };
+/** the nominative singular in each gender, when the declension file has this word (its first gender shows the table's form) */
+const nomsOf = (f: LingaFile | null, suffix: string, form?: string): string[] | undefined => {
+  const e = f?.[suffix]; if (!e || !form) return undefined;
+  const g = (["m", "f", "n"] as const).map(k => e[k]?.[0]?.[0] ?? "");
+  const firstG = g.find(Boolean) ?? "";
+  return firstG.split(" / ").includes(form) ? g : undefined;
+};
 const Dhatu400KrtTable: React.FC<{ r: Dhatu400Krt }> = ({ r }) => {
   const S = useSa();
+  const lf = useLinga(r.dhatu_id);
+  const [decl, setDecl] = useState<string | null>(null);
   const forms = (entries: [string, Dhatu400KrtForm][]) => entries.map(([suffix, item]) => (
     <tr key={suffix}><th>{suffix}</th><td className="ks-form">{item.form ? <>{S(item.form)}{item.variants?.length ? <span className="ks-alt"> / {item.variants.map(x => S(x)).join(" / ")}</span> : null}
+      {nomsOf(lf, suffix, item.form) && <div><LingaNoms g={nomsOf(lf, suffix, item.form)} S={S} onOpen={() => setDecl(suffix)} /></div>}
       <FlagButton t={{ kind: "krt", id: r.dhatu_id, field: suffix, value: item.form, where: `${r.lemma} + ${suffix}` }} /></> : "—"}</td>
       <td>{item.meaning_en || item.status || item.note || ""}</td><td className="rv-only">{item.attested_in_dictionary ? "in dictionary" : item.tier || item.status || ""}</td></tr>
   ));
   const restricted = Object.entries(r.restricted_krt);
   return <>
-    <h4>कृदन्तानि · Participles &amp; verbal nouns</h4>
+    {decl && <DeclPanel fileId={r.dhatu_id} entry={decl} title={r.krt_rupas[decl]?.form ?? decl} sub={`${r.lemma} + ${decl}`} S={S} onClose={() => setDecl(null)} />}
+    <h4>कृदन्तानि · Participles &amp; verbal nouns <small className="ks-note-plain">· tap the gender forms for every case</small></h4>
     <div className="ks-table-wrap"><table className="ks-table ks-krt">
       <thead><tr><th>प्रत्ययः</th><th>रूपम्</th><th>अर्थः · English</th><th className="rv-only">source / status</th></tr></thead>
       <tbody>{forms(Object.entries(r.krt_rupas))}</tbody>
@@ -615,11 +626,10 @@ export const VerbBook: React.FC = () => {
       <Tabs tabs={[
         ["all", `धातुरूपाणि · All entries (${verbItems.length})`],
         ["krt400", `कृदन्तानि · All entries (${krtItems.length})`],
-        ["sarani", "रूपसारणी · Form tables (PDF / Excel)"],
+        ["sarani", "रूपसारणी · Form tables (PDF / Excel) ↗"],
         ["make", "रूपनिर्माणम् · Make any form"],
-      ]} on={tab} set={setTab} />
-      {tab === "sarani" ? <RupaSarani />
-        : tab === "make" ? <RupaHub start={unadiStart ?? "forms"} />
+      ]} on={tab} set={k => { if (k === "sarani") location.hash = "grammar/forms/tables"; else setTab(k); }} />
+      {tab === "make" ? <RupaHub start={unadiStart ?? "forms"} />
         : tab === "all" ? <ListDetail<VerbBookItem> key={focus ?? "all"} initial={focus} items={verbItems} idOf={x => x.kind === "root" ? x.v.id : x.c.id} kind="verb" placeholder="Search a root or prefixed verb: गम्, gam, to go, अनुभवति, अनु, авाप…"
           above={(q, found, select) => <FormFinder q={q} nouns={false} onIds={found} onRoot={select} />}
           search={x => x.kind === "root"

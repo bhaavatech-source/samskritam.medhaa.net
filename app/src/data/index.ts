@@ -215,7 +215,7 @@ export const prayogaLabel = (v: Verb, key: "P" | "A" | "K" | "B"): [string, stri
 /** the gender of a word, as said of the word itself (… शब्दः): पुंलिङ्गः, स्त्रीलिङ्गः, नपुंसकलिङ्गः;
  *  "c": अस्मद्, युष्मद् and पञ्चन् … दशन्, which have the same forms in all genders */
 export const LINGA: Record<string, [string, string]> = {
-  m: ["पुंलिङ्गः", "masculine"], f: ["स्त्रीलिङ्गः", "feminine"], n: ["नपुंसकलिङ्गः", "neuter"], c: ["त्रिषु लिङ्गेषु समानः", "same in all genders"] };
+  m: ["पुंलिङ्गः", "masculine"], f: ["स्त्रीलिङ्गः", "feminine"], n: ["नपुंसकलिङ्गः", "neuter"], c: ["त्रिषु लिङ्गेषु समानरूपः", "same in all genders"] };
 const ANTA_VOWEL: Record<string, [string, string]> = {
   "": ["अ", "a"], "ा": ["आ", "ā"], "ि": ["इ", "i"], "ी": ["ई", "ī"], "ु": ["उ", "u"], "ू": ["ऊ", "ū"], "ृ": ["ऋ", "ṛ"], "ॄ": ["ॠ", "ṝ"],
   "े": ["ए", "e"], "ै": ["ऐ", "ai"], "ो": ["ओ", "o"], "ौ": ["औ", "au"] };
@@ -238,7 +238,7 @@ export function shabdaName(w: { w: string; g: string; iast?: string }): [string,
   const [k, ke] = wordKind(w);
   const stem = w.w.trim();
   const name = `${stem}${stem.endsWith("्") ? "-" : ""}शब्दः`;
-  if (w.g === "c") {                    // अस्मद्, युष्मद्, पञ्चन् …: "दकारान्तः अस्मद्-शब्दः (त्रिषु लिङ्गेषु समानः)"
+  if (w.g === "c") {                    // अस्मद्, युष्मद्, पञ्चन् …: "दकारान्तः अस्मद्-शब्दः (त्रिषु लिङ्गेषु समानरूपः)"
     const [anta] = antaOf(stem);
     return [[anta, name].filter(Boolean).join(" ") + ` (${LINGA.c[0]})`, [w.iast, ke].filter(Boolean).join(": ")];
   }

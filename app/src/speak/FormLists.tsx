@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
-//  speak/FormLists.tsx — रूपसूची: the verb-form lists of सम्भाषणम्.
-//  Page #speak/forms (and #speak/forms/ktva …): one list per tense or kṛdanta, an overview
+//  speak/FormLists.tsx — रूपसूची: the verb-form lists (shown in व्याकरणम्, linked from सम्भाषणम्).
+//  Page #grammar/forms (and #grammar/forms/ktva …; the old #speak/forms… addresses lead there): one list per tense or kṛdanta, an overview
 //  with one line per verb, every form of a verb on tap, and a short memory test.
 //  <LessonForms> shows the list that belongs to a lesson inside its Learn step.
 // ═══════════════════════════════════════════════════════════════
@@ -10,12 +10,13 @@ import { useSaDeva } from "../i18n/script";
 import { speak } from "../speech";
 import { KsTop } from "../kosha/Kosha";
 import { RupaSarani } from "../kosha/RupaSarani";
+import { LingaNoms, DeclPanel } from "../kosha/Linga";
 import {
   loadForms, TENSES, KRTS, OVERVIEW, isTense, cellForms, voicesOf, verbMeaning, first, makeFormQuestions,
   PERSONS, NUMBERS, type FormsData, type FormVerb, type FormQ,
 } from "./forms";
 
-/** ASCII names for the address bar: #speak/forms/ktva */
+/** ASCII names for the address bar: #grammar/forms/ktva */
 export const URL_KEY: Record<string, string> = {
   lat: "lat", lan: "lan", lun: "lun", lrt: "lrt", lot: "lot", vidhilin: "vidhilin",
   "क्त्वा": "ktva", "ल्यप्": "lyap", "तुमुन्": "tumun", "क्त": "kta", "क्तवतु": "ktavatu", "तव्यत्": "tavyat",
@@ -48,11 +49,15 @@ const Cell: React.FC<{ v: FormVerb; col: string }> = ({ v, col }) => {
 /** every form of one verb: six tenses (3 × 3, each voice) and the nine kṛdantas */
 export const VerbCard: React.FC<{ v: FormVerb; d: FormsData }> = ({ v, d }) => {
   const S = useSaDeva();
+  const [decl, setDecl] = useState<string | null>(null);
   return (
     <div className="sp-f-card">
-      <div className="sp-f-krts">{KRTS.filter(c => v.k[c]).map(c => (
-        <span key={c} className="sp-f-krt"><small>{S(d.cols[c][0])}</small> <b className="ks-l-sa">{S(v.k[c][1] ? `${v.k[c][1]} + ${v.w} → ${v.k[c][0]}` : v.k[c][0])}</b></span>))}
+      <div className="sp-f-krts">{KRTS.filter(c => v.k[c]).map(c => v.k[c][2] && v.rid
+        ? <button key={c} type="button" className="sp-f-krt lg-open" onClick={e => { e.stopPropagation(); setDecl(c); }} title="All forms in every gender">
+            <small>{S(d.cols[c][0])}</small> <b className="ks-l-sa">{S(v.k[c][2]!.filter(Boolean).join(" · "))}</b> <span className="lg-more">›</span></button>
+        : <span key={c} className="sp-f-krt"><small>{S(d.cols[c][0])}</small> <b className="ks-l-sa">{S(v.k[c][1] ? `${v.k[c][1]} + ${v.w} → ${v.k[c][0]}` : v.k[c][0])}</b></span>)}
       </div>
+      {decl && v.rid && <DeclPanel fileId={v.rid} entry={decl} title={v.k[decl][0].split(" / ")[0]} sub={`${v.w} + ${decl}`} S={S} onClose={() => setDecl(null)} />}
       <div className="sp-f-tables">{TENSES.flatMap(c => voicesOf(v, c).map(x => (
         <div key={c + x} className="ks-table-wrap sp-f-tense">
           <table className="ks-karaka">
@@ -136,6 +141,8 @@ const FormList: React.FC<{ d: FormsData; col: string; q: string; limit?: number;
   const rows = d.verbs.filter(v => cols.some(c => cellForms(v, c).length) && (!needle || [v.w, verbMeaning(v, lang), v.en,
     ...Object.values(v.k).map(k => k[0]), ...Object.values(v.t).flatMap(t => Object.values(t ?? {}).flat())].join(" ").toLowerCase().includes(needle)));
   const shown = limit ? rows.slice(0, limit) : rows;
+  const [decl, setDecl] = useState<FormVerb | null>(null);
+  const hasG = !isTense(col) && col !== "overview" && rows.some(v => v.k[col]?.[2]);
   if (isTense(col) && !one) return (
     <div className="ks-table-wrap">
       <TenseNine d={d} col={col} rows={shown} />
@@ -152,7 +159,9 @@ const FormList: React.FC<{ d: FormsData; col: string; q: string; limit?: number;
               aria-expanded={openId === v.id} title="Tap to see every form of this verb">
               <td className="sp-f-n">{n + 1}</td>
               <td><b className="ks-l-sa">{S(v.w)}</b> <small className="sp-f-gana">{v.g}</small><br /><small dir="auto">{verbMeaning(v, lang)}</small></td>
-              {cols.map(c => <td key={c}><Cell v={v} col={c} /></td>)}
+              {cols.map(c => <td key={c}>{hasG && v.k[c]?.[2] && v.rid
+                ? <LingaNoms g={v.k[c][2]} S={S} onOpen={() => setDecl(v)} />
+                : <Cell v={v} col={c} />}</td>)}
               {col !== "overview" && <td>{cellForms(v, col).length > 0 && <Say t={cellForms(v, col).map(f => first(f.form)).join(", ")} />}</td>}
             </tr>
             {openId === v.id && <tr className="sp-f-detail"><td colSpan={cols.length + 3}><VerbCard v={v} d={d} /></td></tr>}
@@ -160,11 +169,12 @@ const FormList: React.FC<{ d: FormsData; col: string; q: string; limit?: number;
         </tbody>
       </table>
       {!rows.length && <p className="ks-note-plain">No verb matches “{q}”.</p>}
+      {decl && decl.rid && <DeclPanel fileId={decl.rid} entry={col} title={decl.k[col][0].split(" / ")[0]} sub={`${decl.w} + ${col}`} S={S} onClose={() => setDecl(null)} />}
     </div>);
 };
 
-/** the whole page: #speak/forms */
-export const FormsView: React.FC<{ col: string; setCol: (c: string) => void; back: () => void }> = ({ col, setCol, back }) => {
+/** the whole page: #grammar/forms */
+export const FormsView: React.FC<{ col: string; setCol: (c: string) => void; back?: () => void }> = ({ col, setCol, back }) => {
   const S = useSaDeva();
   const { d, err } = useForms();
   const [q, setQ] = useState("");
@@ -179,7 +189,7 @@ export const FormsView: React.FC<{ col: string; setCol: (c: string) => void; bac
     <button key={c} role="tab" aria-selected={col === c} className={`ks-tag ${col === c ? "on" : ""}`} onClick={() => setCol(c)} title={en}>{S(sa)}</button>);
   return (
     <div className="ks sp-page sp-forms">
-      <div className="sp-crumbs"><button className="un-link" onClick={back}>← सम्भाषणम् · all lessons</button><span /></div>
+      {back && <div className="sp-crumbs"><button className="un-link" onClick={back}>← सम्भाषणम् · all lessons</button><span /></div>}
       <KsTop title="रूपसूची" en="Verb-form lists" sub={folded ? "" : "126 everyday verbs in six tenses (all nine forms) and nine kṛdantas. Read them aloud, tap a verb to see all its forms, and test yourself. The full tables have every root, with PDF and Excel downloads."} />
       {!d ? <p className="ks-note-plain" role={err ? "alert" : "status"}>{err || "रूपाणि आनीयन्ते… · Loading the forms…"}</p> : <>
         {folded ? (
@@ -200,7 +210,7 @@ export const FormsView: React.FC<{ col: string; setCol: (c: string) => void; bac
         <div className="sp-f-head">
           <div>
             <b className="ks-l-sa">{col === "overview" ? S("सारांशः") : S(d.cols[col][0])}</b>
-            <span> · {col === "overview" ? "the main forms of every verb, side by side" : `${d.cols[col][1]} — ${isTense(col) ? (one ? "he / she form (3rd person singular) only" : "all nine forms: three persons × three numbers") : "masculine form"}; tap a verb for all its forms`}</span>
+            <span> · {col === "overview" ? "the main forms of every verb, side by side" : `${d.cols[col][1]} — ${isTense(col) ? (one ? "he / she form (3rd person singular) only" : "all nine forms: three persons × three numbers") : "masculine · feminine · neuter — tap for every form"}; tap a verb for all its forms`}</span>
           </div>
           <div className="sp-f-headbtns">
             {isTense(col) && !testing && <button className="sp-ghost" onClick={() => setOne(o => !o)} aria-pressed={!one}>{one ? "सर्वाणि रूपाणि · Show all nine" : "एकम् · He / she form only"}</button>}
@@ -233,7 +243,7 @@ export const LessonForms: React.FC<{ cols: string[]; open: (col: string) => void
           <FormList d={d} col={c} q="" limit={all ? undefined : 8} />
           <div className="sp-f-more">
             <button className="un-link" onClick={() => setAll(a => !a)}>{all ? "Show fewer" : `Show all ${d.verbs.filter(v => cellForms(v, c).length).length}`}</button>
-            <button className="un-link" onClick={() => open(c)}>Open in the form lists · test yourself →</button>
+            <button className="un-link" onClick={() => open(c)}>Open in व्याकरणम् › रूपसूची · test yourself →</button>
           </div>
         </div>))}
     </section>);

@@ -142,7 +142,7 @@ L.append(dict(id="3-12", sa="तद्धिताः — धनवान्, �
      ("c", "भारते भवः → ___", ["भारतीयः", "भारतिकः", "भारतवान्"], "भारतीयः", "")]))
 
 L.append(dict(id="3-13", sa="कर्मणि प्रयोगः — सर्वेषु लकारेषु", en="The passive in other tenses and moods",
- point=["The passive stem -य- with आत्मनेपद endings works in लट् (पठ्यते), लङ् (अपठ्यत), लोट् (पठ्यताम्) and विधिलिङ् (पठ्येत).",
+ point=["The passive stem -य- with आत्मनेपद endings works in लट् (पठ्यते), लोट् (पठ्यताम्), लङ् (अपठ्यत) and विधिलिङ् (पठ्येत).",
         "लृट् passive uses the ordinary future आत्मनेपद: पठिष्यते, लेखिष्यते, करिष्यते (later forms like कारिष्यते also exist).",
         "For the past, the क्त participle is most common: मया पुस्तकं पठितम्.",
         "Polite requests often use लोट् passive: आसनं गृह्यताम् (please take a seat), जलं पीयताम्, क्षम्यताम्."],

@@ -110,6 +110,7 @@
 .sp-formslink { display: flex; align-items: center; gap: .8rem; width: 100%; margin: 0 0 1rem; padding: .8rem 1rem; border-radius: 12px; text-align: left;
   border: 1px dashed rgba(139,92,246,.55); background: rgba(255,255,255,.6); color: inherit; cursor: pointer; flex-wrap: wrap; }
 .sp-formslink:hover { border-style: solid; }
+a.sp-formslink { text-decoration: none; color: inherit; box-sizing: border-box; }
 .sp-formslink b { font-size: 1.15rem; }
 .sp-formslink span { flex: 1; min-width: 14rem; font-size: .92rem; }
 .sp-formslink .sp-formsgo { flex: none; min-width: 0; font-size: 1.2rem; color: #7c3aed; }
@@ -190,3 +191,33 @@
 .sp-modes .ks-tag:not(.on) { background: transparent; color: inherit; }
 .sp-modes .ks-tag.on { background: #8b5cf6; color: #fff; }
 .sp-cardmeanfirst { font-family: inherit; font-size: 1rem; text-align: left; }
+
+/* संवादः (Samvada.tsx) */
+.sv-unitcard { width: 100%; display: flex; align-items: center; gap: .7rem; margin-top: .5rem; padding: .65rem .8rem; border-radius: 10px; text-align: left;
+  border: 1px dashed rgba(139,92,246,.6); background: rgba(139,92,246,.07); color: inherit; cursor: pointer; }
+.sv-unitcard:hover { border-style: solid; }
+.sv-unitmark { font-size: 1.3rem; }
+.sv-cast { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; margin: .2rem 0 .8rem; font-size: .92rem; }
+.sv-cast > span:first-child { opacity: .75; }
+.sv-lines { list-style: none; padding: 0; margin: .6rem 0; display: flex; flex-direction: column; gap: .45rem; }
+.sv-line { display: grid; grid-template-columns: 7.5rem 1fr; gap: .6rem; align-items: start; padding: .55rem .7rem; border-radius: 12px;
+  border: 1px solid rgba(127,127,127,.22); border-left: 4px solid var(--sv, #8b5cf6); background: rgba(255,255,255,.72); }
+.sv-line.playing { box-shadow: 0 0 0 2px var(--sv, #8b5cf6); }
+.sv-line .sv-who { font-weight: 600; color: var(--sv, #8b5cf6); padding-top: .2rem; }
+.sv-sa { display: flex; align-items: flex-start; gap: .4rem; }
+.sv-sa > button:first-child { flex: 1; text-align: left; background: none; border: none; padding: 0; color: inherit; font-size: 1.18rem; line-height: 1.55; cursor: pointer; }
+.sv-sa > b { flex: 1; font-size: 1.18rem; line-height: 1.55; font-weight: 500; }
+.sv-mean { margin: .3rem 0 0; font-size: .95rem; opacity: .85; }
+.sv-turn { background: rgba(139,92,246,.08); }
+.sv-prompt { margin: 0; font-size: .85rem; opacity: .75; }
+.sv-btns { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.sv-rolehead { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; margin: .4rem 0; }
+.sv-auto { font-size: .88rem; display: flex; align-items: center; gap: .3rem; }
+.sv-choose p { margin: .4rem 0 .7rem; }
+.sv-end { margin: 1rem 0; padding: .8rem 1rem; border-radius: 12px; background: rgba(22,163,74,.08); border: 1px solid rgba(22,163,74,.35); }
+.sv-who.sv-s0, .sv-s0 { --sv: #7c3aed; } .sv-s1 { --sv: #db2777; } .sv-s2 { --sv: #0891b2; } .sv-s3 { --sv: #ea580c; } .sv-s4 { --sv: #16a34a; }
+.sv-cast .sv-who b { color: var(--sv); }
+.sp-chip.sv-s0, .sp-chip.sv-s1, .sp-chip.sv-s2, .sp-chip.sv-s3, .sp-chip.sv-s4 { border-color: var(--sv); }
+@media (max-width: 640px) {
+  .sv-line { grid-template-columns: 1fr; gap: .15rem; }
+}

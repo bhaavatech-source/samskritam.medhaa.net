@@ -26,6 +26,15 @@ for f in sorted(glob.glob(os.path.join(src, 'L[0-9]*.py'))):
         lessons.append({"id": L['id'], "lv": lv, "sa": L['sa'], "en": L['en'], "point": L['point'], "pattern": L.get('pattern', []),
                         "vocab": [[v[0], v[2], v[3], v[4]] for v in L.get('vocab', [])], "s": sents, "ex": ex})
 lessons.sort(key=lambda l: [int(x) for x in l['id'].split('-')])
-json.dump({"levels": LEVELS, "lessons": lessons}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# संवादाः: one conversation after every unit of five lessons (samvada_1.py … samvada_3.py, checked by check_samvada.py)
+ids = {l['id'] for l in lessons}
+conv = []
+for f in sorted(glob.glob(os.path.join(src, 'samvada_*.py'))):
+    for c in importlib.import_module(os.path.basename(f)[:-3]).C:
+        assert c['after'] in ids, c['after']
+        conv.append({"after": c['after'], "sa": c['sa'], "en": c['en'], "scene": c['scene'], "sp": c['sp'],
+                     "l": [list(x) for x in c['l']], "q": [[q[0], q[1], list(q[2]), q[3]] for q in c['q']]})
+conv.sort(key=lambda c: [int(x) for x in c['after'].split('-')])
+json.dump({"levels": LEVELS, "lessons": lessons, "conv": conv}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 n = sum(len(l['s']) for l in lessons); r = sum(1 for l in lessons for s in l['s'] if s[4])
-print(len(lessons), 'lessons,', n, 'sentences (', r, 'shared with the sentence book ),', sum(len(l['ex']) for l in lessons), 'exercises')
+print(len(lessons), 'lessons,', n, 'sentences (', r, 'shared with the sentence book ),', sum(len(l['ex']) for l in lessons), 'exercises,', len(conv), 'conversations')

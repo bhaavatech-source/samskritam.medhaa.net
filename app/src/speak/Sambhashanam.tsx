@@ -5,8 +5,9 @@
 //  meaning hidden until tapped) → अभ्यासः (practice, then the result and the next lesson).
 //  Practice mixes the lesson's own exercises (choose the form, transform a sentence)
 //  with exercises made from its sentences (arrange the words, choose the meaning).
-//  Address: #speak (course), #speak/2-03 (a lesson) and #speak/forms/ktva (the verb-form
-//  lists, FormLists.tsx), so the browser's Back works.
+//  Address: #speak (course), #speak/2-03 (a lesson) and #speak/samvada/1-05 (the conversation after
+//  a unit, Samvada.tsx), so the browser's Back works. The verb-form
+//  lists (FormLists.tsx) live in व्याकरणम्: #speak/forms/ktva now leads to #grammar/forms/ktva.
 //  Sanskrit is shown in Devanāgarī unless the reader has picked a script on purpose.
 //  Data: app/src/data/sambhashanam.json (data-source/24-sambhashanam), loaded on first open.
 //  Progress is kept in this browser only.
@@ -21,11 +22,12 @@ import { useLang } from "../settings";
 import { useSaDeva } from "../i18n/script";
 import { speak } from "../speech";
 import { KsTop } from "../kosha/Kosha";
-import { FormsView, LessonForms, URL_KEY, colFromUrl } from "./FormLists";
+import { LessonForms, URL_KEY } from "./FormLists";
 import { loadForms, LESSON_FORMS, makeFormQuestions } from "./forms";
 import { ReviewView, ReviewCard } from "./DailyReview";
+import { SamvadaView } from "./Samvada";
 import { addMistake } from "./review";
-import { loadCourse, readProgress, saveProgress, PASS, vocabMeaning, lessonMeanings, words, norm, FIXED, sameMultiset, type Lesson, type Course } from "./course";
+import { loadCourse, readProgress, saveProgress, readConvScores, PASS, vocabMeaning, lessonMeanings, words, norm, FIXED, sameMultiset, type Lesson, type Course } from "./course";
 import "../kosha/kosha.css";
 import "./speak.css";
 
@@ -52,6 +54,8 @@ export const Sambhashanam: React.FC = () => {
   const record = (id: string, score: number) => {
     const p = { ...readProgress() }; if ((p[id] ?? -1) < score) { p[id] = score; saveProgress(p); } setProgress(p);
   };
+  // the verb-form lists moved to व्याकरणम्: old links and bookmarks still arrive there
+  useEffect(() => { if (open?.startsWith("forms")) location.replace("#grammar/" + open); }, [open]);
   const go = (id: string | null) => {
     try { history.pushState(null, "", id ? `#speak/${id}` : "#speak"); } catch { /* sandboxed */ }
     setOpen(id); window.scrollTo(0, 0);
@@ -59,9 +63,11 @@ export const Sambhashanam: React.FC = () => {
   if (!data) return <div className="ks sp-page"><p className="ks-note-plain" role={err ? "alert" : "status"}>{err || "पाठाः आनीयन्ते… · Loading the lessons…"}</p></div>;
 
   if (open === "review") return <ReviewView data={data} progress={progress} back={() => go(null)} />;
-  if (open?.startsWith("forms")) {
-    const col = colFromUrl(open.split("/")[1]);
-    return <FormsView col={col} setCol={c => go(c === "overview" ? "forms" : `forms/${URL_KEY[c]}`)} back={() => go(null)} />;
+  if (open?.startsWith("forms")) return null;
+  if (open?.startsWith("samvada/")) {
+    const cs = data.conv ?? []; const k = cs.findIndex(c => c.after === open.slice(8));
+    if (k >= 0) return <SamvadaView key={cs[k].after} c={cs[k]} n={k + 1} total={cs.length} prev={cs[k - 1]} next={cs[k + 1]}
+      open={a => go(`samvada/${a}`)} back={() => go(null)} />;
   }
   const all = data.lessons;
   const cur = open ? all.find(l => l.id === open) : null;
@@ -79,6 +85,7 @@ const CourseView: React.FC<{ data: Course; progress: Record<string, number>; nex
   setLevel: (n: number) => void; go: (id: string) => void }> = ({ data, progress, nextUp, level, setLevel, go }) => {
   const S = useSpS();
   const started = Object.keys(progress).length > 0;
+  const convScores = readConvScores();
   const lessons = data.lessons.filter(l => l.lv === level);
   const units: Lesson[][] = []; for (let k = 0; k < lessons.length; k += 5) units.push(lessons.slice(k, k + 5));
   return (
@@ -98,11 +105,11 @@ const CourseView: React.FC<{ data: Course; progress: Record<string, number>; nex
 
       <ReviewCard data={data} progress={progress} open={() => go("review")} />
 
-      <button className="sp-formslink" onClick={() => go("forms")}>
+      <a className="sp-formslink" href="#grammar/forms">
         <b className="ks-l-sa">{S("रूपसूची")}</b>
-        <span>Verb-form lists — {S("लट्, लृट्, लङ्, लुङ्, क्त्वा, ल्यप्, तुमुन्, क्त, क्तवतु, तव्यत्")}… for 126 everyday verbs, with a memory test</span>
+        <span>In व्याकरणम् · Verb-form lists — {S("लट्, लृट्, लङ्, लुङ्, क्त्वा, ल्यप्, तुमुन्, क्त, क्तवतु, तव्यत्")}… for 126 everyday verbs, with a memory test</span>
         <span className="sp-formsgo">→</span>
-      </button>
+      </a>
 
       <div className="sp-levels" role="tablist" aria-label="Levels">
         {data.levels.map(([n, sl, en, blurb]) => {
@@ -119,6 +126,8 @@ const CourseView: React.FC<{ data: Course; progress: Record<string, number>; nex
 
       {units.map((u, k) => {
         const done = u.filter(l => (progress[l.id] ?? 0) >= PASS).length;
+        const conv = data.conv?.find(c => c.after === u[u.length - 1].id);
+        const cs = conv ? convScores[conv.after] : undefined;
         return (
           <section key={k} className="sp-unit" aria-label={`Unit ${k + 1}`}>
             <h4>घटकः {k + 1} · Unit {k + 1} <span>{done} / {u.length}</span></h4>
@@ -135,6 +144,11 @@ const CourseView: React.FC<{ data: Course; progress: Record<string, number>; nex
                   </li>);
               })}
             </ol>
+            {conv && <button className="sv-unitcard" onClick={() => go(`samvada/${conv.after}`)}>
+              <span className="sv-unitmark" aria-hidden="true">💬</span>
+              <span className="sp-ltitle"><b className="ks-l-sa">{S("संवादः")} · {S(conv.sa)}</b><span>Conversation · {conv.en} — read, listen, play a part, answer questions</span></span>
+              <span className="sp-score">{cs === undefined ? "→" : `${cs}%`}</span>
+            </button>}
           </section>);
       })}
     </div>
@@ -177,7 +191,7 @@ const LessonView: React.FC<{ l: Lesson; prev?: Lesson; next?: Lesson; go: (id: s
           {l.vocab.length > 0 && <><h4>शब्दाः · Words <span className="ks-l-en">— tap a word to hear it</span></h4>
             <div className="sp-vocab">{l.vocab.map(v => (
               <button key={v[0]} className="sp-chip" onClick={() => speak(v[0])}><b className="ks-l-sa">{S(v[0])}</b> <span dir="auto">{vocabMeaning(v, lang)}</span></button>))}</div></>}
-          {LESSON_FORMS[l.id] && <LessonForms cols={LESSON_FORMS[l.id]} open={c => go(`forms/${URL_KEY[c]}`)} />}
+          {LESSON_FORMS[l.id] && <LessonForms cols={LESSON_FORMS[l.id]} open={c => { location.hash = `grammar/forms/${URL_KEY[c]}`; }} />}
           <div className="sp-stepnav"><span /><button className="sp-go" onClick={() => toStep(1)}>शृणुत · Listen to the sentences →</button></div>
         </>}
 

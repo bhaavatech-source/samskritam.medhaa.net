@@ -1,10 +1,11 @@
 // ═══════════════════════════════════════════════════════════════
 //  kosha/Grammar.tsx — व्याकरणकोशः: सन्धिः, समासः, कृत्प्रत्ययाः, उपसर्गाः (Upasarga.tsx)
+//  and रूपसूची (the verb-form lists and full tables, speak/FormLists.tsx): #grammar/forms/ktva …
 //  Data: app/src/data/grammar.json (tools/build_grammar.py, from the Gold
 //  files with the 2026-11-08 corrections). Explanations are in English with
 //  the Sanskrit terms; every example has a ⚑.
 // ═══════════════════════════════════════════════════════════════
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { GRAMMAR, KRT, VERBS, LANGS, verbMeaning, type SandhiRule, type Samasa, type KrtPratyaya } from "../data";
 import { FlagButton } from "../FlagUI";
 import { useLang } from "../settings";
@@ -14,6 +15,8 @@ import { ListDetail, Tabs, Speak, KsTop, RomS } from "./Kosha";
 import { UpasargaTab } from "./Upasarga";
 import { TaddhitaTab } from "./Taddhita";
 import { openUnadi } from "./Unadi";
+import { FormsView, URL_KEY, colFromUrl } from "../speak/FormLists";
+import "../speak/speak.css";
 import { ExampleScene, StageFilm, SandhiExamples, CompoundScene, CompoundIntro, DominanceScene } from "./grammarAnim";
 import { KRT_GROUPS, groupOf, SuffixScene, AnubandhaFilms, PadaCard, KrtQuiz } from "./krtAnim";
 import "./kosha.css";
@@ -205,14 +208,34 @@ const PratyayaTab: React.FC = () => {
 
 // ── उपसर्गाः: see Upasarga.tsx ──
 
+/** #grammar/forms/ktva → "क्त्वा"; anything else → null */
+const formsFromHash = (): string | null => {
+  const [v, w, c] = location.hash.slice(1).split("/");
+  return v === "grammar" && w === "forms" ? colFromUrl(c) : null;
+};
+const formsHash = (c: string) => c === "overview" ? "#grammar/forms" : `#grammar/forms/${URL_KEY[c]}`;
+
 export const GrammarBook: React.FC = () => {
-  const [tab, setTab] = useState("s");
+  const [formsCol, setFormsCol] = useState<string | null>(formsFromHash);
+  const [tab, setTabRaw] = useState(formsCol ? "r" : "s");
+  useEffect(() => {                                   // links from सम्भाषणम्, धातुकोशः, Back / Forward
+    const on = () => { const c = formsFromHash(); setFormsCol(c); if (c) setTabRaw("r"); };
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+  const goForms = (c: string) => { try { history.pushState(null, "", formsHash(c)); } catch { /* sandboxed */ } setFormsCol(c); };
+  const setTab = (k: string) => {
+    setTabRaw(k);
+    if (k === "r") goForms(formsCol ?? "overview");
+    else try { history.replaceState(null, "", "#grammar"); } catch { /* sandboxed */ }
+  };
   const r = G.sandhi.rules;
   return (
     <div className="ks">
-      <KsTop title="व्याकरणम्" en="Grammar" sub={`${r.length} sandhi rules with ${r.reduce((a, x) => a + x.ex.length, 0)} examples, ${G.samasa.ex.length} compounds, ${G.pratyaya.list.length} kṛt suffixes, ${G.taddhita.list.length} taddhita suffixes and the 22 upasargas with ${G.upasarga.combos.length} verbs.`} />
-      <Tabs tabs={[["s", "सन्धिः · Sandhi"], ["m", "समासः · Compounds"], ["p", "कृत्प्रत्ययाः · Suffixes"], ["t", "तद्धिताः · Noun suffixes"], ["u", "उपसर्गाः · Prefixes"]]} on={tab} set={setTab} />
-      {tab === "s" ? <SandhiTab /> : tab === "m" ? <SamasaTab /> : tab === "p" ? <PratyayaTab /> : tab === "t" ? <TaddhitaTab /> : <UpasargaTab />}
+      <KsTop title="व्याकरणम्" en="Grammar" sub={`${r.length} sandhi rules with ${r.reduce((a, x) => a + x.ex.length, 0)} examples, ${G.samasa.ex.length} compounds, ${G.pratyaya.list.length} kṛt suffixes, ${G.taddhita.list.length} taddhita suffixes, the 22 upasargas with ${G.upasarga.combos.length} verbs, and the verb-form lists and tables of every root.`} />
+      <Tabs tabs={[["s", "सन्धिः · Sandhi"], ["m", "समासः · Compounds"], ["p", "कृत्प्रत्ययाः · Suffixes"], ["t", "तद्धिताः · Noun suffixes"], ["u", "उपसर्गाः · Prefixes"], ["r", "रूपसूची · Verb forms"]]} on={tab} set={setTab} />
+      {tab === "s" ? <SandhiTab /> : tab === "m" ? <SamasaTab /> : tab === "p" ? <PratyayaTab /> : tab === "t" ? <TaddhitaTab />
+        : tab === "r" ? <FormsView col={formsCol ?? "overview"} setCol={goForms} /> : <UpasargaTab />}
     </div>
   );
 };

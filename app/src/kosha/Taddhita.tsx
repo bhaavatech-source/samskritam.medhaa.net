@@ -12,6 +12,7 @@ import { useSa } from "../i18n/script";
 import { speak } from "../speech";
 import { ListDetail } from "./Kosha";
 import { TaddhitaMap, TdFilms, TdSuffixScene, TaddhitaQuiz } from "./taddhitaAnim";
+import { useLinga, LingaNoms, DeclPanel } from "./Linga";
 import "./kosha.css";
 import "./grammar-anim.css";
 
@@ -23,10 +24,15 @@ export const TaddhitaTab: React.FC = () => {
   const S = useSa(); const lang = useLang();
   const [g, setG] = useState("all");
   const [quiz, setQuiz] = useState(false);
+  const lf = useLinga("taddhita");                       // gender forms and declensions of the examples
+  const [decl, setDecl] = useState<{ key: string; w: string; sub: string } | null>(null);
+  const noms = (key: string) => { const e = lf?.[key]; return e ? (["m", "f", "n"] as const).map(g => e[g]?.[0]?.[0] ?? "") : undefined; };
   if (quiz) return <TaddhitaQuiz onClose={() => setQuiz(false)} />;
+  const panel = decl && <DeclPanel fileId="taddhita" entry={decl.key} title={decl.w} sub={decl.sub} S={S} onClose={() => setDecl(null)} />;
   const items = T.list.filter(x => g === "all" || x.g === g);
   return (
     <>
+      {panel}
       <details className="ks-method">
         <summary>तद्धिताः · Suffixes added to a noun stem</summary>
         <ul>{T.intro.map((x, i) => <li key={i}>{S(x)}</li>)}</ul>
@@ -65,9 +71,10 @@ export const TaddhitaTab: React.FC = () => {
             </tbody></table></div>
             <TdSuffixScene key={x.id} x={x} />
             <h4>उदाहरणानि · Examples ({x.ex.length})</h4>
-            <div className="ks-table-wrap"><table className="ks-table ks-krt"><tbody>{x.ex.map(e => (
+            <div className="ks-table-wrap"><table className="ks-table ks-krt"><tbody>{x.ex.map((e, i) => (
               <tr key={e.w}><th className="ks-l-sa">{S(e.b)}</th><td>→</td>
-                <td className="ks-form">{S(e.w)} <Say t={e.w} /></td>
+                <td className="ks-form">{S(e.w)} <Say t={e.w} />
+                  {noms(`${x.id}:${i}`) && <div><LingaNoms g={noms(`${x.id}:${i}`)} S={S} onOpen={() => setDecl({ key: `${x.id}:${i}`, w: e.w, sub: `${e.b} + ${x.p}` })} /></div>}</td>
                 <td dir="auto">{mean(e.m, lang)}{e.note && <span className="up-note">{S(e.note)}</span>}</td>
                 <td><FlagButton t={{ kind: "grammar", id: x.id, field: `example:${e.b}`, value: `${e.b} + ${x.p} → ${e.w}`, where: `${x.p}: ${e.b} → ${e.w}` }} /></td>
               </tr>))}</tbody></table></div>

@@ -13,7 +13,8 @@ export type FormVerb = {
   id: string; w: string; g: number; pada: "P" | "A" | "U"; en: string;
   m: Partial<Record<"en" | "hi" | "te", string>>;
   t: Partial<Record<Voice, Partial<Record<string, string[]>>>>;   // tense → 9 forms
-  k: Record<string, [string, string]>;                            // kṛt → [form, prefix used in ल्यप्]
+  k: Record<string, [string, string, string[]?]>;                 // kṛt → [form, prefix used in ल्यप्, [पुं, स्त्री, नपुं] nominative]
+  rid?: string;                                                   // the root's file of gender declensions: app/public/linga/<rid>.json
 };
 export type FormsData = { cols: Record<string, [string, string, string]>; verbs: FormVerb[] };
 

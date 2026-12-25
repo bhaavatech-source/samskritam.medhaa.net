@@ -359,3 +359,32 @@
 .rs.rs-full { position: fixed; inset: 0; z-index: 2000; overflow: auto; padding: .8rem 1.2rem 1.2rem; background: #faf7ff; }
 .rs.rs-full .rs-wrap { max-height: calc(100vh - 7rem); }
 body.rs-noscroll { overflow: hidden; }
+
+/* लिङ्गभेदाः — gender forms and their declensions (Linga.tsx) */
+.lg-noms { display: inline-flex; flex-wrap: wrap; gap: .15rem .6rem; align-items: baseline; }
+.lg-n small { color: #7c3aed; font-size: .7rem; font-weight: 600; }
+.lg-open { border: 1px dashed rgba(124,58,237,.35); background: rgba(255,255,255,.7); border-radius: 8px; padding: 2px 8px; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.lg-open:hover, .lg-open:focus-visible { border-style: solid; background: rgba(139,92,246,.08); }
+.lg-more { font-size: .72rem; color: #7c3aed; white-space: nowrap; }
+.lg-back { position: fixed; inset: 0; z-index: 3000; background: rgba(15,23,42,.45); display: flex; align-items: flex-start; justify-content: center; padding: 4vh 1rem; overflow: auto; }
+.lg-panel { background: #fff; color: #172033; border-radius: 16px; padding: 1rem 1.2rem 1.2rem; width: min(1100px, 100%); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.lg-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+.lg-head b { font-size: 1.35rem; color: #9a3412; }
+.lg-x { border: none; background: none; font-size: 1.3rem; cursor: pointer; color: #64748b; }
+.lg-tabs { display: flex; flex-wrap: wrap; gap: .35rem; margin: .3rem 0 .7rem; }
+.lg-tabs .ks-tag { cursor: pointer; border: 1px solid rgba(124,58,237,.35); }
+.lg-tabs .ks-tag:not(.on) { background: transparent; color: inherit; }
+.lg-tabs .ks-tag.on { background: #7c3aed; color: #fff; }
+.lg-tables.multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .8rem; }
+.lg-one h5 { margin: .2rem 0 .3rem; color: #5b21b6; font-size: 1rem; }
+.lg-table th small { opacity: .55; font-weight: 400; }
+.lg-table td { text-align: center; }
+.rs-table td.rs-lg { cursor: pointer; }
+.rs-table td.rs-lg:hover { background: rgba(139,92,246,.1); text-decoration: underline dotted; }
+.lg-table { width: 100%; }
+.lg-table th, .lg-table td { padding: .3rem .45rem; white-space: nowrap; }
+.lg-table td.ks-form { font-size: 1.02rem; font-weight: 600; }
+.lg-table thead th { font-size: .78rem; }
+.lg-table tbody th { font-size: .85rem; }
+.lg-tables.multi .lg-table td.ks-form { font-size: .95rem; }
+@media (max-width: 640px) { .lg-panel { padding: .8rem; } .lg-head b { font-size: 1.1rem; } }
