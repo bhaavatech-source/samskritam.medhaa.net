@@ -550,12 +550,18 @@ function openReferencePdf(title: string, entries: ReferencePdfEntry[], subtitle:
   });
 }
 
+/** the three kinds of verb by पदम्, for the filter in the verb list: [as in the data, plural heading, English] */
+type PadaKind = "परस्मैपदी" | "आत्मनेपदी" | "उभयपदी";
+const PADA_KINDS: [PadaKind, string, string][] = [
+  ["परस्मैपदी", "परस्मैपदिनः", "Parasmaipada verbs"], ["आत्मनेपदी", "आत्मनेपदिनः", "Ātmanepada verbs"], ["उभयपदी", "उभयपदिनः", "Ubhayapada verbs"]];
+
 export const VerbBook: React.FC = () => {
   const lang = useLang();
   const S = useSa();
   const [unadiStart] = useState(takeUnadiRequest);   // opened from a link to the Uṇādi words or quiz
   const [tab, setTab] = useState(unadiStart ? "make" : "all");
   const [focus, setFocus] = useState<string | null>(() => hashId());   // #verbs/MDH-272 opens that root
+  const [padaOnly, setPadaOnly] = useState<PadaKind | "all">("all");     // परस्मैपदिनः / आत्मनेपदिनः / उभयपदिनः only
   const [data, setData] = useState<{ tinanta: Dhatu400[]; krt: Dhatu400Krt[] } | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [pdfError, setPdfError] = useState<string | null>(null);
@@ -571,7 +577,7 @@ export const VerbBook: React.FC = () => {
   }, []);
   if (loadError) return <div className="ks"><KsTop title="धातुकोशः" en="Verb book" sub="The verbs could not be opened. Please check the connection and reload the page." />
     <p className="ks-note" role="alert">{loadError}</p></div>;
-  if (!data) return <div className="ks"><KsTop title="धातुकोशः" en="Verb book" sub="Loading the expanded dhātu data…" />
+  if (!data) return <div className="ks"><KsTop title="धातुकोशः" en="Verb book" sub="" />
     <p className="ks-note" role="status">Opening the verbs…</p></div>;
   const { tinanta, krt } = data;
   type VerbBookItem = { kind: "root"; v: Dhatu400 } | { kind: "combo"; c: (typeof GRAMMAR.upasarga.combos)[number] };
@@ -579,6 +585,20 @@ export const VerbBook: React.FC = () => {
     ...tinanta.map(v => ({ kind: "root" as const, v })),
     ...GRAMMAR.upasarga.combos.map(c => ({ kind: "combo" as const, c })),
   ];
+  // पदम् of every entry. A prefixed verb follows its root, except where its own form shows that the prefix
+  // changes it: संगच्छते, प्रतिष्ठते, आदत्ते (आत्मनेपदम् by 1.3.19–1.3.64) or अत्येति (परस्मैपदम्).
+  const rootPada = new Map(tinanta.map(v => [rootKey(v.lemma, v.gana), v.pada]));
+  const padaOf = (x: VerbBookItem): PadaKind | undefined => {
+    const p = x.kind === "root" ? x.v.pada : (() => {
+      const r = rootPada.get(rootKey(x.c.d, x.c.g)); const note = `${x.c.cg ?? ""} ${x.c.note ?? ""}`.toLowerCase();
+      if (x.c.w.endsWith("ते") && (r === "परस्मैपदी" || note.includes("ātmanepada"))) return "आत्मनेपदी";
+      if (x.c.w.endsWith("ति") && r === "आत्मनेपदी") return "परस्मैपदी";
+      return r;
+    })();
+    return PADA_KINDS.find(k => k[0] === p)?.[0];
+  };
+  const padaCount = (k: PadaKind) => verbItems.filter(x => padaOf(x) === k).length;
+  const shownVerbs = padaOnly === "all" ? verbItems : verbItems.filter(x => padaOf(x) === padaOnly);
   type KrtBookItem = { kind: "root"; r: Dhatu400Krt } | { kind: "combo"; c: (typeof GRAMMAR.upasarga.combos)[number] };
   const krtItems: KrtBookItem[] = [
     ...krt.map(r => ({ kind: "root" as const, r })),
@@ -629,8 +649,12 @@ export const VerbBook: React.FC = () => {
         ["sarani", "रूपसारणी · Form tables (PDF / Excel) ↗"],
         ["make", "रूपनिर्माणम् · Make any form"],
       ]} on={tab} set={k => { if (k === "sarani") location.hash = "grammar/forms/tables"; else setTab(k); }} />
+      {tab === "all" && <div className="ks-chips ks-chips-sm ks-pada-filter" role="group" aria-label="पदम् · which verbs">
+        <button className={padaOnly === "all" ? "on" : ""} onClick={() => setPadaOnly("all")}>{S("सर्वे")} · All <small>{verbItems.length}</small></button>
+        {PADA_KINDS.map(([k, pl, en]) => <button key={k} className={padaOnly === k ? "on" : ""} onClick={() => setPadaOnly(k)}>{S(pl)} · {en} <small>{padaCount(k)}</small></button>)}
+      </div>}
       {tab === "make" ? <RupaHub start={unadiStart ?? "forms"} />
-        : tab === "all" ? <ListDetail<VerbBookItem> key={focus ?? "all"} initial={focus} items={verbItems} idOf={x => x.kind === "root" ? x.v.id : x.c.id} kind="verb" placeholder="Search a root or prefixed verb: गम्, gam, to go, अनुभवति, अनु, авाप…"
+        : tab === "all" ? <ListDetail<VerbBookItem> key={`${focus ?? "all"}|${padaOnly}`} initial={focus} items={shownVerbs} idOf={x => x.kind === "root" ? x.v.id : x.c.id} kind="verb" placeholder="Search a root or prefixed verb: गम्, gam, to go, अनुभवति, अनु, अवाप्…"
           above={(q, found, select) => <FormFinder q={q} nouns={false} onIds={found} onRoot={select} />}
           search={x => x.kind === "root"
             ? [x.v.lemma, x.v.iast, x.v.gana, x.v.dhatupatha.artha, ...Object.values(x.v.meanings), PREFIX_BY_ROOT.get(rootKey(x.v.lemma, x.v.gana)) ?? ""].join(" ")
