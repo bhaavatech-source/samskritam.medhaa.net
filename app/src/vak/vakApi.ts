@@ -1,6 +1,7 @@
 ﻿// While developing (npm run dev), Vite passes /vak-api on to the speech server: see vite.config.ts.
-// The published site has no speech server unless VITE_VAK_API gives a public https address at build time.
-const API_BASE: string = import.meta.env.VITE_VAK_API || (import.meta.env.DEV ? "/vak-api" : "");
+// The published site uses the protected public server on the desktop (tools/speech/public_app.py, Tailscale Funnel).
+const PUBLIC_SERVER = "https://bhvatech.tail5fdb29.ts.net";
+const API_BASE: string = import.meta.env.VITE_VAK_API || (import.meta.env.DEV ? "/vak-api" : PUBLIC_SERVER);
 
 export interface SpeechResult {
   success: boolean;
