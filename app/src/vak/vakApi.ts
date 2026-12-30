@@ -1,4 +1,6 @@
-﻿const API_BASE = "http://100.87.37.115:8000";
+﻿// While developing (npm run dev), Vite passes /vak-api on to the speech server: see vite.config.ts.
+// The published site has no speech server unless VITE_VAK_API gives a public https address at build time.
+const API_BASE: string = import.meta.env.VITE_VAK_API || (import.meta.env.DEV ? "/vak-api" : "");
 
 export interface SpeechResult {
   success: boolean;
@@ -20,6 +22,7 @@ async function readError(response: Response): Promise<string> {
 }
 
 export async function checkVakHealth(): Promise<boolean> {
+  if (!API_BASE) return false;
   const response = await fetch(`${API_BASE}/api/health`);
   if (!response.ok) throw new Error("Samskrita-vāk is unavailable.");
   const data = await response.json();
@@ -50,7 +53,7 @@ export async function generateVakSpeech(text: string): Promise<SpeechResult> {
 }
 
 export function getVakAudioUrl(audioUrl: string): string {
-  return new URL(audioUrl, API_BASE).toString();
+  return API_BASE.replace(/\/$/, "") + audioUrl;
 }
 
 export function getVakApiBase(): string {
