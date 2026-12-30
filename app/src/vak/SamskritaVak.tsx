@@ -7,6 +7,7 @@ import {
 } from "./vakApi";
 import "./vak.css";
 
+const MAX_CHARS = 300;   // the same limit as tools/speech/public_app.py
 const EXAMPLE_TEXT = "विद्या ददाति विनयम्।";
 
 export const SamskritaVak: React.FC = () => {
@@ -15,6 +16,7 @@ export const SamskritaVak: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<SpeechResult | null>(null);
+  const [spoken, setSpoken] = useState("");   // the text of the recording shown
 
   useEffect(() => {
     let active = true;
@@ -47,6 +49,7 @@ export const SamskritaVak: React.FC = () => {
     try {
       const response = await generateVakSpeech(input);
       setResult(response);
+      setSpoken(input);
       setOnline(true);
     } catch (err) {
       setError(
@@ -59,6 +62,8 @@ export const SamskritaVak: React.FC = () => {
     }
   };
 
+  const reportUrl = "mailto:support@medhaa.net?subject=" + encodeURIComponent("Samskrita-vāk: wrong pronunciation")
+    + "&body=" + encodeURIComponent(`Text: ${spoken}\n\nWhich word is wrong, and how should it sound?\n`);
   const audioUrl = result ? getVakAudioUrl(result.audio_url) : "";
 
   return (
@@ -67,7 +72,7 @@ export const SamskritaVak: React.FC = () => {
         <div className="vak-icon" aria-hidden="true">🔊</div>
         <p className="vak-eyebrow">SANSKRIT TEXT TO SPEECH</p>
         <h2>संस्कृतवाक्</h2>
-        <p className="vak-subtitle">Samskrita-vāk</p>
+        <p className="vak-subtitle">Samskrita-vāk <span className="vak-beta">Beta</span></p>
         <p className="vak-tagline">Listen to Your Text / Śloka</p>
 
         <div className={`vak-status ${online === true ? "is-online" : online === false ? "is-offline" : ""}`}>
@@ -103,7 +108,7 @@ export const SamskritaVak: React.FC = () => {
           }}
           placeholder="अत्र संस्कृतपाठं लिखन्तु..."
           rows={7}
-          maxLength={5000}
+          maxLength={MAX_CHARS}
           spellCheck={false}
           lang="sa"
         />
@@ -120,7 +125,7 @@ export const SamskritaVak: React.FC = () => {
           >
             Insert sample text
           </button>
-          <span>{text.length} / 5000 characters</span>
+          <span>{text.length} / {MAX_CHARS} characters</span>
         </div>
 
         <button
@@ -177,10 +182,12 @@ export const SamskritaVak: React.FC = () => {
           >
             <span>⬇</span> Download WAV
           </a>
+          <a className="vak-report" href={reportUrl}>Report a wrong pronunciation</a>
         </section>
       )}
 
       <footer className="vak-footer">
+        <p>This is a computer-made voice, still being improved. It can mispronounce words.</p>
         <p>Powered by Samskrita-vāk · Bhāva Tech</p>
       </footer>
     </main>

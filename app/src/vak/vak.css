@@ -303,3 +303,21 @@
     align-items: flex-start;
   }
 }
+
+.vak-beta {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 10px;
+  border-radius: 30px;
+  background: #6d28d9;
+  color: #fff;
+  font-size: .75rem;
+  vertical-align: middle;
+}
+
+.vak-report {
+  display: inline-block;
+  margin: 14px 0 0 16px;
+  color: #5b21b6;
+  font-size: .9rem;
+}
