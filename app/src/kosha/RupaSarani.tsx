@@ -114,11 +114,11 @@ function printTable(t: Table, subtitle: string) {
   w.document.open();
   w.document.write(`<!doctype html><html lang="sa"><head><meta charset="UTF-8"><title>${escHtml(t.title)} · Saṃskṛtamedhā</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Serif+Grantha&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
 @page { size: A4 landscape; margin: 10mm; }
 * { box-sizing: border-box; }
-body { margin: 0; color: #172033; font: 8.5pt/1.35 "Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Oriya","Noto Sans Gujarati",Poppins,sans-serif; }
+body { margin: 0; color: #172033; font: 8.5pt/1.35 "Noto Sans Devanagari","Noto Serif Grantha","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Oriya","Noto Sans Gujarati",Poppins,sans-serif; }
 h1 { margin: 0 0 2px; color: #9a3412; font-size: 15pt; } p.sub { margin: 0 0 8px; color: #475569; font-size: 8pt; }
 h2 { margin: 10px 0 4px; color: #5b21b6; font-size: 10.5pt; break-after: avoid; }
 h2 ~ h2 { break-before: page; }

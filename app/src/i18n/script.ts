@@ -1,18 +1,18 @@
 // ═══════════════════════════════════════════════════════════════
 //  i18n/script.ts — show Sanskrit in the reader's script
-//  देवनागरी · IAST · తెలుగు · ಕನ್ನಡ · മലയാളം · বাংলা · ଓଡ଼ିଆ · ગુજરાતી
+//  देवनागरी · IAST · Grantha · తెలుగు · ಕನ್ನಡ · മലയാളം · বাংলা · ଓଡ଼ିଆ · ગુજરાતી
 //  The data stays in Devanāgarī; only the display changes. Audio always uses Devanāgarī.
 // ═══════════════════════════════════════════════════════════════
 import { useSyncExternalStore } from "react";
 import { getLang, useLang } from "../settings";
 
-export type Script = "auto" | "deva" | "iast" | "telu" | "knda" | "mlym" | "beng" | "orya" | "gujr";
+export type Script = "auto" | "deva" | "iast" | "gran" | "telu" | "knda" | "mlym" | "beng" | "orya" | "gujr";
 export const SCRIPTS: [Script, string][] = [
-  ["auto", "स्वयम् · Auto"], ["deva", "देवनागरी"], ["iast", "IAST (ā ī ś ṣ)"], ["telu", "తెలుగు"], ["knda", "ಕನ್ನಡ"],
+  ["auto", "स्वयम् · Auto"], ["deva", "देवनागरी"], ["iast", "IAST (ā ī ś ṣ)"], ["gran", "Grantha"], ["telu", "తెలుగు"], ["knda", "ಕನ್ನಡ"],
   ["mlym", "മലയാളം"], ["beng", "বাংলা"], ["orya", "ଓଡ଼ିଆ"], ["gujr", "ગુજરાતી"],
 ];
 /** what "Auto" picks for each meaning language: Indian languages get their own script, others get IAST */
-const AUTO: Record<string, Script> = { hi: "deva", mr: "deva", en: "deva", te: "telu", kn: "knda", ml: "mlym", bn: "beng", or: "orya", ta: "iast" };
+const AUTO: Record<string, Script> = { hi: "deva", mr: "deva", en: "deva", te: "telu", kn: "knda", ml: "mlym", bn: "beng", or: "orya", ta: "gran" };
 
 const KEY = "samskrita-medhaa-script";
 let script: Script = (() => { try { return (localStorage.getItem(KEY) as Script) || "auto"; } catch { return "auto"; } })();
@@ -36,6 +36,33 @@ function brahmic(text: string, s: Script) {
     if (fix[ch]) out += fix[ch];
     else if (c >= 0x0901 && c <= 0x096F && c !== 0x0964 && c !== 0x0965 && c !== 0x0950) out += String.fromCodePoint(c + off);
     else out += ch;                                   // danda, spaces, Latin stay as they are
+  }
+  return out;
+}
+
+// Grantha has holes in its block, so only shift Devanagari characters with direct equivalents.
+const GRANTHA_FIX: Record<string, string> = {
+  "ऄ": "𑌅", "ऍ": "𑌏", "ऎ": "𑌏", "ऑ": "𑌓", "ऒ": "𑌓",
+  "ऺ": "𑍇", "ऻ": "𑍋", "ॐ": "𑍐",
+  "क़": "𑌕𑌼", "ख़": "𑌖𑌼", "ग़": "𑌗𑌼", "ज़": "𑌜𑌼",
+  "ड़": "𑌡𑌼", "ढ़": "𑌢𑌼", "फ़": "𑌫𑌼", "य़": "𑌯𑌼",
+};
+const GRANTHA_RANGES: [number, number][] = [
+  [0x0901, 0x0903], [0x0905, 0x090C], [0x090F, 0x0910], [0x0913, 0x0914],
+  [0x0915, 0x0928], [0x092A, 0x0930], [0x0932, 0x0933], [0x0935, 0x0939],
+  [0x093C, 0x093D], [0x093E, 0x0944], [0x0947, 0x0948], [0x094B, 0x094D],
+  [0x0960, 0x0963],
+];
+function grantha(text: string) {
+  let out = "";
+  for (const ch of text) {
+    if (GRANTHA_FIX[ch]) out += GRANTHA_FIX[ch];
+    else {
+      const c = ch.codePointAt(0)!;
+      out += GRANTHA_RANGES.some(([start, end]) => c >= start && c <= end)
+        ? String.fromCodePoint(c + 0x10A00)
+        : ch;
+    }
   }
   return out;
 }
@@ -73,6 +100,7 @@ export function sa(text: string | undefined | null, s: Script): string {
   if (!text) return "";
   if (s === "deva" || s === "auto") return text;
   if (s === "iast") return iast(text);
+  if (s === "gran") return grantha(text);
   return brahmic(text, s);
 }
 /** the hook every screen uses: const S = useSa(); S("रामः") */

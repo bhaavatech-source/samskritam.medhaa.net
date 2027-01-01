@@ -3,7 +3,7 @@
 .jy *, .gs * { box-sizing: border-box; }
 .jy-title, .jy-region-name, .jy-node-title, .jy-card h3, .jy-card-region, .gs-title-sa,
 .ab-target, .ab-sentence, .ab-tile, .ab-ghost, .ab-fusion, .mm-deva, .bp-ball, .gs-result h2, .jy-open {
-  font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif;
 }
 
 /* ── top bar ── */
@@ -172,7 +172,7 @@
 .mm-front { transform: rotateY(180deg); background: #ffffff; color: #0f172a; border: 3px solid color-mix(in srgb, var(--rc) 70%, white); }
 .mm-deva { font-size: 2.4rem; }
 .mm-latin { font-size: 1.5rem; font-weight: 700; font-family: 'Poppins', sans-serif; }
-.mm-front small { font-size: .85rem; color: #475569; font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+.mm-front small { font-size: .85rem; color: #475569; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; }
 .mm-done .mm-front { background: #ffffff; border-color: #22c55e; }
 .mm-bad .mm-front { background: #ffffff; border-color: #ef4444; animation: abShake .4s; }
 

@@ -40,7 +40,7 @@ body {
 /* faint floating letters */
 .bg-letters { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .bg-letters span {
-  position: absolute; font-family: 'Noto Sans Devanagari', serif; font-weight: 700; line-height: 1;
+  position: absolute; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-weight: 700; line-height: 1;
   color: var(--c); opacity: .11; animation: floaty var(--d) ease-in-out infinite alternate; animation-delay: var(--delay);
 }
 @keyframes floaty { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-38px) rotate(6deg); } }

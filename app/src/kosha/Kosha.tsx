@@ -522,11 +522,11 @@ function openReferencePdf(title: string, entries: ReferencePdfEntry[], subtitle:
         <title>${escapeHtml(title)} · Saṃskṛtamedhā</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Serif+Grantha&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
         <style>
           @page { size: A4 portrait; margin: 12mm; }
           * { box-sizing: border-box; }
-          body { color: #172033; font: 9pt/1.4 "Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Oriya","Noto Sans Gujarati",Poppins,sans-serif; }
+          body { color: #172033; font: 9pt/1.4 "Noto Sans Devanagari","Noto Serif Grantha","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Oriya","Noto Sans Gujarati",Poppins,sans-serif; }
           h1 { margin: 0 0 4px; color: #9a3412; font-size: 18pt; }
           .subtitle { margin: 0 0 14px; color: #475569; font-size: 9pt; }
           table { width: 100%; border-collapse: collapse; table-layout: fixed; }

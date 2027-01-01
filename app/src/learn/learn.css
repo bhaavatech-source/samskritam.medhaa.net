@@ -3,32 +3,32 @@
 .ln-chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 16px; }
 .ln-chapters button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 16px; border-radius: 16px; cursor: pointer;
   background: rgba(255,255,255,.8); border: 1px solid rgba(15,23,42,.12); color: #1e2638; text-align: left; }
-.ln-chapters button b { font-family: 'Noto Sans Devanagari', serif; font-size: 1.35rem; }
+.ln-chapters button b { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: 1.35rem; }
 .ln-chapters button small { color: #526079; font-size: .82rem; }
 .ln-chapters button.on { background: linear-gradient(135deg, #c2410c, #be185d 55%, #6d28d9); color: #fff; border-color: transparent; box-shadow: 0 8px 22px rgba(236,72,153,.25); }
 .ln-chapters button.on small { color: #fde68a; }
 .ln-body { display: flex; flex-direction: column; gap: 16px; }
 .ln-card { background: rgba(255,255,255,.88); border: 1px solid rgba(15,23,42,.1); border-radius: 22px; padding: 20px 22px; box-shadow: var(--shadow-soft); animation: fadeUp .35s ease both; line-height: 1.65; }
-.ln-card h3 { font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; font-size: 1.3rem; color: #9a3412; margin-bottom: 8px; }
+.ln-card h3 { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; font-size: 1.3rem; color: #9a3412; margin-bottom: 8px; }
 .ln-card p { color: #303c5a; margin: 8px 0; }
 .ln-key { border: 2px solid #c4b5fd; background: linear-gradient(180deg, #faf5ff, rgba(255,255,255,.92)); }
 .ln-check { border-left: 6px solid #f59e0b; }
 .ln-center { text-align: center; }
-.ln-verse { font-family: 'Noto Sans Devanagari', serif; font-size: 1.2rem; color: #7c2d12; line-height: 1.8; }
-.ln-sutra { font-family: 'Noto Sans Devanagari', serif; color: #6b21a8; background: #f5f3ff; padding: 1px 8px; border-radius: 8px; white-space: normal; overflow-wrap: anywhere; }
+.ln-verse { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: 1.2rem; color: #7c2d12; line-height: 1.8; }
+.ln-sutra { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; color: #6b21a8; background: #f5f3ff; padding: 1px 8px; border-radius: 8px; white-space: normal; overflow-wrap: anywhere; }
 .ln-sutra small { font-family: 'Poppins', sans-serif; color: #7c3aed; font-size: .72rem; }
-.ln-eq { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 12px 0; font-size: 1.4rem; font-family: 'Noto Sans Devanagari', serif; }
+.ln-eq { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 12px 0; font-size: 1.4rem; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; }
 .ln-eq small { flex-basis: 100%; text-align: center; font-family: 'Poppins', sans-serif; font-size: .8rem; color: #64748b; }
 .ln-stem { background: #ffedd5; color: #9a3412; padding: 4px 14px; border-radius: 12px; }
 .ln-suf { background: #ede9fe; color: #5b21b6; padding: 4px 14px; border-radius: 12px; }
 .ln-word { background: #dcfce7; color: #166534; padding: 4px 14px; border-radius: 12px; font-weight: 700; }
 .ln-table-wrap { overflow-x: auto; margin: 10px 0; }
 .ln-table { border-collapse: separate; border-spacing: 0; width: 100%; background: #fff; border: 1px solid #ece6f5; border-radius: 14px; overflow: hidden; font-size: .9rem; }
-.ln-table th, .ln-table td { padding: 8px 10px; border-bottom: 1px solid #f1ecf7; text-align: left; vertical-align: top; font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+.ln-table th, .ln-table td { padding: 8px 10px; border-bottom: 1px solid #f1ecf7; text-align: left; vertical-align: top; font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; }
 .ln-table thead th { background: linear-gradient(90deg, #fff1e6, #fbeaff); color: #6b21a8; font-weight: 700; }
-.ln-table tbody th { color: #7c2d12; background: #fffaf5; white-space: nowrap; font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+.ln-table tbody th { color: #7c2d12; background: #fffaf5; white-space: nowrap; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; }
 .ln-table tbody th small { display: block; font-weight: 400; color: #64748b; font-size: .72rem; }
-.ln-deva { font-family: 'Noto Sans Devanagari', serif !important; font-size: 1.05rem; }
+.ln-deva { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif !important; font-size: 1.05rem; }
 .ln-big { font-size: 1.25rem; }
 .ln-note-cell { color: #526079; font-size: .85rem; }
 .ln-world td:nth-child(3) { color: #526079; }
@@ -38,15 +38,15 @@
 .ln-karakas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 12px 0; }
 .ln-karaka { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 12px 44px; border-radius: 14px; background: #fff; border: 1px solid #efe9f6; }
 .ln-k-num { position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #f97316, #ec4899); color: #fff; font-size: .78rem; font-weight: 700; }
-.ln-karaka b { font-family: 'Noto Sans Devanagari', serif; font-size: 1.1rem; color: #1e2638; }
-.ln-k-name { font-family: 'Noto Sans Devanagari', serif; color: #9a3412; }
+.ln-karaka b { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: 1.1rem; color: #1e2638; }
+.ln-k-name { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; color: #9a3412; }
 .ln-karaka small { color: #526079; }
-.ln-k-eg { font-family: 'Noto Sans Devanagari', serif; color: #166534; font-size: 1.05rem; }
+.ln-k-eg { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; color: #166534; font-size: 1.05rem; }
 .ln-demo-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
-.ln-demo-bar label { display: flex; gap: 8px; align-items: center; min-width: 0; max-width: 100%; flex-wrap: wrap; font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; color: #42527b; }
-.ln-demo-bar select { min-width: 0; font-size: 1rem; padding: 7px 12px; border-radius: 50px; border: 1px solid rgba(15,23,42,.2); background: #fff; font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; max-width: 100%; }
+.ln-demo-bar label { display: flex; gap: 8px; align-items: center; min-width: 0; max-width: 100%; flex-wrap: wrap; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; color: #42527b; }
+.ln-demo-bar select { min-width: 0; font-size: 1rem; padding: 7px 12px; border-radius: 50px; border: 1px solid rgba(15,23,42,.2); background: #fff; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; max-width: 100%; }
 .ln-langs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 4px; }
-.ln-langs button { font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Poppins', sans-serif; font-size: .82rem; padding: 4px 11px; border-radius: 50px; border: 1px solid rgba(15,23,42,.16); background: #fff; color: #303c5a; cursor: pointer; }
+.ln-langs button { font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; font-size: .82rem; padding: 4px 11px; border-radius: 50px; border: 1px solid rgba(15,23,42,.16); background: #fff; color: #303c5a; cursor: pointer; }
 .ln-langs button.on { background: #0f766e; border-color: #0f766e; color: #fff; }
 .ln-langs small { color: #94a3b8; font-size: .75rem; }
 .ln-demo td { min-width: 140px; }
@@ -60,12 +60,12 @@
 .ln-forms-details { margin: 12px 0; }
 .ln-role-key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 12px; }
 .ln-role-key > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 10px; border: 1px solid #e9d5ff; border-radius: 12px; background: #faf5ff; }
-.ln-role-key b { color: #7c2d12; font-family: 'Noto Sans Devanagari', serif; }
-.ln-role-key span { color: #5b21b6; font-family: 'Noto Sans Devanagari', serif; font-size: .82rem; line-height: 1.45; }
-.ln-role-rule { display: block !important; margin-top: 4px; color: #5b21b6 !important; font-family: 'Noto Sans Devanagari', serif !important; font-size: .72rem !important; line-height: 1.35; }
+.ln-role-key b { color: #7c2d12; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; }
+.ln-role-key span { color: #5b21b6; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: .82rem; line-height: 1.45; }
+.ln-role-rule { display: block !important; margin-top: 4px; color: #5b21b6 !important; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif !important; font-size: .72rem !important; line-height: 1.35; }
 .ln-pathya-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
 .ln-pathya-tracks button { min-height: 76px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 10px 12px; border: 1px solid #ddd6fe; border-radius: 14px; background: #fff; color: #303c5a; cursor: pointer; text-align: left; }
-.ln-pathya-tracks button b { font-family: 'Noto Sans Devanagari', serif; color: #7c2d12; }
+.ln-pathya-tracks button b { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; color: #7c2d12; }
 .ln-pathya-tracks button span { font-size: .72rem; color: #64748b; }
 .ln-pathya-tracks button.on { background: linear-gradient(135deg, #c2410c, #be185d 55%, #6d28d9); border-color: transparent; color: #fff; }
 .ln-pathya-tracks button.on b, .ln-pathya-tracks button.on span { color: #fff; }
@@ -78,7 +78,7 @@
 .ln-pathya-modules button { min-height: 70px; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #e9d5ff; border-radius: 12px; background: #fff; color: #303c5a; cursor: pointer; text-align: left; }
 .ln-pathya-modules button > span { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #ede9fe; color: #6d28d9; font-weight: 700; }
 .ln-pathya-modules button div { display: flex; flex-direction: column; min-width: 0; }
-.ln-pathya-modules button b { font-family: 'Noto Sans Devanagari', serif; line-height: 1.35; }
+.ln-pathya-modules button b { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; line-height: 1.35; }
 .ln-pathya-modules button small { color: #64748b; line-height: 1.35; }
 .ln-pathya-modules button.on { border-color: #be185d; background: #fdf2f8; box-shadow: 0 4px 12px rgba(190,24,93,.10); }
 .ln-pathya-theory { display: grid; gap: 7px; margin: 4px 0 4px 18px; }
@@ -87,10 +87,10 @@
 .ln-pathya-quiz { display: flex; flex-direction: column; gap: 10px; }
 .ln-pathya-qmeta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #7c2d12; font-weight: 700; }
 .ln-pathya-qmeta small { color: #64748b; font-weight: 400; }
-.ln-pathya-quiz h4 { font-family: 'Noto Sans Devanagari', serif; font-size: 1.15rem; line-height: 1.55; }
+.ln-pathya-quiz h4 { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: 1.15rem; line-height: 1.55; }
 .ln-pathya-prompt-en { color: #475569; line-height: 1.55; }
 .ln-pathya-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.ln-pathya-options button { min-height: 54px; padding: 8px 10px; border: 1px solid #ddd6fe; border-radius: 12px; background: #fff; color: #303c5a; cursor: pointer; text-align: left; font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+.ln-pathya-options button { min-height: 54px; padding: 8px 10px; border: 1px solid #ddd6fe; border-radius: 12px; background: #fff; color: #303c5a; cursor: pointer; text-align: left; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; }
 .ln-pathya-options button.correct { border-color: #22c55e; background: #dcfce7; color: #166534; }
 .ln-pathya-options button.wrong { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
 .ln-pathya-options button:disabled { cursor: default; }
@@ -100,7 +100,7 @@
 .ln-pathya-next { min-height: 44px; margin-top: 6px; padding: 7px 14px; border: none; border-radius: 999px; background: #6d28d9; color: #fff; cursor: pointer; }
 .ln-composition-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
 .ln-composition-kinds button { min-height: 72px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 10px 12px; border: 1px solid #ddd6fe; border-radius: 14px; background: #fff; color: #303c5a; cursor: pointer; text-align: left; }
-.ln-composition-kinds button b { font-family: 'Noto Sans Devanagari', serif; color: #7c2d12; }
+.ln-composition-kinds button b { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; color: #7c2d12; }
 .ln-composition-kinds button span { font-size: .72rem; color: #64748b; }
 .ln-composition-kinds button.on { background: linear-gradient(135deg, #c2410c, #be185d 55%, #6d28d9); border-color: transparent; }
 .ln-composition-kinds button.on b, .ln-composition-kinds button.on span { color: #fff; }
@@ -110,7 +110,7 @@
 .ln-composition-list button { min-height: 92px; display: flex; align-items: flex-start; gap: 8px; padding: 8px; border: 1px solid #e9d5ff; border-radius: 12px; background: #fff; color: #303c5a; cursor: pointer; text-align: left; }
 .ln-composition-list button > span { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #ede9fe; color: #6d28d9; font-weight: 700; }
 .ln-composition-list button div { display: flex; flex-direction: column; min-width: 0; }
-.ln-composition-list button b { font-family: 'Noto Sans Devanagari', serif; line-height: 1.35; }
+.ln-composition-list button b { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; line-height: 1.35; }
 .ln-composition-list button small { color: #64748b; line-height: 1.35; }
 .ln-composition-list button em { margin-top: 4px; color: #7c3aed; font-size: .68rem; font-style: normal; line-height: 1.35; }
 .ln-composition-list button.on { border-color: #be185d; background: #fdf2f8; }
@@ -120,7 +120,7 @@
 .ln-composition-verse { white-space: pre-line; line-height: 1.8; color: #7c2d12; }
 .ln-composition-manjusha { display: flex; flex-wrap: wrap; gap: 6px; }
 .ln-composition-manjusha > span { display: inline-flex; flex-direction: column; min-height: 44px; padding: 5px 9px; border: 1px solid #e9d5ff; border-radius: 10px; background: #faf5ff; }
-.ln-composition-manjusha b { font-family: 'Noto Sans Devanagari', serif; }
+.ln-composition-manjusha b { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; }
 .ln-composition-manjusha small { color: #64748b; }
 .ln-composition-cloze p, .ln-composition-model p { margin: 5px 0; white-space: pre-wrap; line-height: 1.65; }
 .ln-composition-model { border-left: 3px solid #c4b5fd; background: #faf5ff; }
@@ -130,19 +130,19 @@
 .ln-points { margin: 6px 0 6px 18px; display: flex; flex-direction: column; gap: 8px; color: #303c5a; }
 .ln-points b { color: #1e2638; }
 .ln-verdict { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 10px 14px; }
-.ln-tree { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 10px 0; font-family: 'Noto Sans Devanagari', serif; }
+.ln-tree { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 10px 0; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; }
 .ln-tree-root { background: #ffedd5; color: #9a3412; padding: 6px 18px; border-radius: 12px; font-size: 1.15rem; font-weight: 700; }
 .ln-tree-kids { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; border-top: 2px solid #fdba74; padding-top: 10px; }
 .ln-tree-kids span { background: #fff; border: 1px solid #fed7aa; padding: 4px 12px; border-radius: 10px; }
 .ln-tree-kids span:last-child { background: #ede9fe; border-color: #c4b5fd; color: #5b21b6; font-weight: 700; }
 .ln-avy { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
 .ln-avy-cat { background: #fff; border: 1px solid #efe9f6; border-radius: 14px; padding: 10px 12px; }
-.ln-avy-cat h4 { font-family: 'Noto Sans Devanagari', serif; color: #9a3412; margin-bottom: 6px; }
+.ln-avy-cat h4 { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; color: #9a3412; margin-bottom: 6px; }
 .ln-avy-cat h4 small { font-family: 'Poppins', sans-serif; color: #64748b; font-weight: 400; font-size: .75rem; }
 .ln-avy-cat > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .ln-avy-w { display: flex; flex-direction: column; align-items: flex-start; padding: 4px 10px; border-radius: 10px; border: 1px solid #ede9fe; background: #faf5ff; cursor: pointer; }
-.ln-avy-w b { font-family: 'Noto Sans Devanagari', serif; font-size: 1.05rem; color: #1e2638; }
-.ln-avy-w small { font-size: .72rem; color: #526079; font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+.ln-avy-w b { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: 1.05rem; color: #1e2638; }
+.ln-avy-w small { font-size: .72rem; color: #526079; font-family: 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; }
 .ln-sub td, .ln-sub th { font-size: .86rem; }
 .ln-sub tr.ln-sub-first td, .ln-sub tr.ln-sub-first th { border-top: 2px solid #f3e8ff; }
 .ln-small { font-size: .82rem !important; color: #6b21a8; }
@@ -154,36 +154,36 @@
 
 /* ── प्रकृतिः प्रत्ययश्च · प्रक्रिया ── */
 .pk-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.pk-pick button, .pk-dir button { font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; border: 1px solid #e9d5ff; background: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; color: #4c1d95; }
+.pk-pick button, .pk-dir button { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; border: 1px solid #e9d5ff; background: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; color: #4c1d95; }
 .pk-pick button.on, .pk-dir button.on { background: linear-gradient(135deg, #7c3aed, #db2777); color: #fff; border-color: transparent; }
 .pk-dir { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
-.pk-goal { font-family: 'Noto Sans Devanagari', serif; font-size: 1.5rem; color: #166534; text-align: center; margin: 6px 0 10px; }
+.pk-goal { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: 1.5rem; color: #166534; text-align: center; margin: 6px 0 10px; }
 .pk-goal small { font-family: 'Poppins', sans-serif; font-size: .85rem; color: #64748b; }
 .pk-steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .pk-steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(110px, auto) 1fr; gap: 10px; align-items: center; background: #fff; border: 1px solid #efe9f6; border-radius: 12px; padding: 8px 12px; }
 .pk-steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #ede9fe; color: #5b21b6; font-size: .75rem; font-weight: 700; }
 .pk-steps li.pk-new { border-color: #c4b5fd; box-shadow: 0 4px 14px rgba(124,58,237,.15); animation: fadeUp .3s ease both; }
-.pk-form { font-family: 'Noto Sans Devanagari', serif; font-size: 1.2rem; color: #9a3412; }
-.pk-why { color: #475569; font-size: .88rem; font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
-.pk-btn { border: none; border-radius: 999px; padding: 7px 16px; cursor: pointer; background: linear-gradient(135deg, #f97316, #db2777); color: #fff; font: 600 .85rem 'Noto Sans Devanagari', 'Poppins', sans-serif; }
+.pk-form { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: 1.2rem; color: #9a3412; }
+.pk-why { color: #475569; font-size: .88rem; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; }
+.pk-btn { border: none; border-radius: 999px; padding: 7px 16px; cursor: pointer; background: linear-gradient(135deg, #f97316, #db2777); color: #fff; font: 600 .85rem 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Poppins', sans-serif; }
 .pk-btn.ghost { background: #f5f3ff; color: #5b21b6; }
 .pk-btn:disabled { opacity: .45; cursor: default; }
-.pk-family { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 10px 0; font-family: 'Noto Sans Devanagari', serif; font-size: 1.1rem; }
+.pk-family { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 10px 0; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: 1.1rem; }
 .pk-family span { background: #fff7ed; color: #9a3412; padding: 3px 10px; border-radius: 10px; }
 .pk-family b { color: #5b21b6; }
 .pk-kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 10px 0; }
 .pk-kind { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 12px 44px; border-radius: 14px; background: #fff; border: 1px solid #efe9f6; }
-.pk-kind b { font-family: 'Noto Sans Devanagari', serif; color: #1e2638; }
+.pk-kind b { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; color: #1e2638; }
 .pk-kind small { color: #526079; }
-.pk-kind-ex { font-family: 'Noto Sans Devanagari', serif; color: #6b21a8; font-size: .92rem; }
-.pk-patterns { margin: 6px 0; padding-left: 20px; font-family: 'Noto Sans Devanagari', serif; color: #334155; }
+.pk-kind-ex { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; color: #6b21a8; font-size: .92rem; }
+.pk-patterns { margin: 6px 0; padding-left: 20px; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; color: #334155; }
 .pk-levels { display: flex; flex-direction: column; gap: 8px; }
 .pk-level { background: #fff; border: 1px solid #efe9f6; border-radius: 14px; padding: 10px 12px; }
 .pk-level.pk-new { border-color: #c4b5fd; animation: fadeUp .3s ease both; }
 .pk-level-h { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 6px; }
-.pk-level-h b { font-family: 'Noto Sans Devanagari', serif; color: #7c2d12; }
+.pk-level-h b { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; color: #7c2d12; }
 .pk-level-h small { color: #64748b; }
-.pk-parts { display: flex; flex-wrap: wrap; gap: 10px; font-family: 'Noto Sans Devanagari', serif; font-size: 1.15rem; }
+.pk-parts { display: flex; flex-wrap: wrap; gap: 10px; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: 1.15rem; }
 .pk-part { display: inline-flex; gap: 4px; }
 @media (max-width: 560px) {
   .pk-steps li { grid-template-columns: 24px 1fr; }
@@ -228,7 +228,7 @@
 }
 
 /* विभक्तिसमन्वयः (Samanvaya.tsx) */
-.ln-sa { font-family: 'Noto Sans Devanagari', 'Noto Sans Telugu', serif; line-height: 1.7; }
+.ln-sa { font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', 'Noto Sans Telugu', serif; line-height: 1.7; }
 .ln-note { color: #526079; font-size: .88rem; line-height: 1.55; }
 .sv-table tbody th { white-space: normal; min-width: 9rem; }
 .sv-table td { white-space: nowrap; }
@@ -252,7 +252,7 @@
   border: 1px solid rgba(190,24,93,.15); box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); position: relative; overflow: hidden; }
 .an-scene-title { font-weight: 700; color: #9d174d; font-size: .95rem; margin-bottom: 8px; }
 .an-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.an-pick button { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(15,23,42,.15); background: #fff; font-family: 'Noto Sans Devanagari', serif; font-size: 1rem; cursor: pointer; }
+.an-pick button { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(15,23,42,.15); background: #fff; font-family: 'Noto Sans Devanagari', 'Noto Serif Grantha', serif; font-size: 1rem; cursor: pointer; }
 .an-pick button.on { background: #be185d; color: #fff; border-color: #be185d; }
 .an-cap { text-align: center; color: #303c5a; margin: 8px 0; animation: an-rise .4s ease both; }
 .an-q { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; font-weight: 600; }

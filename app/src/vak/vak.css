@@ -4,7 +4,7 @@
   margin: 24px auto 40px;
   padding: 0 12px;
   color: #1e2638;
-  font-family: "Poppins", "Noto Sans Devanagari", sans-serif;
+  font-family: "Poppins", "Noto Sans Devanagari", "Noto Serif Grantha", sans-serif;
 }
 
 .vak-hero {
@@ -27,7 +27,7 @@
 .vak-hero h2 {
   margin: 8px 0 0;
   color: #9a3412;
-  font-family: "Noto Sans Devanagari", sans-serif;
+  font-family: "Noto Sans Devanagari", "Noto Serif Grantha", sans-serif;
   font-size: clamp(2rem, 6vw, 3rem);
   font-weight: 800;
 }
@@ -133,7 +133,7 @@
   border-radius: 15px;
   background: #fff;
   color: #1e2638;
-  font-family: "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
+  font-family: "Noto Sans Devanagari", "Noto Serif Grantha", "Noto Sans Telugu", sans-serif;
   font-size: 1.25rem;
   line-height: 1.9;
   outline: none;
