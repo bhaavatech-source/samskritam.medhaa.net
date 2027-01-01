@@ -51,6 +51,12 @@ function hindi(x: string, g: string, v: number) {
 // Telugu: -డు nouns take the oblique -ని (రాముడు → రాముని చేత); -ం nouns take -ా- (పుస్తకం → పుస్తకాన్ని)
 function telugu(x: string, v: number) {
   if (v === 0) return x;
+  if (x === "అన్నీ") {
+    return [
+      x, "అన్నింటిని", "అన్నింటి చేత / అన్నింటితో", "అన్నింటి కొరకు / అన్నింటికి",
+      "అన్నింటి నుండి / అన్నింటి వలన", "అన్నింటి యొక్క", "అన్నింటిలో / అన్నింటియందు", `ఓ ${x}!`,
+    ][v];
+  }
   // only masculine -ుడు / -ాడు … (రాముడు, బాలుడు), not పండు, రెండు
   const du = /[\u0C3E-\u0C4C]డు$/.test(x), am = x.endsWith("ం") && x.length > 1;
   const obl = du ? x.slice(0, -2) + "ని" : x;

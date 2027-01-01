@@ -72330,7 +72330,7 @@
    ],
    "te": [
     {
-     "text": "అన్నీ",
+     "text": "సమస్తము (గుంపు/సమూహము మొత్తం)",
      "sense": "demonstrative",
      "source_supported": false,
      "source": "Claude draft",
@@ -72338,7 +72338,7 @@
      "confidence": "draft"
     },
     {
-     "text": "అందరూ",
+     "text": "ఏకవచనం: ఒక సమస్తము · ద్వివచనం: రెండు సమస్తములు · బహువచనం: రెండింటికంటే ఎక్కువ సమస్తములు",
      "sense": "demonstrative",
      "source_supported": false,
      "source": "Claude draft",
@@ -72766,7 +72766,7 @@
    ],
    "te": [
     {
-     "text": "అన్నీ",
+     "text": "సమస్తము (గుంపు/సమూహము మొత్తం)",
      "sense": "demonstrative",
      "source_supported": false,
      "source": "Claude draft",
@@ -72774,7 +72774,7 @@
      "confidence": "draft"
     },
     {
-     "text": "అందరూ",
+     "text": "ఏకవచనం: ఒక సమస్తము · ద్వివచనం: రెండు సమస్తములు · బహువచనం: రెండింటికంటే ఎక్కువ సమస్తములు",
      "sense": "demonstrative",
      "source_supported": false,
      "source": "Claude draft",
@@ -73202,7 +73202,7 @@
    ],
    "te": [
     {
-     "text": "అన్నీ",
+     "text": "సమస్తము (గుంపు/సమూహము మొత్తం)",
      "sense": "demonstrative",
      "source_supported": false,
      "source": "Claude draft",
@@ -73210,7 +73210,7 @@
      "confidence": "draft"
     },
     {
-     "text": "అందరూ",
+     "text": "ఏకవచనం: ఒక సమస్తము · ద్వివచనం: రెండు సమస్తములు · బహువచనం: రెండింటికంటే ఎక్కువ సమస్తములు",
      "sense": "demonstrative",
      "source_supported": false,
      "source": "Claude draft",
@@ -77950,8 +77950,8 @@
     "tritiya": "आभ्याम्",
     "chaturthi": "आभ्याम्",
     "panchami": "आभ्याम्",
-    "shashthi": "अनयोः",
-    "saptami": "अनयोः"
+    "shashthi": "अनयोः / एनयोः",
+    "saptami": "अनयोः / एनयोः"
    },
    "plural": {
     "prathama": "इमे",

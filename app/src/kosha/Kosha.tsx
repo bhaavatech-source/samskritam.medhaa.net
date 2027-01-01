@@ -141,7 +141,7 @@ const WordDetail: React.FC<{ w: Word }> = ({ w }) => {
   return (
     <div className="ks-card">
       <div className="ks-head">
-        <h3>{S(w.d[0]?.[0] || w.w)}</h3><Speak t={w.d[0]?.[0] || w.w} />
+        <h3>{S(w.w)}</h3><Speak t={w.w} />
         <span className="ks-sub"><b className="ks-kind">{S(shabdaName(w)[0])}</b> · {shabdaName(w)[1]} · {w.cat}</span>
         {w.cat !== "participle" && <PlayLink kind="w" id={w.id} />}
         <button type="button" className="ks-list-toggle" onClick={downloadPdf}>⬇ This Shabda + meanings (PDF)</button>
@@ -189,7 +189,7 @@ const WordDetail: React.FC<{ w: Word }> = ({ w }) => {
     </div>
   );
 };
-const GENDERS: [string, string, string][] = [["all", "सर्वे", "all"], ["m", "पुंलिङ्गाः", "masculine"], ["f", "स्त्रीलिङ्गाः", "feminine"], ["n", "नपुंसकलिङ्गाः", "neuter"], ["c", "त्रिषु लिङ्गेषु समानरूपाः", "same in all genders: अस्मद्, युष्मद्, पञ्चन् … दशन्"]];
+const GENDERS: [string, string, string][] = [["all", "सर्वे", "all"], ["m", "पुंलिङ्गाः", "masculine"], ["f", "स्त्रीलिङ्गाः", "feminine"], ["n", "नपुंसकलिङ्गाः", "neuter"]];
 const ENDS: [string, string, string][] = [["all", "सर्वे", "all"], ["ac", "अजन्ताः", "vowel-ending"], ["hal", "हलन्ताः", "consonant-ending"]];
 export const WordBook: React.FC = () => {
   const lang = useLang();
@@ -197,11 +197,15 @@ export const WordBook: React.FC = () => {
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [g, setG] = useState("all");
   const [end, setEnd] = useState("all");
+  const [pronounsOnly, setPronounsOnly] = useState(false);
   const [listHidden, setListHidden] = useState(false);
   const [start] = useState(() => hashId());   // #words/<id> opens that word
   const isHal = (w: Word) => w.w.endsWith("्");
-  const items = WORDS.filter(w => (g === "all" || w.g === g) && (end === "all" || (end === "hal") === isHal(w)));
-  const count = (gg: string, ee: string) => WORDS.filter(w => (gg === "all" || w.g === gg) && (ee === "all" || (ee === "hal") === isHal(w))).length;
+  const matches = (w: Word, gg: string, ee: string, sarvanamaOnly: boolean) =>
+    (gg === "all" || w.g === gg) && (ee === "all" || (ee === "hal") === isHal(w)) && (!sarvanamaOnly || w.cat === "pronoun");
+  const items = WORDS.filter(w => matches(w, g, end, pronounsOnly));
+  const count = (gg: string, ee: string, sarvanamaOnly = pronounsOnly) =>
+    WORDS.filter(w => matches(w, gg, ee, sarvanamaOnly)).length;
   const downloadPdf = () => {
     const entries = WORDS.map(w => wordPdfEntry(w, S));
     const declensions = WORDS.map(w => wordDeclensionPdfTable(w, S));
@@ -222,13 +226,20 @@ export const WordBook: React.FC = () => {
         <span className="ks-count">All words with full declensions and English/Hindi meanings · choose “Save as PDF” in the print dialog</span>
       </div>
       {pdfError && <p className="ks-note" role="alert">{pdfError}</p>}
-      <div className="ks-chips gr-filter">{GENDERS.map(([k, sa, en]) => <button key={k} className={`ks-tag ${g === k ? "on" : ""}`} onClick={() => setG(k)} title={en}>{S(sa)} <small>({count(k, end)})</small></button>)}</div>
+      <div className="ks-chips gr-filter">
+        {GENDERS.map(([k, sa, en]) => <button key={k} className={`ks-tag ${g === k ? "on" : ""}`} onClick={() => setG(k)} title={en}>{S(sa)} <small>({count(k, end)})</small></button>)}
+        <button type="button" className={`ks-tag ${pronounsOnly ? "on" : ""}`} title="Pronouns only" onClick={() => {
+          const enable = !pronounsOnly;
+          setPronounsOnly(enable);
+          if (enable) { setG("all"); setEnd("all"); }
+        }}>{S("सर्वनामशब्दाः")} <small>({count("all", "all", true)})</small></button>
+      </div>
       <div className="ks-chips gr-filter">{ENDS.map(([k, sa, en]) => <button key={k} className={`ks-tag ${end === k ? "on" : ""}`} onClick={() => setEnd(k)} title={en}>{S(sa)} <small>({count(g, k)})</small></button>)}</div>
       <ListDetail key={g + end} initial={start} items={items} idOf={w => w.id} kind="word" placeholder="Search a word or any form: राम, rāma, boy, रामेण…"
         listHidden={listHidden} toggleList={() => setListHidden(hidden => !hidden)} listLabel="shabda list"
         above={(q, found, select) => <FormFinder q={q} verbs={false} onIds={found} onWord={select} />}
         search={w => [w.w, w.iast, w.d[0]?.[0], ...Object.values(w.m ?? {}).map(m => m[0])].join(" ")}
-        label={w => <><span className="ks-l-sa">{S(w.d[0]?.[0] || w.w)}</span><span className="ks-l-en">{wordMeaning(w, lang).split(";")[0]}</span><span className="ks-l-kind">{S(wordKind(w)[0])}</span>{w.ch > 0 && <span className="ks-l-ch" title="regenerated forms">🔁{w.ch}</span>}</>}
+        label={w => <><span className="ks-l-sa">{S(w.w)}</span><span className="ks-l-en">{wordMeaning(w, lang).split(";")[0]}</span><span className="ks-l-kind">{S(wordKind(w)[0])}</span>{w.ch > 0 && <span className="ks-l-ch" title="regenerated forms">🔁{w.ch}</span>}</>}
         detail={w => <WordDetail w={w} />} />
     </div>
   );
@@ -451,7 +462,7 @@ function wordPdfEntry(w: Word, S: (text: string | undefined | null) => string): 
   return {
     id: w.id,
     type: "शब्दः · Noun",
-    headword: S(w.d[0]?.[0] || w.w),
+    headword: S(w.w),
     iast: w.iast,
     english: w.m.en?.[0] || "",
     hindi: w.m.hi?.[0] || "",
@@ -461,7 +472,7 @@ function wordPdfEntry(w: Word, S: (text: string | undefined | null) => string): 
 
 function wordDeclensionPdfTable(w: Word, S: (text: string | undefined | null) => string): ReferencePdfTable {
   return {
-    title: `${S(w.d[0]?.[0] || w.w)} · ${w.iast} · Declension`,
+    title: `${S(w.w)} · ${w.iast} · Declension`,
     headers: ["विभक्तिः · Case", ...VACANA.map((number, index) => `${S(number)} · ${VACANA_EN[index]}`)],
     rows: VIBHAKTI.map((vibhakti, caseIndex) => [
       `${S(vibhakti)} · ${VIBHAKTI_EN[caseIndex]}`,
