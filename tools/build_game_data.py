@@ -8,7 +8,9 @@ import json, re, sys
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+sys.path.insert(0, os.path.join(ROOT, "data-source", "01-shabda-words"))
 import avyaya85
+from form_corrections_2026_12_23 import apply_word_form_corrections
 
 LANGS = ["sa", "en", "te", "hi", "ta", "kn", "ml", "bn", "or", "mr", "de", "fr", "es", "ru", "ar", "zh", "ja", "ko"]
 VIB = ["prathama", "dvitiya", "tritiya", "chaturthi", "panchami", "shashthi", "saptami", "sambodhana"]
@@ -49,6 +51,8 @@ for cf in sorted(glob.glob(os.path.join(ROOT, "data-source/01-shabda-words/corre
         if "g" in c: w["g"] = c["g"]
         if "cat" in c: w["cat"] = c["cat"]
         for lang, txt in c.get("m", {}).items(): w["m"][lang] = [txt, "corrected"]
+form_corrections = apply_word_form_corrections(words)
+print(form_corrections, "reviewed word-form corrections applied")
 
 # ---- verbs (25 dhātus)
 PU = ["prathama_purusha", "madhyama_purusha", "uttama_purusha"]; VA = ["ekavacana", "dvivacana", "bahuvacana"]

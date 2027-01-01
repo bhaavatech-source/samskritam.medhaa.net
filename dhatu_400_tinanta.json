@@ -1072041,21 +1072041,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "he/she/it consults"
-       }
+       },
+       "variants": [
+        "मन्त्रयति"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रतः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they two consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयतः"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रन्ति",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयन्ति"
+       ]
       }
      },
      "madhyama_purusha": {
@@ -1072064,21 +1072073,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (one) consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयसि"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रथः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you two consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयथः"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रथ",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (all) consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयथ"
+       ]
       }
      },
      "uttama_purusha": {
@@ -1072087,21 +1072105,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "I consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयामि"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रावः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we two consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयावः"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रामः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयामः"
+       ]
       }
      }
     },
@@ -1072122,21 +1072149,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "he/she/it consulted (on an earlier day)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयत्"
+       ]
       },
       "dvivacana": {
        "form": "अमन्त्रताम्",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they two consulted (on an earlier day)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयताम्"
+       ]
       },
       "bahuvacana": {
        "form": "अमन्त्रन्",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they consulted (on an earlier day)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयन्"
+       ]
       }
      },
      "madhyama_purusha": {
@@ -1072145,21 +1072181,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (one) consulted (on an earlier day)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयः"
+       ]
       },
       "dvivacana": {
        "form": "अमन्त्रतम्",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you two consulted (on an earlier day)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयतम्"
+       ]
       },
       "bahuvacana": {
        "form": "अमन्त्रत",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (all) consulted (on an earlier day)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयत"
+       ]
       }
      },
      "uttama_purusha": {
@@ -1072168,21 +1072213,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "I consulted (on an earlier day)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयम्"
+       ]
       },
       "dvivacana": {
        "form": "अमन्त्राव",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we two consulted (on an earlier day)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयाव"
+       ]
       },
       "bahuvacana": {
        "form": "अमन्त्राम",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we consulted (on an earlier day)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयाम"
+       ]
       }
      }
     },
@@ -1072201,7 +1072255,9 @@
       "ekavacana": {
        "form": "मन्त्रतात्",
        "variants": [
-        "मन्त्रतु"
+        "मन्त्रतु",
+        "मन्त्रयतात्",
+        "मन्त्रयतु"
        ],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
@@ -1072213,21 +1072269,29 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "let them two consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयताम्"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रन्तु",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "let them consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयन्तु"
+       ]
       }
      },
      "madhyama_purusha": {
       "ekavacana": {
        "form": "मन्त्रतात्",
        "variants": [
-        "मन्त्र"
+        "मन्त्र",
+        "मन्त्रयतात्",
+        "मन्त्रय"
        ],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
@@ -1072239,14 +1072303,20 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "consult! (you two)"
-       }
+       },
+       "variants": [
+        "मन्त्रयतम्"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रत",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "consult! (you (all))"
-       }
+       },
+       "variants": [
+        "मन्त्रयत"
+       ]
       }
      },
      "uttama_purusha": {
@@ -1072255,21 +1072325,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "let me consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयाणि"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्राव",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "let us two consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयाव"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्राम",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "let us consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयाम"
+       ]
       }
      }
     },
@@ -1072290,21 +1072369,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "he/she/it should / may consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयेत्"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रेताम्",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they two should / may consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयेताम्"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रेयुः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they should / may consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयेयुः"
+       ]
       }
      },
      "madhyama_purusha": {
@@ -1072313,21 +1072401,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (one) should / may consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयेः"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रेतम्",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you two should / may consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयेतम्"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रेत",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (all) should / may consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयेत"
+       ]
       }
      },
      "uttama_purusha": {
@@ -1072336,21 +1072433,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "I should / may consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयेयम्"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रेव",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we two should / may consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयेव"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रेम",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we should / may consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयेम"
+       ]
       }
      }
     },
@@ -1072371,21 +1072477,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "he/she/it will consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयिष्यति"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रिष्यतः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they two will consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयिष्यतः"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रिष्यन्ति",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they will consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयिष्यन्ति"
+       ]
       }
      },
      "madhyama_purusha": {
@@ -1072394,21 +1072509,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (one) will consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयिष्यसि"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रिष्यथः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you two will consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयिष्यथः"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रिष्यथ",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (all) will consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयिष्यथ"
+       ]
       }
      },
      "uttama_purusha": {
@@ -1072417,21 +1072541,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "I will consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयिष्यामि"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रिष्यावः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we two will consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयिष्यावः"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रिष्यामः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we will consult"
-       }
+       },
+       "variants": [
+        "मन्त्रयिष्यामः"
+       ]
       }
      }
     },
@@ -1072457,7 +1072590,10 @@
        },
        "meanings": {
         "en": "he/she/it will consult (on a later day)"
-       }
+       },
+       "variants": [
+        "मन्त्रयिता"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रितारौ",
@@ -1072469,7 +1072605,10 @@
        },
        "meanings": {
         "en": "they two will consult (on a later day)"
-       }
+       },
+       "variants": [
+        "मन्त्रयितारौ"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रितारः",
@@ -1072481,7 +1072620,10 @@
        },
        "meanings": {
         "en": "they will consult (on a later day)"
-       }
+       },
+       "variants": [
+        "मन्त्रयितारः"
+       ]
       }
      },
      "madhyama_purusha": {
@@ -1072490,21 +1072632,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (one) will consult (on a later day)"
-       }
+       },
+       "variants": [
+        "मन्त्रयितासि"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रितास्थः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you two will consult (on a later day)"
-       }
+       },
+       "variants": [
+        "मन्त्रयितास्थः"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रितास्थ",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (all) will consult (on a later day)"
-       }
+       },
+       "variants": [
+        "मन्त्रयितास्थ"
+       ]
       }
      },
      "uttama_purusha": {
@@ -1072513,21 +1072664,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "I will consult (on a later day)"
-       }
+       },
+       "variants": [
+        "मन्त्रयितास्मि"
+       ]
       },
       "dvivacana": {
        "form": "मन्त्रितास्वः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we two will consult (on a later day)"
-       }
+       },
+       "variants": [
+        "मन्त्रयितास्वः"
+       ]
       },
       "bahuvacana": {
        "form": "मन्त्रितास्मः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we will consult (on a later day)"
-       }
+       },
+       "variants": [
+        "मन्त्रयितास्मः"
+       ]
       }
      }
     },
@@ -1072548,21 +1072708,36 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "he/she/it consulted (long ago, out of the speaker's sight)"
-       }
+       },
+       "variants": [
+        "मन्त्रयाम्बभूव",
+        "मन्त्रयामास",
+        "मन्त्रयाञ्चकार"
+       ]
       },
       "dvivacana": {
        "form": "ममन्त्रतुः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they two consulted (long ago, out of the speaker's sight)"
-       }
+       },
+       "variants": [
+        "मन्त्रयाम्बभूवतुः",
+        "मन्त्रयामासतुः",
+        "मन्त्रयाञ्चक्रतुः"
+       ]
       },
       "bahuvacana": {
        "form": "ममन्त्रुः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they consulted (long ago, out of the speaker's sight)"
-       }
+       },
+       "variants": [
+        "मन्त्रयाम्बभूवुः",
+        "मन्त्रयामासुः",
+        "मन्त्रयाञ्चक्रुः"
+       ]
       }
      },
      "madhyama_purusha": {
@@ -1072571,21 +1072746,36 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (one) consulted (long ago, out of the speaker's sight)"
-       }
+       },
+       "variants": [
+        "मन्त्रयाम्बभूविथ",
+        "मन्त्रयामासिथ",
+        "मन्त्रयाञ्चकर्थ"
+       ]
       },
       "dvivacana": {
        "form": "ममन्त्रथुः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you two consulted (long ago, out of the speaker's sight)"
-       }
+       },
+       "variants": [
+        "मन्त्रयाम्बभूवथुः",
+        "मन्त्रयामासथुः",
+        "मन्त्रयाञ्चक्रथुः"
+       ]
       },
       "bahuvacana": {
        "form": "ममन्त्र",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (all) consulted (long ago, out of the speaker's sight)"
-       }
+       },
+       "variants": [
+        "मन्त्रयाम्बभूव",
+        "मन्त्रयामास",
+        "मन्त्रयाञ्चक्र"
+       ]
       }
      },
      "uttama_purusha": {
@@ -1072594,21 +1072784,37 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "I consulted (long ago, out of the speaker's sight)"
-       }
+       },
+       "variants": [
+        "मन्त्रयाम्बभूव",
+        "मन्त्रयामास",
+        "मन्त्रयाञ्चकर",
+        "मन्त्रयाञ्चकार"
+       ]
       },
       "dvivacana": {
        "form": "ममन्त्रिव",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we two consulted (long ago, out of the speaker's sight)"
-       }
+       },
+       "variants": [
+        "मन्त्रयाम्बभूविव",
+        "मन्त्रयामासिव",
+        "मन्त्रयाञ्चकृव"
+       ]
       },
       "bahuvacana": {
        "form": "ममन्त्रिम",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we consulted (long ago, out of the speaker's sight)"
-       }
+       },
+       "variants": [
+        "मन्त्रयाम्बभूविम",
+        "मन्त्रयामासिम",
+        "मन्त्रयाञ्चकृम"
+       ]
       }
      }
     },
@@ -1072629,21 +1072835,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "he/she/it consulted (today or earlier)"
-       }
+       },
+       "variants": [
+        "अममन्त्रत्"
+       ]
       },
       "dvivacana": {
        "form": "अमन्त्रिष्टाम्",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they two consulted (today or earlier)"
-       }
+       },
+       "variants": [
+        "अममन्त्रताम्"
+       ]
       },
       "bahuvacana": {
        "form": "अमन्त्रिषुः",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they consulted (today or earlier)"
-       }
+       },
+       "variants": [
+        "अममन्त्रन्"
+       ]
       }
      },
      "madhyama_purusha": {
@@ -1072652,21 +1072867,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (one) consulted (today or earlier)"
-       }
+       },
+       "variants": [
+        "अममन्त्रः"
+       ]
       },
       "dvivacana": {
        "form": "अमन्त्रिष्टम्",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you two consulted (today or earlier)"
-       }
+       },
+       "variants": [
+        "अममन्त्रतम्"
+       ]
       },
       "bahuvacana": {
        "form": "अमन्त्रिष्ट",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (all) consulted (today or earlier)"
-       }
+       },
+       "variants": [
+        "अममन्त्रत"
+       ]
       }
      },
      "uttama_purusha": {
@@ -1072675,21 +1072899,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "I consulted (today or earlier)"
-       }
+       },
+       "variants": [
+        "अममन्त्रम्"
+       ]
       },
       "dvivacana": {
        "form": "अमन्त्रिष्व",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we two consulted (today or earlier)"
-       }
+       },
+       "variants": [
+        "अममन्त्राव"
+       ]
       },
       "bahuvacana": {
        "form": "अमन्त्रिष्म",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we consulted (today or earlier)"
-       }
+       },
+       "variants": [
+        "अममन्त्राम"
+       ]
       }
      }
     },
@@ -1072791,21 +1073024,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "he/she/it would have consulted (if …)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयिष्यत्"
+       ]
       },
       "dvivacana": {
        "form": "अमन्त्रिष्यताम्",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they two would have consulted (if …)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयिष्यताम्"
+       ]
       },
       "bahuvacana": {
        "form": "अमन्त्रिष्यन्",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "they would have consulted (if …)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयिष्यन्"
+       ]
       }
      },
      "madhyama_purusha": {
@@ -1072814,14 +1073056,20 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you (one) would have consulted (if …)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयिष्यः"
+       ]
       },
       "dvivacana": {
        "form": "अमन्त्रिष्यतम्",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "you two would have consulted (if …)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयिष्यतम्"
+       ]
       },
       "bahuvacana": {
        "form": "अमन्त्रिष्यत",
@@ -1072833,7 +1073081,10 @@
        },
        "meanings": {
         "en": "you (all) would have consulted (if …)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयिष्यत"
+       ]
       }
      },
      "uttama_purusha": {
@@ -1072842,21 +1073093,30 @@
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "I would have consulted (if …)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयिष्यम्"
+       ]
       },
       "dvivacana": {
        "form": "अमन्त्रिष्याव",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we two would have consulted (if …)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयिष्याव"
+       ]
       },
       "bahuvacana": {
        "form": "अमन्त्रिष्याम",
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "meanings": {
         "en": "we would have consulted (if …)"
-       }
+       },
+       "variants": [
+        "अमन्त्रयिष्याम"
+       ]
       }
      }
     },
@@ -1078667,10 +1078927,8 @@
     "conjugation_grid": {
      "prathama_purusha": {
       "ekavacana": {
-       "form": "मार्गति",
-       "variants": [
-        "मार्गयति"
-       ],
+       "form": "मार्गयति",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयति",
@@ -1078684,10 +1078942,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गतः",
-       "variants": [
-        "मार्गयतः"
-       ],
+       "form": "मार्गयतः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयतः",
@@ -1078700,10 +1078956,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गन्ति",
-       "variants": [
-        "मार्गयन्ति"
-       ],
+       "form": "मार्गयन्ति",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयन्ति",
@@ -1078719,10 +1078973,8 @@
      },
      "madhyama_purusha": {
       "ekavacana": {
-       "form": "मार्गसि",
-       "variants": [
-        "मार्गयसि"
-       ],
+       "form": "मार्गयसि",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयसि",
@@ -1078736,10 +1078988,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गथः",
-       "variants": [
-        "मार्गयथः"
-       ],
+       "form": "मार्गयथः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयथः",
@@ -1078752,10 +1079002,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गथ",
-       "variants": [
-        "मार्गयथ"
-       ],
+       "form": "मार्गयथ",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयथ",
@@ -1078771,10 +1079019,8 @@
      },
      "uttama_purusha": {
       "ekavacana": {
-       "form": "मार्गामि",
-       "variants": [
-        "मार्गयामि"
-       ],
+       "form": "मार्गयामि",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयामि",
@@ -1078788,10 +1079034,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गावः",
-       "variants": [
-        "मार्गयावः"
-       ],
+       "form": "मार्गयावः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयावः",
@@ -1078804,10 +1079048,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गामः",
-       "variants": [
-        "मार्गयामः"
-       ],
+       "form": "मार्गयामः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयामः",
@@ -1078834,10 +1079076,8 @@
     "conjugation_grid": {
      "prathama_purusha": {
       "ekavacana": {
-       "form": "अमार्गत्",
-       "variants": [
-        "अमार्गयत्"
-       ],
+       "form": "अमार्गयत्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयत्",
@@ -1078851,10 +1079091,8 @@
        }
       },
       "dvivacana": {
-       "form": "अमार्गताम्",
-       "variants": [
-        "अमार्गयताम्"
-       ],
+       "form": "अमार्गयताम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयताम्",
@@ -1078868,10 +1079106,8 @@
        }
       },
       "bahuvacana": {
-       "form": "अमार्गन्",
-       "variants": [
-        "अमार्गयन्"
-       ],
+       "form": "अमार्गयन्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयन्",
@@ -1078887,10 +1079123,8 @@
      },
      "madhyama_purusha": {
       "ekavacana": {
-       "form": "अमार्गः",
-       "variants": [
-        "अमार्गयः"
-       ],
+       "form": "अमार्गयः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयः",
@@ -1078903,10 +1079137,8 @@
        }
       },
       "dvivacana": {
-       "form": "अमार्गतम्",
-       "variants": [
-        "अमार्गयतम्"
-       ],
+       "form": "अमार्गयतम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयतम्",
@@ -1078920,10 +1079152,8 @@
        }
       },
       "bahuvacana": {
-       "form": "अमार्गत",
-       "variants": [
-        "अमार्गयत"
-       ],
+       "form": "अमार्गयत",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयत",
@@ -1078939,10 +1079169,8 @@
      },
      "uttama_purusha": {
       "ekavacana": {
-       "form": "अमार्गम्",
-       "variants": [
-        "अमार्गयम्"
-       ],
+       "form": "अमार्गयम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयम्",
@@ -1078956,10 +1079184,8 @@
        }
       },
       "dvivacana": {
-       "form": "अमार्गाव",
-       "variants": [
-        "अमार्गयाव"
-       ],
+       "form": "अमार्गयाव",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयाव",
@@ -1078973,10 +1079199,8 @@
        }
       },
       "bahuvacana": {
-       "form": "अमार्गाम",
-       "variants": [
-        "अमार्गयाम"
-       ],
+       "form": "अमार्गयाम",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयाम",
@@ -1079004,10 +1079228,8 @@
     "conjugation_grid": {
      "prathama_purusha": {
       "ekavacana": {
-       "form": "मार्गतात्",
+       "form": "मार्गयतात्",
        "variants": [
-        "मार्गतु",
-        "मार्गयतात्",
         "मार्गयतु"
        ],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
@@ -1079023,10 +1079245,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गताम्",
-       "variants": [
-        "मार्गयताम्"
-       ],
+       "form": "मार्गयताम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयताम्",
@@ -1079040,10 +1079260,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गन्तु",
-       "variants": [
-        "मार्गयन्तु"
-       ],
+       "form": "मार्गयन्तु",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयन्तु",
@@ -1079059,10 +1079277,8 @@
      },
      "madhyama_purusha": {
       "ekavacana": {
-       "form": "मार्गतात्",
+       "form": "मार्गयतात्",
        "variants": [
-        "मार्ग",
-        "मार्गयतात्",
         "मार्गय"
        ],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
@@ -1079078,10 +1079294,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गतम्",
-       "variants": [
-        "मार्गयतम्"
-       ],
+       "form": "मार्गयतम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयतम्",
@@ -1079095,10 +1079309,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गत",
-       "variants": [
-        "मार्गयत"
-       ],
+       "form": "मार्गयत",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयत",
@@ -1079114,10 +1079326,8 @@
      },
      "uttama_purusha": {
       "ekavacana": {
-       "form": "मार्गाणि",
-       "variants": [
-        "मार्गयाणि"
-       ],
+       "form": "मार्गयाणि",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयाणि",
@@ -1079131,10 +1079341,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गाव",
-       "variants": [
-        "मार्गयाव"
-       ],
+       "form": "मार्गयाव",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयाव",
@@ -1079148,10 +1079356,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गाम",
-       "variants": [
-        "मार्गयाम"
-       ],
+       "form": "मार्गयाम",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयाम",
@@ -1079179,10 +1079385,8 @@
     "conjugation_grid": {
      "prathama_purusha": {
       "ekavacana": {
-       "form": "मार्गेत्",
-       "variants": [
-        "मार्गयेत्"
-       ],
+       "form": "मार्गयेत्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयेत्",
@@ -1079196,10 +1079400,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गेताम्",
-       "variants": [
-        "मार्गयेताम्"
-       ],
+       "form": "मार्गयेताम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयेताम्",
@@ -1079213,10 +1079415,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गेयुः",
-       "variants": [
-        "मार्गयेयुः"
-       ],
+       "form": "मार्गयेयुः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयेयुः",
@@ -1079231,10 +1079431,8 @@
      },
      "madhyama_purusha": {
       "ekavacana": {
-       "form": "मार्गेः",
-       "variants": [
-        "मार्गयेः"
-       ],
+       "form": "मार्गयेः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयेः",
@@ -1079247,10 +1079445,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गेतम्",
-       "variants": [
-        "मार्गयेतम्"
-       ],
+       "form": "मार्गयेतम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयेतम्",
@@ -1079264,10 +1079460,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गेत",
-       "variants": [
-        "मार्गयेत"
-       ],
+       "form": "मार्गयेत",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयेत",
@@ -1079283,10 +1079477,8 @@
      },
      "uttama_purusha": {
       "ekavacana": {
-       "form": "मार्गेयम्",
-       "variants": [
-        "मार्गयेयम्"
-       ],
+       "form": "मार्गयेयम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयेयम्",
@@ -1079300,10 +1079492,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गेव",
-       "variants": [
-        "मार्गयेव"
-       ],
+       "form": "मार्गयेव",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयेव",
@@ -1079317,10 +1079507,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गेम",
-       "variants": [
-        "मार्गयेम"
-       ],
+       "form": "मार्गयेम",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयेम",
@@ -1079348,10 +1079536,8 @@
     "conjugation_grid": {
      "prathama_purusha": {
       "ekavacana": {
-       "form": "मार्गिष्यति",
-       "variants": [
-        "मार्गयिष्यति"
-       ],
+       "form": "मार्गयिष्यति",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयिष्यति",
@@ -1079365,10 +1079551,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गिष्यतः",
-       "variants": [
-        "मार्गयिष्यतः"
-       ],
+       "form": "मार्गयिष्यतः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयिष्यतः",
@@ -1079381,10 +1079565,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गिष्यन्ति",
-       "variants": [
-        "मार्गयिष्यन्ति"
-       ],
+       "form": "मार्गयिष्यन्ति",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयिष्यन्ति",
@@ -1079400,10 +1079582,8 @@
      },
      "madhyama_purusha": {
       "ekavacana": {
-       "form": "मार्गिष्यसि",
-       "variants": [
-        "मार्गयिष्यसि"
-       ],
+       "form": "मार्गयिष्यसि",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयिष्यसि",
@@ -1079417,10 +1079597,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गिष्यथः",
-       "variants": [
-        "मार्गयिष्यथः"
-       ],
+       "form": "मार्गयिष्यथः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयिष्यथः",
@@ -1079433,10 +1079611,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गिष्यथ",
-       "variants": [
-        "मार्गयिष्यथ"
-       ],
+       "form": "मार्गयिष्यथ",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयिष्यथ",
@@ -1079452,10 +1079628,8 @@
      },
      "uttama_purusha": {
       "ekavacana": {
-       "form": "मार्गिष्यामि",
-       "variants": [
-        "मार्गयिष्यामि"
-       ],
+       "form": "मार्गयिष्यामि",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयिष्यामि",
@@ -1079469,10 +1079643,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गिष्यावः",
-       "variants": [
-        "मार्गयिष्यावः"
-       ],
+       "form": "मार्गयिष्यावः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयिष्यावः",
@@ -1079485,10 +1079657,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गिष्यामः",
-       "variants": [
-        "मार्गयिष्यामः"
-       ],
+       "form": "मार्गयिष्यामः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयिष्यामः",
@@ -1079515,10 +1079685,8 @@
     "conjugation_grid": {
      "prathama_purusha": {
       "ekavacana": {
-       "form": "मार्गिता",
-       "variants": [
-        "मार्गयिता"
-       ],
+       "form": "मार्गयिता",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयिता",
@@ -1079532,10 +1079700,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गितारौ",
-       "variants": [
-        "मार्गयितारौ"
-       ],
+       "form": "मार्गयितारौ",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयितारौ",
@@ -1079549,10 +1079715,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गितारः",
-       "variants": [
-        "मार्गयितारः"
-       ],
+       "form": "मार्गयितारः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयितारः",
@@ -1079567,10 +1079731,8 @@
      },
      "madhyama_purusha": {
       "ekavacana": {
-       "form": "मार्गितासि",
-       "variants": [
-        "मार्गयितासि"
-       ],
+       "form": "मार्गयितासि",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयितासि",
@@ -1079584,10 +1079746,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गितास्थः",
-       "variants": [
-        "मार्गयितास्थः"
-       ],
+       "form": "मार्गयितास्थः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयितास्थः",
@@ -1079600,10 +1079760,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गितास्थ",
-       "variants": [
-        "मार्गयितास्थ"
-       ],
+       "form": "मार्गयितास्थ",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयितास्थ",
@@ -1079619,10 +1079777,8 @@
      },
      "uttama_purusha": {
       "ekavacana": {
-       "form": "मार्गितास्मि",
-       "variants": [
-        "मार्गयितास्मि"
-       ],
+       "form": "मार्गयितास्मि",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयितास्मि",
@@ -1079636,10 +1079792,8 @@
        }
       },
       "dvivacana": {
-       "form": "मार्गितास्वः",
-       "variants": [
-        "मार्गयितास्वः"
-       ],
+       "form": "मार्गयितास्वः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयितास्वः",
@@ -1079652,10 +1079806,8 @@
        }
       },
       "bahuvacana": {
-       "form": "मार्गितास्मः",
-       "variants": [
-        "मार्गयितास्मः"
-       ],
+       "form": "मार्गयितास्मः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: मार्गयितास्मः",
@@ -1079682,9 +1079834,8 @@
     "conjugation_grid": {
      "prathama_purusha": {
       "ekavacana": {
-       "form": "ममार्ग",
+       "form": "मार्गयाम्बभूव",
        "variants": [
-        "मार्गयाम्बभूव",
         "मार्गयामास",
         "मार्गयाञ्चकार"
        ],
@@ -1079700,9 +1079851,8 @@
        }
       },
       "dvivacana": {
-       "form": "ममार्गतुः",
+       "form": "मार्गयाम्बभूवतुः",
        "variants": [
-        "मार्गयाम्बभूवतुः",
         "मार्गयामासतुः",
         "मार्गयाञ्चक्रतुः"
        ],
@@ -1079718,9 +1079868,8 @@
        }
       },
       "bahuvacana": {
-       "form": "ममार्गुः",
+       "form": "मार्गयाम्बभूवुः",
        "variants": [
-        "मार्गयाम्बभूवुः",
         "मार्गयामासुः",
         "मार्गयाञ्चक्रुः"
        ],
@@ -1079738,9 +1079887,8 @@
      },
      "madhyama_purusha": {
       "ekavacana": {
-       "form": "ममार्गिथ",
+       "form": "मार्गयाम्बभूविथ",
        "variants": [
-        "मार्गयाम्बभूविथ",
         "मार्गयामासिथ",
         "मार्गयाञ्चकर्थ"
        ],
@@ -1079756,9 +1079904,8 @@
        }
       },
       "dvivacana": {
-       "form": "ममार्गथुः",
+       "form": "मार्गयाम्बभूवथुः",
        "variants": [
-        "मार्गयाम्बभूवथुः",
         "मार्गयामासथुः",
         "मार्गयाञ्चक्रथुः"
        ],
@@ -1079774,9 +1079921,8 @@
        }
       },
       "bahuvacana": {
-       "form": "ममार्ग",
+       "form": "मार्गयाम्बभूव",
        "variants": [
-        "मार्गयाम्बभूव",
         "मार्गयामास",
         "मार्गयाञ्चक्र"
        ],
@@ -1079794,9 +1079940,8 @@
      },
      "uttama_purusha": {
       "ekavacana": {
-       "form": "ममार्ग",
+       "form": "मार्गयाम्बभूव",
        "variants": [
-        "मार्गयाम्बभूव",
         "मार्गयामास",
         "मार्गयाञ्चकर",
         "मार्गयाञ्चकार"
@@ -1079813,9 +1079958,8 @@
        }
       },
       "dvivacana": {
-       "form": "ममार्गिव",
+       "form": "मार्गयाम्बभूविव",
        "variants": [
-        "मार्गयाम्बभूविव",
         "मार्गयामासिव",
         "मार्गयाञ्चकृव"
        ],
@@ -1079831,9 +1079975,8 @@
        }
       },
       "bahuvacana": {
-       "form": "ममार्गिम",
+       "form": "मार्गयाम्बभूविम",
        "variants": [
-        "मार्गयाम्बभूविम",
         "मार्गयामासिम",
         "मार्गयाञ्चकृम"
        ],
@@ -1079863,10 +1080006,8 @@
     "conjugation_grid": {
      "prathama_purusha": {
       "ekavacana": {
-       "form": "अमार्गीत्",
-       "variants": [
-        "अममार्गत्"
-       ],
+       "form": "अममार्गत्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अममार्गत्",
@@ -1079879,10 +1080020,8 @@
        }
       },
       "dvivacana": {
-       "form": "अमार्गिष्टाम्",
-       "variants": [
-        "अममार्गताम्"
-       ],
+       "form": "अममार्गताम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अममार्गताम्",
@@ -1079895,10 +1080034,8 @@
        }
       },
       "bahuvacana": {
-       "form": "अमार्गिषुः",
-       "variants": [
-        "अममार्गन्"
-       ],
+       "form": "अममार्गन्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अममार्गन्",
@@ -1079913,10 +1080050,8 @@
      },
      "madhyama_purusha": {
       "ekavacana": {
-       "form": "अमार्गीः",
-       "variants": [
-        "अममार्गः"
-       ],
+       "form": "अममार्गः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अममार्गः",
@@ -1079929,10 +1080064,8 @@
        }
       },
       "dvivacana": {
-       "form": "अमार्गिष्टम्",
-       "variants": [
-        "अममार्गतम्"
-       ],
+       "form": "अममार्गतम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अममार्गतम्",
@@ -1079945,10 +1080078,8 @@
        }
       },
       "bahuvacana": {
-       "form": "अमार्गिष्ट",
-       "variants": [
-        "अममार्गत"
-       ],
+       "form": "अममार्गत",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अममार्गत",
@@ -1079963,10 +1080094,8 @@
      },
      "uttama_purusha": {
       "ekavacana": {
-       "form": "अमार्गिषम्",
-       "variants": [
-        "अममार्गम्"
-       ],
+       "form": "अममार्गम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अममार्गम्",
@@ -1079979,10 +1080108,8 @@
        }
       },
       "dvivacana": {
-       "form": "अमार्गिष्व",
-       "variants": [
-        "अममार्गाव"
-       ],
+       "form": "अममार्गाव",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अममार्गाव",
@@ -1079995,10 +1080122,8 @@
        }
       },
       "bahuvacana": {
-       "form": "अमार्गिष्म",
-       "variants": [
-        "अममार्गाम"
-       ],
+       "form": "अममार्गाम",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अममार्गाम",
@@ -1080160,10 +1080285,8 @@
     "conjugation_grid": {
      "prathama_purusha": {
       "ekavacana": {
-       "form": "अमार्गिष्यत्",
-       "variants": [
-        "अमार्गयिष्यत्"
-       ],
+       "form": "अमार्गयिष्यत्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयिष्यत्",
@@ -1080176,10 +1080299,8 @@
        }
       },
       "dvivacana": {
-       "form": "अमार्गिष्यताम्",
-       "variants": [
-        "अमार्गयिष्यताम्"
-       ],
+       "form": "अमार्गयिष्यताम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयिष्यताम्",
@@ -1080192,10 +1080313,8 @@
        }
       },
       "bahuvacana": {
-       "form": "अमार्गिष्यन्",
-       "variants": [
-        "अमार्गयिष्यन्"
-       ],
+       "form": "अमार्गयिष्यन्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयिष्यन्",
@@ -1080210,10 +1080329,8 @@
      },
      "madhyama_purusha": {
       "ekavacana": {
-       "form": "अमार्गिष्यः",
-       "variants": [
-        "अमार्गयिष्यः"
-       ],
+       "form": "अमार्गयिष्यः",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयिष्यः",
@@ -1080226,10 +1080343,8 @@
        }
       },
       "dvivacana": {
-       "form": "अमार्गिष्यतम्",
-       "variants": [
-        "अमार्गयिष्यतम्"
-       ],
+       "form": "अमार्गयिष्यतम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयिष्यतम्",
@@ -1080242,10 +1080357,8 @@
        }
       },
       "bahuvacana": {
-       "form": "अमार्गिष्यत",
-       "variants": [
-        "अमार्गयिष्यत"
-       ],
+       "form": "अमार्गयिष्यत",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयिष्यत",
@@ -1080260,10 +1080373,8 @@
      },
      "uttama_purusha": {
       "ekavacana": {
-       "form": "अमार्गिष्यम्",
-       "variants": [
-        "अमार्गयिष्यम्"
-       ],
+       "form": "अमार्गयिष्यम्",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयिष्यम्",
@@ -1080276,10 +1080387,8 @@
        }
       },
       "dvivacana": {
-       "form": "अमार्गिष्याव",
-       "variants": [
-        "अमार्गयिष्याव"
-       ],
+       "form": "अमार्गयिष्याव",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयिष्याव",
@@ -1080292,10 +1080401,8 @@
        }
       },
       "bahuvacana": {
-       "form": "अमार्गिष्याम",
-       "variants": [
-        "अमार्गयिष्याम"
-       ],
+       "form": "अमार्गयिष्याम",
+       "variants": [],
        "source": "vidyut-prakriya (Pāṇinian derivation)",
        "checks": {
         "SanskritVerb": "overlaps: अमार्गयिष्याम",
@@ -1082507,9 +1082614,8 @@
     "conjugation_grid": {
      "prathama_purusha": {
       "ekavacana": {
-       "form": "ममार्गे",
+       "form": "मार्गयाम्बभूवे",
        "variants": [
-        "मार्गयाम्बभूवे",
         "मार्गयामासे",
         "मार्गयाञ्चक्रे"
        ],
@@ -1082524,9 +1082630,8 @@
        }
       },
       "dvivacana": {
-       "form": "ममार्गाते",
+       "form": "मार्गयाम्बभूवाते",
        "variants": [
-        "मार्गयाम्बभूवाते",
         "मार्गयामासाते",
         "मार्गयाञ्चक्राते"
        ],
@@ -1082541,9 +1082646,8 @@
        }
       },
       "bahuvacana": {
-       "form": "ममार्गिरे",
+       "form": "मार्गयाम्बभूविरे",
        "variants": [
-        "मार्गयाम्बभूविरे",
         "मार्गयामासिरे",
         "मार्गयाञ्चक्रिरे"
        ],
@@ -1082560,9 +1082664,8 @@
      },
      "madhyama_purusha": {
       "ekavacana": {
-       "form": "ममार्गिषे",
+       "form": "मार्गयाम्बभूविषे",
        "variants": [
-        "मार्गयाम्बभूविषे",
         "मार्गयामासिषे",
         "मार्गयाञ्चकृषे"
        ],
@@ -1082577,9 +1082680,8 @@
        }
       },
       "dvivacana": {
-       "form": "ममार्गाथे",
+       "form": "मार्गयाम्बभूवाथे",
        "variants": [
-        "मार्गयाम्बभूवाथे",
         "मार्गयामासाथे",
         "मार्गयाञ्चक्राथे"
        ],
@@ -1082594,9 +1082696,8 @@
        }
       },
       "bahuvacana": {
-       "form": "ममार्गिध्वे",
+       "form": "मार्गयाम्बभूविढ्वे",
        "variants": [
-        "मार्गयाम्बभूविढ्वे",
         "मार्गयामासिध्वे",
         "मार्गयाञ्चकृढ्वे"
        ],
@@ -1082613,9 +1082714,8 @@
      },
      "uttama_purusha": {
       "ekavacana": {
-       "form": "ममार्गे",
+       "form": "मार्गयाम्बभूवे",
        "variants": [
-        "मार्गयाम्बभूवे",
         "मार्गयामाहे",
         "मार्गयाञ्चक्रे"
        ],
@@ -1082630,9 +1082730,8 @@
        }
       },
       "dvivacana": {
-       "form": "ममार्गिवहे",
+       "form": "मार्गयाम्बभूविवहे",
        "variants": [
-        "मार्गयाम्बभूविवहे",
         "मार्गयामासिवहे",
         "मार्गयाञ्चकृवहे"
        ],
@@ -1082647,9 +1082746,8 @@
        }
       },
       "bahuvacana": {
-       "form": "ममार्गिमहे",
+       "form": "मार्गयाम्बभूविमहे",
        "variants": [
-        "मार्गयाम्बभूविमहे",
         "मार्गयामासिमहे",
         "मार्गयाञ्चकृमहे"
        ],
@@ -1149125,6 +1149223,2703 @@
    "sanskritverb_overlap": 0,
    "sanskritverb_differs": 0,
    "attested_in_samsaadhanii_or_heritage": 89,
+   "differences": []
+  }
+ },
+ {
+  "id": "MDH-411",
+  "lemma": "मन्थ्",
+  "given_headword": "मन्थ्",
+  "iast": "manth",
+  "gana": "भ्वादिः (1st Class)",
+  "pada": "परस्मैपदी",
+  "meanings": {
+   "sa": "हिंसासङ्क्लेशनयोः",
+   "en": "to harm, torment",
+   "te": "హింసించుట, బాధించుట",
+   "hi": "हिंसा करना, पीड़ा देना"
+  },
+  "transitivity": "सकर्मकः (transitive)",
+  "dhatupatha": {
+   "code": "01.0044",
+   "aupadeshika": "मथिँ",
+   "artha": "हिंसासङ्क्लेशनयोः",
+   "set_anit": "सेट्"
+  },
+  "gloss_verb_en": "harm",
+  "lakara_conjugations": {
+   "lat": {
+    "lakara_name_sa": "लट् (वर्तमानकालः)",
+    "lakara_name_en": "Present Tense",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थति",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it harms"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थतः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थन्ति",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "they harm"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थसि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थथः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थथ",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) harm"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थामि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "I harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थावः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थामः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we harm"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "वर्तमाने लट् (3.2.123) · वर्तमानसामीप्ये वर्तमानवद्वा (3.3.131)",
+     "sa": "वर्तमानः — प्रारब्धापरिसमाप्ता क्रिया (मुख्यः); वर्तमानसामीप्यम् (गौणः)",
+     "en": "Present: the action has begun and is not yet finished; also habit and general truth. By 3.3.131 it may also stand for the just-past or the about-to-happen.",
+     "term": "Present (मुख्य / गौण वर्तमान)"
+    }
+   },
+   "lan": {
+    "lakara_name_sa": "लङ् (अनद्यतनभूतकालः)",
+    "lakara_name_en": "Imperfect Past Tense",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थत्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it harmed (on an earlier day)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "they two harmed (on an earlier day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थन्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "they harmed (on an earlier day)"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) harmed (on an earlier day)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थतम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you two harmed (on an earlier day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थत",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) harmed (on an earlier day)"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "I harmed (on an earlier day)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थाव",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "we two harmed (on an earlier day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थाम",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "we harmed (on an earlier day)"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "अनद्यतने लङ् (3.2.111)",
+     "sa": "अनद्यतनभूतः",
+     "en": "Past, not of today: the action happened on an earlier day.",
+     "term": "Pre-hodiernal past (अनद्यतनभूत)"
+    }
+   },
+   "lot": {
+    "lakara_name_sa": "लोट् (आज्ञार्थः)",
+    "lakara_name_en": "Imperative Mood",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थतात्",
+       "variants": [
+        "मन्थतु"
+       ],
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "let him/her/it harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "let them two harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थन्तु",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "let them harm"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थतात्",
+       "variants": [
+        "मन्थ"
+       ],
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "harm! (you (one))"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थतम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "harm! (you two)"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थत",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "harm! (you (all))"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थानि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "let me harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थाव",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "let us two harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थाम",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "let us harm"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "लोट् च (3.3.162) · आशिषि लिङ्लोटौ (3.3.173)",
+     "sa": "विधिनिमन्त्रणादयः, आशीः",
+     "en": "Command, request, invitation, permission; also blessing.",
+     "term": "Imperative (आज्ञार्थ)"
+    }
+   },
+   "vidhilin": {
+    "lakara_name_sa": "विधिलिङ् (विधिप्रार्थनादिषु)",
+    "lakara_name_en": "Potential Mood",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थेत्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it should / may harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थेताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "they two should / may harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थेयुः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they should / may harm"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थेः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) should / may harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थेतम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you two should / may harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थेत",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) should / may harm"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थेयम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "I should / may harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थेव",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "we two should / may harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थेम",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "we should / may harm"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "विधिनिमन्त्रणामन्त्रणाधीष्टसम्प्रश्नप्रार्थनेषु लिङ् (3.3.161)",
+     "sa": "विधिः, निमन्त्रणम्, आमन्त्रणम्, अधीष्टम्, सम्प्रश्नः, प्रार्थना; सम्भावना",
+     "en": "Injunction (should), invitation, permission, polite request, a question of what to do, prayer; also possibility (may, might).",
+     "term": "Potential / Optative (विधि, सम्भावना)"
+    }
+   },
+   "lrt": {
+    "lakara_name_sa": "लृट् (सामान्यभविष्यत्कालः)",
+    "lakara_name_en": "Simple Future Tense",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिष्यति",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it will harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थिष्यतः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two will harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थिष्यन्ति",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "they will harm"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिष्यसि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) will harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थिष्यथः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two will harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थिष्यथ",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) will harm"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिष्यामि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "I will harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थिष्यावः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two will harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थिष्यामः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we will harm"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "लृट् शेषे च (3.3.13)",
+     "sa": "भविष्यत्सामान्यम्",
+     "en": "Future in general: at any future time, today included.",
+     "term": "General future (भविष्यत्सामान्य)"
+    }
+   },
+   "lut": {
+    "lakara_name_sa": "लुट् (अनद्यतनभविष्यत्कालः)",
+    "lakara_name_en": "Periphrastic Future",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिता",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it will harm (on a later day)"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थितारौ",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "they two will harm (on a later day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थितारः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they will harm (on a later day)"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थितासि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) will harm (on a later day)"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थितास्थः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two will harm (on a later day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थितास्थ",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) will harm (on a later day)"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थितास्मि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "I will harm (on a later day)"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थितास्वः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two will harm (on a later day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थितास्मः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we will harm (on a later day)"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "अनद्यतने लुट् (3.3.15)",
+     "sa": "अनद्यतनभविष्यत्",
+     "en": "Future, not of today: on a later day.",
+     "term": "Post-hodiernal future (अनद्यतनभविष्यत्)"
+    }
+   },
+   "lit": {
+    "lakara_name_sa": "लिट् (परोक्षभूतकालः)",
+    "lakara_name_en": "Perfect Past Tense",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "ममन्थ",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "dvivacana": {
+       "form": "ममन्थतुः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "bahuvacana": {
+       "form": "ममन्थुः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they harmed (long ago, out of the speaker's sight)"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "ममन्थिथ",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "dvivacana": {
+       "form": "ममन्थथुः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "bahuvacana": {
+       "form": "ममन्थ",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) harmed (long ago, out of the speaker's sight)"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "ममन्थ",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "I harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "dvivacana": {
+       "form": "ममन्थिव",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "we two harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "bahuvacana": {
+       "form": "ममन्थिम",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "we harmed (long ago, out of the speaker's sight)"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "परोक्षे लिट् (3.2.115)",
+     "sa": "भूतानद्यतनपरोक्षः",
+     "en": "Past, not of today and out of the speaker's sight (परोक्ष) — usually long ago; the tense of narrative and history.",
+     "term": "Remote past (परोक्षभूत)"
+    }
+   },
+   "lun": {
+    "lakara_name_sa": "लुङ् (सामान्यभूतकालः)",
+    "lakara_name_en": "Aorist Past Tense",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थीत्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it harmed (today or earlier)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिष्टाम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two harmed (today or earlier)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिषुः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they harmed (today or earlier)"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थीः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) harmed (today or earlier)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिष्टम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two harmed (today or earlier)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिष्ट",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) harmed (today or earlier)"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थिषम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "I harmed (today or earlier)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिष्व",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two harmed (today or earlier)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिष्म",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we harmed (today or earlier)"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "लुङ् (3.2.110)",
+     "sa": "भूतसामान्यम्",
+     "en": "Past in general: at any past time, today included.",
+     "term": "General past (भूतसामान्य)"
+    }
+   },
+   "asirlin": {
+    "lakara_name_sa": "आशीर्लिङ् (आशीरर्थः)",
+    "lakara_name_en": "Benedictive Mood",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्यात्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may he/she/it harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्यास्ताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may they two harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्यासुः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may they harm"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्याः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may you harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्यास्तम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may you two harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्यास्त",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may you (all) harm"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्यासम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may I harm"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्यास्व",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may we two harm"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्यास्म",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may we harm"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "आशिषि लिङ्लोटौ (3.3.173)",
+     "sa": "आशीः",
+     "en": "Blessing or wish: may it be so.",
+     "term": "Benedictive (आशीः)"
+    }
+   },
+   "lrn": {
+    "lakara_name_sa": "लृङ् (हेतुहेतुमद्भावः)",
+    "lakara_name_en": "Conditional Mood",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थिष्यत्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it would have harmed (if …)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिष्यताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two would have harmed (if …)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिष्यन्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they would have harmed (if …)"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थिष्यः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) would have harmed (if …)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिष्यतम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two would have harmed (if …)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिष्यत",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) would have harmed (if …)"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थिष्यम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "I would have harmed (if …)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिष्याव",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two would have harmed (if …)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिष्याम",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "SanskritVerb": "same",
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we would have harmed (if …)"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "लिङ्निमित्ते लृङ् क्रियातिपत्तौ (3.3.139) · भूते च (3.3.140)",
+     "sa": "क्रियातिपत्तिः",
+     "en": "Conditional: the cause of the action was there but the action did not happen — 'if … had …, … would have …'; for past or future.",
+     "term": "Conditional, counterfactual (क्रियातिपत्ति)"
+    }
+   }
+  },
+  "karmani_conjugations": {
+   "lat": {
+    "lakara_name_sa": "लट् (वर्तमानकालः)",
+    "lakara_name_en": "Present Tense",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्यते",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it is harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्येते",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two are harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्यन्ते",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they are harmed"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्यसे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) are harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्येथे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two are harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्यध्वे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) are harmed"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्ये",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "I am harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्यावहे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two are harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्यामहे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we are harmed"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "वर्तमाने लट् (3.2.123) · वर्तमानसामीप्ये वर्तमानवद्वा (3.3.131)",
+     "sa": "वर्तमानः — प्रारब्धापरिसमाप्ता क्रिया (मुख्यः); वर्तमानसामीप्यम् (गौणः)",
+     "en": "Present: the action has begun and is not yet finished; also habit and general truth. By 3.3.131 it may also stand for the just-past or the about-to-happen.",
+     "term": "Present (मुख्य / गौण वर्तमान)"
+    }
+   },
+   "lan": {
+    "lakara_name_sa": "लङ् (अनद्यतनभूतकालः)",
+    "lakara_name_en": "Imperfect Past Tense",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थ्यत",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it was harmed (on an earlier day)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थ्येताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two were harmed (on an earlier day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थ्यन्त",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they were harmed (on an earlier day)"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थ्यथाः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) were harmed (on an earlier day)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थ्येथाम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two were harmed (on an earlier day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थ्यध्वम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) were harmed (on an earlier day)"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थ्ये",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "I was harmed (on an earlier day)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थ्यावहि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two were harmed (on an earlier day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थ्यामहि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we were harmed (on an earlier day)"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "अनद्यतने लङ् (3.2.111)",
+     "sa": "अनद्यतनभूतः",
+     "en": "Past, not of today: the action happened on an earlier day.",
+     "term": "Pre-hodiernal past (अनद्यतनभूत)"
+    }
+   },
+   "lot": {
+    "lakara_name_sa": "लोट् (आज्ञार्थः)",
+    "lakara_name_en": "Imperative Mood",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्यताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "let he/she/it be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्येताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "let they two be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्यन्ताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "let they be harmed"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्यस्व",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "let you (one) be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्येथाम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "let you two be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्यध्वम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "let you (all) be harmed"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्यै",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "let I be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्यावहै",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "let we two be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्यामहै",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "let we be harmed"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "लोट् च (3.3.162) · आशिषि लिङ्लोटौ (3.3.173)",
+     "sa": "विधिनिमन्त्रणादयः, आशीः",
+     "en": "Command, request, invitation, permission; also blessing.",
+     "term": "Imperative (आज्ञार्थ)"
+    }
+   },
+   "vidhilin": {
+    "lakara_name_sa": "विधिलिङ् (विधिप्रार्थनादिषु)",
+    "lakara_name_en": "Potential Mood",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्येत",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it should / may be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्येयाताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two should / may be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्येरन्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they should / may be harmed"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्येथाः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) should / may be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्येयाथाम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two should / may be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्येध्वम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) should / may be harmed"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थ्येय",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "I should / may be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थ्येवहि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two should / may be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थ्येमहि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we should / may be harmed"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "विधिनिमन्त्रणामन्त्रणाधीष्टसम्प्रश्नप्रार्थनेषु लिङ् (3.3.161)",
+     "sa": "विधिः, निमन्त्रणम्, आमन्त्रणम्, अधीष्टम्, सम्प्रश्नः, प्रार्थना; सम्भावना",
+     "en": "Injunction (should), invitation, permission, polite request, a question of what to do, prayer; also possibility (may, might).",
+     "term": "Potential / Optative (विधि, सम्भावना)"
+    }
+   },
+   "lrt": {
+    "lakara_name_sa": "लृट् (सामान्यभविष्यत्कालः)",
+    "lakara_name_en": "Simple Future Tense",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिष्यते",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it will be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थिष्येते",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two will be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थिष्यन्ते",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they will be harmed"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिष्यसे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) will be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थिष्येथे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two will be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थिष्यध्वे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) will be harmed"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिष्ये",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "I will be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थिष्यावहे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two will be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थिष्यामहे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we will be harmed"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "लृट् शेषे च (3.3.13)",
+     "sa": "भविष्यत्सामान्यम्",
+     "en": "Future in general: at any future time, today included.",
+     "term": "General future (भविष्यत्सामान्य)"
+    }
+   },
+   "lut": {
+    "lakara_name_sa": "लुट् (अनद्यतनभविष्यत्कालः)",
+    "lakara_name_en": "Periphrastic Future",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिता",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it will be harmed (on a later day)"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थितारौ",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii",
+         "Heritage"
+        ]
+       },
+       "meanings": {
+        "en": "they two will be harmed (on a later day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थितारः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they will be harmed (on a later day)"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थितासे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) will be harmed (on a later day)"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थितासाथे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two will be harmed (on a later day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थिताध्वे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) will be harmed (on a later day)"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिताहे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "I will be harmed (on a later day)"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थितास्वहे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two will be harmed (on a later day)"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थितास्महे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we will be harmed (on a later day)"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "अनद्यतने लुट् (3.3.15)",
+     "sa": "अनद्यतनभविष्यत्",
+     "en": "Future, not of today: on a later day.",
+     "term": "Post-hodiernal future (अनद्यतनभविष्यत्)"
+    }
+   },
+   "lit": {
+    "lakara_name_sa": "लिट् (परोक्षभूतकालः)",
+    "lakara_name_en": "Perfect Past Tense",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "ममन्थे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it was harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "dvivacana": {
+       "form": "ममन्थाते",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two were harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "bahuvacana": {
+       "form": "ममन्थिरे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they were harmed (long ago, out of the speaker's sight)"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "ममन्थिषे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) were harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "dvivacana": {
+       "form": "ममन्थाथे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two were harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "bahuvacana": {
+       "form": "ममन्थिध्वे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "meanings": {
+        "en": "you (all) were harmed (long ago, out of the speaker's sight)"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "ममन्थे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "I was harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "dvivacana": {
+       "form": "ममन्थिवहे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two were harmed (long ago, out of the speaker's sight)"
+       }
+      },
+      "bahuvacana": {
+       "form": "ममन्थिमहे",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we were harmed (long ago, out of the speaker's sight)"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "परोक्षे लिट् (3.2.115)",
+     "sa": "भूतानद्यतनपरोक्षः",
+     "en": "Past, not of today and out of the speaker's sight (परोक्ष) — usually long ago; the tense of narrative and history.",
+     "term": "Remote past (परोक्षभूत)"
+    }
+   },
+   "lun": {
+    "lakara_name_sa": "लुङ् (सामान्यभूतकालः)",
+    "lakara_name_en": "Aorist Past Tense",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it was harmed (today or earlier)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिषाताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two were harmed (today or earlier)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिषत",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they were harmed (today or earlier)"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थिष्ठाः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) were harmed (today or earlier)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिषाथाम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two were harmed (today or earlier)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिध्वम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "meanings": {
+        "en": "you (all) were harmed (today or earlier)"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थिषि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "I was harmed (today or earlier)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिष्वहि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two were harmed (today or earlier)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिष्महि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we were harmed (today or earlier)"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "लुङ् (3.2.110)",
+     "sa": "भूतसामान्यम्",
+     "en": "Past in general: at any past time, today included.",
+     "term": "General past (भूतसामान्य)"
+    }
+   },
+   "asirlin": {
+    "lakara_name_sa": "आशीर्लिङ् (आशीरर्थः)",
+    "lakara_name_en": "Benedictive Mood",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिषीष्ट",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may he/she/it be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थिषीयास्ताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may they two be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थिषीरन्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may they be harmed"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिषीष्ठाः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may you (one) be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थिषीयास्थाम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may you two be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थिषीध्वम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may you (all) be harmed"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "मन्थिषीय",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may I be harmed"
+       }
+      },
+      "dvivacana": {
+       "form": "मन्थिषीवहि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may we two be harmed"
+       }
+      },
+      "bahuvacana": {
+       "form": "मन्थिषीमहि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "may we be harmed"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "आशिषि लिङ्लोटौ (3.3.173)",
+     "sa": "आशीः",
+     "en": "Blessing or wish: may it be so.",
+     "term": "Benedictive (आशीः)"
+    }
+   },
+   "lrn": {
+    "lakara_name_sa": "लृङ् (हेतुहेतुमद्भावः)",
+    "lakara_name_en": "Conditional Mood",
+    "conjugation_grid": {
+     "prathama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थिष्यत",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "he/she/it would have been harmed (if …)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिष्येताम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they two would have been harmed (if …)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिष्यन्त",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "they would have been harmed (if …)"
+       }
+      }
+     },
+     "madhyama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थिष्यथाः",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (one) would have been harmed (if …)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिष्येथाम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you two would have been harmed (if …)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिष्यध्वम्",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "you (all) would have been harmed (if …)"
+       }
+      }
+     },
+     "uttama_purusha": {
+      "ekavacana": {
+       "form": "अमन्थिष्ये",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "I would have been harmed (if …)"
+       }
+      },
+      "dvivacana": {
+       "form": "अमन्थिष्यावहि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we two would have been harmed (if …)"
+       }
+      },
+      "bahuvacana": {
+       "form": "अमन्थिष्यामहि",
+       "source": "vidyut-prakriya (Pāṇinian derivation)",
+       "checks": {
+        "attested_in": [
+         "Samsaadhanii"
+        ]
+       },
+       "meanings": {
+        "en": "we would have been harmed (if …)"
+       }
+      }
+     }
+    },
+    "lakara_meaning": {
+     "sutra": "लिङ्निमित्ते लृङ् क्रियातिपत्तौ (3.3.139) · भूते च (3.3.140)",
+     "sa": "क्रियातिपत्तिः",
+     "en": "Conditional: the cause of the action was there but the action did not happen — 'if … had …, … would have …'; for past or future.",
+     "term": "Conditional, counterfactual (क्रियातिपत्ति)"
+    }
+   }
+  },
+  "corrections_to_given_data": [],
+  "given": {
+   "dhatu_upadesha": "मथिँ हिंसासङ्क्लेशनयोः",
+   "gana_number": 1,
+   "pada": "परस्मैपदी",
+   "prathama_purusha_ekavacana": "मन्थति",
+   "dhatu_number": null,
+   "page_reference": null
+  },
+  "source_verification": {
+   "method": "Every form derived with vidyut-prakriya (Pāṇini's Aṣṭādhyāyī). Kartari forms compared cell by cell with SanskritVerb's generator (drdhaval2785/SanskritVerb, 2016) and looked up in the Samsaadhanii (Univ. of Hyderabad) and Sanskrit Heritage (Huet) form lists.",
+   "kartari_cells": 90,
+   "sanskritverb_same": 90,
+   "sanskritverb_overlap": 0,
+   "sanskritverb_differs": 0,
+   "attested_in_samsaadhanii_or_heritage": 90,
    "differences": []
   }
  }

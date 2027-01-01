@@ -74,3 +74,10 @@ Built with the same pipeline (vidyut-prakriya; checked against SanskritVerb, Sam
 Notes: स्था is parasmaipadī; its Ātmanepada table is for the senses of 1.3.22–23 (प्रतिष्ठते, तिष्ठते “stays for/reveals”).
 सृ gives both सरति and धावति (धौ substitute in the sense of running, 7.3.78). Meanings in 17 languages are drafts in
 `18-dhatu-meanings/dhatu_400_meanings.json` (status “draft”), for native review.
+
+## Addition, 2026-12-30 — one more मन्थ् (MDH-411)
+
+01.0044 मथिँ हिंसासङ्क्लेशनयोः, the third root spelt मन्थ् (the list had 01.0048 and 09.0047 मन्थँ विलोडने). Added by
+`data-source/additions_2026-12-30.py`, which also names the checks. The en/te/hi meanings are drafts, for review.
+`same_spelling_missing_2026-12-30.csv` lists the other Dhātupāṭha entries that share a spelling with a root of the site
+but are not in it, with a column to mark the ones to add.

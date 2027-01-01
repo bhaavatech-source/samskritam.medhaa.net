@@ -291,7 +291,19 @@ const PrefixedKrtForRoot: React.FC<{ root: Dhatu400 }> = ({ root }) => {
   const items = GRAMMAR.upasarga.combos.filter(c => rootKey(c.d, c.g) === rootKey(root.lemma, root.gana));
   return <PrefixedKrtTable items={items} root={root} />;
 };
-const Dhatu400Detail: React.FC<{ v: Dhatu400; krt?: Dhatu400Krt }> = ({ v, krt }) => {
+// ── roots with the same spelling: मन्थ् is 01.0044 मथिँ हिंसासङ्क्लेशनयोः, 01.0048 मन्थँ and 09.0047 मन्थँ विलोडने ──
+/** spelling → its different Dhātupāṭha entries, in the order of the Dhātupāṭha (repeated records of one entry count once) */
+const sameSpelling = (roots: Dhatu400[]): Map<string, Dhatu400[]> => {
+  const by = new Map<string, Map<string, Dhatu400>>();
+  roots.forEach(v => {
+    const m = by.get(v.lemma) ?? by.set(v.lemma, new Map()).get(v.lemma)!;
+    if (!m.has(v.dhatupatha.code)) m.set(v.dhatupatha.code, v);
+  });
+  return new Map([...by].map(([k, m]) => [k, [...m.values()].sort((a, b) => a.dhatupatha.code.localeCompare(b.dhatupatha.code))]));
+};
+const ganaName = (v: Dhatu400) => v.gana.split(" (")[0];
+
+const Dhatu400Detail: React.FC<{ v: Dhatu400; krt?: Dhatu400Krt; twins?: Dhatu400[]; open?: (id: string) => void }> = ({ v, krt, twins = [], open }) => {
   const lang = useLang();
   const S = useSa();
   const [mode, setMode] = useState<Dhatu400Mode>("kartari");
@@ -377,6 +389,16 @@ const Dhatu400Detail: React.FC<{ v: Dhatu400; krt?: Dhatu400Krt }> = ({ v, krt }
         <button type="button" className="ks-list-toggle" onClick={downloadPdf}>Download this Dhātu PDF</button>
       </div>
       <p className="ks-main-meaning" dir="auto">{meaning} <span className="ks-artha">({v.dhatupatha.artha})</span></p>
+      {twins.length > 1 && <nav className="ks-twins" aria-label="Roots with the same spelling">
+        <h4>{S("समानरूपाः धातवः")} · {twins.length} roots are spelt {S(v.lemma)}</h4>
+        <ul>{twins.map(t => {
+          const here = t.dhatupatha.code === v.dhatupatha.code;
+          return <li key={t.dhatupatha.code}><button type="button" aria-current={here || undefined} disabled={here} onClick={() => open?.(t.id)}>
+            <b>{S(`${t.dhatupatha.aupadeshika} ${t.dhatupatha.artha}`)}</b>
+            <span>{S(ganaName(t))} · {S(t.lakara_conjugations.lat?.conjugation_grid.prathama_purusha?.ekavacana?.form ?? "")} · {t.dhatupatha.code}</span>
+            <span dir="auto">{t.meanings[lang] || t.meanings.en}</span></button></li>;
+        })}</ul>
+      </nav>}
       {pdfError && <p className="ks-note" role="alert">{pdfError}</p>}
       <h4>रूपाणि · Forms</h4>
       <div className="ks-chips">{choices.map(([key, label]) =>
@@ -591,6 +613,11 @@ export const VerbBook: React.FC = () => {
   if (!data) return <div className="ks"><KsTop title="धातुकोशः" en="Verb book" sub="" />
     <p className="ks-note" role="status">Opening the verbs…</p></div>;
   const { tinanta, krt } = data;
+  const twinsOf = sameSpelling(tinanta);
+  const rootById = new Map(tinanta.map(v => [v.id, v]));
+  /** the class and the sense, shown in the lists only where another root has the same spelling */
+  const twinNote = (v?: Dhatu400) => v && (twinsOf.get(v.lemma)?.length ?? 0) > 1
+    ? <span className="ks-l-twin">{S(ganaName(v))} · {S(v.dhatupatha.artha)}</span> : null;
   type VerbBookItem = { kind: "root"; v: Dhatu400 } | { kind: "combo"; c: (typeof GRAMMAR.upasarga.combos)[number] };
   const verbItems: VerbBookItem[] = [
     ...tinanta.map(v => ({ kind: "root" as const, v })),
@@ -671,10 +698,11 @@ export const VerbBook: React.FC = () => {
             ? [x.v.lemma, x.v.iast, x.v.gana, x.v.dhatupatha.artha, ...Object.values(x.v.meanings), PREFIX_BY_ROOT.get(rootKey(x.v.lemma, x.v.gana)) ?? ""].join(" ")
             : comboSearch(x.c)}
           label={x => x.kind === "root"
-            ? <><span className="ks-l-sa">{S(x.v.lemma)}</span><span className="ks-l-en">{x.v.meanings[lang] || x.v.meanings.en}</span></>
+            ? <><span className="ks-l-sa">{S(x.v.lemma)}</span>{twinNote(x.v)}<span className="ks-l-en">{x.v.meanings[lang] || x.v.meanings.en}</span></>
             : comboLabel(x.c, lang, S)}
           detail={x => x.kind === "root"
-            ? <Dhatu400Detail key={x.v.id} v={x.v} krt={krt.find(r => r.dhatu_id === x.v.id)} />
+            ? <Dhatu400Detail key={x.v.id} v={x.v} krt={krt.find(r => r.dhatu_id === x.v.id)} twins={twinsOf.get(x.v.lemma)}
+                open={id => { setPadaOnly("all"); setFocus(id); }} />
             : <ComboCard c={x.c} openRoot={() => {
                 const root = tinanta.find(v => rootKey(v.lemma, v.gana) === rootKey(x.c.d, x.c.g));
                 if (root) setFocus(root.id);
@@ -684,7 +712,7 @@ export const VerbBook: React.FC = () => {
             ? [x.r.lemma, x.r.meaning_en, ...Object.values(x.r.krt_rupas).map(f => f.form || "")].join(" ")
             : comboSearch(x.c)}
           label={x => x.kind === "root"
-            ? <><span className="ks-l-sa">{S(x.r.lemma)}</span><span className="ks-l-en">{x.r.meaning_en}</span></>
+            ? <><span className="ks-l-sa">{S(x.r.lemma)}</span>{twinNote(rootById.get(x.r.dhatu_id))}<span className="ks-l-en">{x.r.meaning_en}</span></>
             : comboLabel(x.c, lang, S)}
           detail={x => x.kind === "root"
             ? <div className="ks-card"><div className="ks-head"><h3>{S(x.r.lemma)}</h3><Speak t={x.r.lemma} /><span className="ks-sub">{x.r.gana} · {x.r.pada}</span></div>

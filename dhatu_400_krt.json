@@ -67203,5 +67203,173 @@
   },
   "restricted_krt": {},
   "source_note": "derived now"
+ },
+ {
+  "dhatu_id": "MDH-411",
+  "lemma": "मन्थ्",
+  "iast": "manth",
+  "gana": "भ्वादिः (1st Class)",
+  "pada": "परस्मैपदी",
+  "dhatupatha": {
+   "code": "01.0044",
+   "aupadeshika": "मथिँ",
+   "artha": "हिंसासङ्क्लेशनयोः"
+  },
+  "meaning_en": "to harm",
+  "krt_rupas": {
+   "क्त्वा": {
+    "tier": "core",
+    "form": "मन्थित्वा",
+    "meaning_en": "having harmed",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "checks": {
+     "ashtadhyayi.com": "same"
+    }
+   },
+   "ल्यप्": {
+    "tier": "core",
+    "form": "संमन्थ्य",
+    "meaning_en": "having harmed (with prefix सम्)",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "variants": [
+     "सम्मन्थ्य"
+    ]
+   },
+   "तुमुन्": {
+    "tier": "core",
+    "form": "मन्थितुम्",
+    "meaning_en": "to harm, in order to harm",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "checks": {
+     "ashtadhyayi.com": "same"
+    }
+   },
+   "णमुल्": {
+    "tier": "core",
+    "form": "मन्थम्",
+    "meaning_en": "harming again and again",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "usage": "used doubled (आभीक्ष्ण्य, 3.4.22): मन्थं मन्थम्"
+   },
+   "शतृ": {
+    "tier": "core",
+    "form": "मन्थन्",
+    "meaning_en": "harming (present participle)",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "checks": {
+     "ashtadhyayi.com": "same"
+    }
+   },
+   "शानच्": {
+    "tier": "core",
+    "prayoga": "कर्मणि/भावे (the root is परस्मैपदी, so kartari शानच् does not exist)",
+    "meaning_en": "being harmed (passive present participle)",
+    "form": "मन्थ्यमानः",
+    "source": "vidyut-prakriya (Pāṇinian derivation)"
+   },
+   "क्त": {
+    "tier": "core",
+    "form": "मन्थितः",
+    "meaning_en": "harmed (past participle)",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "checks": {
+     "ashtadhyayi.com": "same"
+    }
+   },
+   "क्तवतु": {
+    "tier": "core",
+    "form": "मन्थितवान्",
+    "meaning_en": "one who has harmed",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "checks": {
+     "ashtadhyayi.com": "same"
+    }
+   },
+   "तव्यत्": {
+    "tier": "core",
+    "form": "मन्थितव्यः",
+    "meaning_en": "to be harmed; ought to be harmed",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "checks": {
+     "ashtadhyayi.com": "same"
+    }
+   },
+   "अनीयर्": {
+    "tier": "core",
+    "form": "मन्थनीयः",
+    "meaning_en": "to be harmed; worth being harmed",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "checks": {
+     "ashtadhyayi.com": "same"
+    }
+   },
+   "यत्": {
+    "tier": "core",
+    "form": null,
+    "status": "not formed (another kṛtya affix applies to this root)"
+   },
+   "ण्यत्": {
+    "tier": "core",
+    "form": "मन्थ्यः",
+    "meaning_en": "to be harmed; fit to be harmed",
+    "source": "vidyut-prakriya (Pāṇinian derivation)"
+   },
+   "क्यप्": {
+    "tier": "core",
+    "form": null,
+    "status": "not formed (another kṛtya affix applies to this root)"
+   },
+   "ण्वुल्": {
+    "tier": "core",
+    "form": "मन्थकः",
+    "meaning_en": "one who harms (agent)",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "checks": {
+     "ashtadhyayi.com": "same"
+    }
+   },
+   "तृच्": {
+    "tier": "core",
+    "form": "मन्थिता",
+    "meaning_en": "one who harms (agent)",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "checks": {
+     "ashtadhyayi.com": "same"
+    }
+   },
+   "ल्युट्": {
+    "tier": "core",
+    "form": "मन्थनम्",
+    "meaning_en": "the act of harming",
+    "source": "vidyut-prakriya (Pāṇinian derivation)",
+    "checks": {
+     "ashtadhyayi.com": "same"
+    }
+   },
+   "क्तिन्": {
+    "tier": "core, but blocked for some roots (3.3.102–107)",
+    "form": null,
+    "status": "क्तिन् blocked: heavy consonant-final root takes अ + टाप् instead (3.3.103 गुरोश्च हलः), as in क्रीडा, ईहा, भाषा, सेवा"
+   },
+   "घञ्": {
+    "tier": "sense-restricted (derivable by rule; check usage)",
+    "form": "मन्थः",
+    "meaning_en": "harming (action noun, masculine)",
+    "source": "vidyut-prakriya (Pāṇinian derivation)"
+   },
+   "अच्": {
+    "tier": "sense-restricted (derivable by rule; check usage)",
+    "form": "मन्थः",
+    "meaning_en": "one who harms / harming (noun)",
+    "source": "vidyut-prakriya (Pāṇinian derivation)"
+   },
+   "अप्": {
+    "tier": "sense-restricted (derivable by rule; check usage)",
+    "form": null,
+    "status": "not formed for this root"
+   }
+  },
+  "restricted_krt": {},
+  "source_note": "derived now"
  }
 ]
